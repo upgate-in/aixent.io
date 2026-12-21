@@ -1,0 +1,32 @@
+# Aixent
+
+> Aixent builds and manages AI voice agents, chat agents, WhatsApp agents and sales outreach agents for growing businesses in India. Agents speak English, Hindi and Hinglish (regional languages on request), go live in about 5 days and are fully managed by the Aixent team. No engineers needed.
+
+Aixent Technologies Pvt. Ltd. is based in India. Plans: Starter ₹15,000/month (1 agent, 500 conversations), Growth ₹35,000/month (up to 3 agents, 2,000 conversations, voice + chat + WhatsApp), Scale custom (unlimited agents, SLAs, on-premise option). Every plan includes setup, onboarding and ongoing managed service. Integrations include HubSpot, Zoho, Freshdesk, Google Calendar, Calendly and the WhatsApp Business API. Anyone can create a free workspace to try the live demos, draft an agent and book a call with an expert.
+
+## Products
+
+- [AI voice agents](https://aixent.io/ai-voice-agent): inbound and outbound calls 24/7, lead qualification, appointment booking, hand-off to people
+- [AI chat agents](https://aixent.io/ai-chat-agent): website and in-app support trained on your docs, with smart escalation
+- [WhatsApp AI agents](https://aixent.io/whatsapp-ai-agent): orders, delivery updates, lead capture on the official WhatsApp Business API
+- [AI sales outreach](https://aixent.io/ai-sales-outreach): personalised email and LinkedIn sequences that handle replies and book meetings
+- [Pricing](https://aixent.io/pricing)
+
+## Industries
+
+- [Real estate](https://aixent.io/real-estate-ai-agent)
+- [Clinics and healthcare](https://aixent.io/healthcare-ai-agent)
+- [Education](https://aixent.io/education-ai-agent)
+- [E-commerce and D2C](https://aixent.io/ecommerce-ai-agent)
+- [Financial services](https://aixent.io/finance-ai-agent)
+
+## Guides
+
+- [What is an AI voice agent?](https://aixent.io/what-is-an-ai-voice-agent)
+- [AI voice agent cost in India](https://aixent.io/ai-voice-agent-cost-india)
+- [AI voice agent vs IVR vs call center](https://aixent.io/ai-voice-agent-vs-ivr-vs-call-center)
+
+## Contact
+
+- [Book a demo](https://aixent.io/contact)
+- [Create a free workspace](https://aixent.io/signup)

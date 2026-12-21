@@ -10,6 +10,17 @@
   function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function clock() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
 
+  // Interactive demos need a free account when config.gateDemos is on. Returns true when the visitor can go ahead;
+  // otherwise it opens sign-up and runs retry() once they're in. The voice samples and sample call stay open.
+  function allowed(what, retry) {
+    var cfg = window.AIXENT_CONFIG || {};
+    if (cfg.gateDemos === false || !A.gate || !A.auth || A.auth.user()) return true;
+    A.gate(what, retry);
+    return false;
+  }
+  // Tell the dashboard which demos this visitor has tried.
+  function tried(key) { if (A.workspace && A.auth && A.auth.user()) A.workspace.done(key); }
+
   // Only one thing plays at a time across all demos.
   var stopOthers = [];
   function claimAudio(stopper) { stopOthers.forEach(function (fn) { if (fn !== stopper) fn(); }); }
@@ -64,6 +75,7 @@
       // a newer tap cancels this play() (AbortError); only a real failure stops the card
       avAudio.play().catch(function (e) { if (avCurrent === id && !isAbort(e)) stopAvatar(); });
       var a = avatars.filter(function (x) { return x.id === id; })[0];
+      tried('voices');
       A.track('demo', 'Played voice sample: ' + a.name + ' (' + a.lang + ')');
     }
     avAudio.addEventListener('timeupdate', function () {
@@ -174,6 +186,7 @@
       setControls(true);
       clearInterval(timer); timer = setInterval(tick, 250); tick();
       A.track('demo', 'Played the sample call');
+      tried('call');
       playLine(0, token);
     }
     function finish(kind) {
@@ -319,6 +332,7 @@
       setTimeout(function () { if (on) say(o[1]); }, 350);
     }
     function start() {
+      tried('ivr');
       claimAudio(stopIvr);
       token++; on = true; outcomes = []; langs = { English: 1 }; turns = 0;
       log.innerHTML = ''; ivr.classList.add('on');
@@ -345,7 +359,10 @@
       A.track('demo', 'Talk to Aira ended: ' + (outcomes.join('; ') || reason || 'no outcome'));
     }
     var stopIvr = registerStopper(function () { if (on) end('Call ended'); });
-    callBtn.addEventListener('click', function () { on ? end('You ended the call') : start(); });
+    callBtn.addEventListener('click', function () {
+      if (on) return end('You ended the call');
+      if (allowed('Talk to Aira', start)) start();
+    });
     showChoices([]);
     log.innerHTML = intro;
   })();
@@ -409,13 +426,15 @@
       if (/order|track|where|delivery status|shipped|arriv/.test(l)) { await_ = 'order'; return reply('Sure! Please share your order number, like <b>#4821</b>.', ['#4821']); }
       if (/deliver|shipping|pincode|pin code|pune|city|cod|cash on/.test(l)) return reply('Yes, we deliver across India, including Pune. Standard delivery takes 2–4 days, and express is next-day in metro cities. Cash on delivery is available too.');
       if (/human|agent|person|someone|call me|executive/.test(l)) return reply('Connecting you to a human agent… 🙋<br><span style="color:var(--ink3);font-size:12px">In the real product, your team gets the full chat, so the customer never repeats themselves.</span>');
-      if (/price|cost|plan|aixent/.test(l)) return reply('This is a demo store. For Aixent\'s own plans, they start at ₹15,000/month. <a href="#pricing">See pricing</a>.');
+      if (/price|cost|plan|aixent/.test(l)) return reply('This is a demo store. For Aixent\'s own plans, they start at ₹15,000/month. <a href="pricing">See pricing</a>.');
       if (/^(hi|hello|hey|namaste)\b/.test(l)) return reply('Hi! I\'m Zara from NovaMart. I can track orders, process refunds and answer delivery questions. What do you need?');
       if (/thank|thanks|great|ok|perfect/.test(l)) return reply('Happy to help! Anything else? 😊');
       return reply('I can help with orders, refunds, returns and delivery. Try asking <b>"Where\'s my order?"</b>');
     }
     function send(text) {
       text = (text || '').trim(); if (!text || busy) return;
+      if (!allowed('the support chat', function () { send(text); })) return;
+      tried('chat');
       var preset = $$('.demo-chip', ucChips).some(function (b) { return b.textContent === text; });
       row('user', esc(text));
       A.track('demo', 'Support chat demo: ' + (preset ? '"' + text + '"' : '(typed a message)'));
@@ -462,6 +481,8 @@
     }
     seqForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!allowed('the outreach agent', function () { seqForm.requestSubmit ? seqForm.requestSubmit() : seqForm.dispatchEvent(new Event('submit', { cancelable: true })); })) return;
+      tried('outreach');
       var fd = new FormData(seqForm);
       cur = { first: (fd.get('first') || '').trim().slice(0, 40) || 'there', company: (fd.get('company') || '').trim().slice(0, 60) || 'your company', industry: fd.get('industry') };
       var my = ++writing, list = emails(cur);
@@ -564,6 +585,8 @@
     }
     function send(text) {
       text = (text || '').trim(); if (!text || busy) return;
+      if (!allowed('the WhatsApp agent', function () { send(text); })) return;
+      tried('whatsapp');
       var preset = $$('.wa-btn', quick).some(function (b) { return b.textContent === text; });
       msg('out', text);
       A.track('demo', 'WhatsApp demo: ' + (preset ? '"' + text + '"' : '(typed a message)'));
@@ -618,6 +641,11 @@
       });
     });
   })();
+
+  // For the dashboard: the voice list, and a way to silence every demo when switching views.
+  A.voices = avatars;
+  A.stopDemos = function () { claimAudio(null); };
+  A.claimAudio = function (stopper) { if (stopOthers.indexOf(stopper) < 0) registerStopper(stopper); claimAudio(stopper); };
 
   /* ═════════ 9. Scroll reveal ═════════ */
   if ('IntersectionObserver' in window) {

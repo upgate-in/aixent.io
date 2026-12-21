@@ -104,7 +104,9 @@
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* old browser */ }
     var utm = Object.keys(session.utm).map(function (k) { return k + '=' + session.utm[k]; }).join(', ');
     var pages = session.pages.map(function (p) { return p.path; }).filter(function (p, i, a) { return a.indexOf(p) === i; }).join(', ');
+    var acct = window.Aixent && window.Aixent.auth && window.Aixent.auth.user();
     return {
+      'Account': acct ? acct.name + ' <' + acct.email + '>' + (acct.company ? ' · ' + acct.company : '') + (acct.plan ? ' · plan: ' + acct.plan : '') : 'Not signed in',
       'Visitor': visitor.visits > 1 ? 'Returning (visit #' + visitor.visits + ', first seen ' + visitor.firstSeen.slice(0, 10) + ')' : 'New visitor',
       'Visitor ID': visitor.id,
       'Session ID': session.id,
@@ -132,7 +134,9 @@
   // Sends one email through FormSubmit. Resolves to {ok, message}.
   function sendLead(subject, fields, opts) {
     opts = opts || {};
-    var payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields, context());
+    var payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+    var ctx = context();
+    for (var k in ctx) if (!(k in payload)) payload[k] = ctx[k]; // the lead's own fields win over visit context
     if (opts.autoresponse && fields.email) payload._autoresponse = opts.autoresponse;
     return fetch(CFG.formEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
@@ -173,9 +177,12 @@
     if (transcript) tags.push('chatted');
     if (session.events.some(function (e) { return e.type === 'demo'; })) tags.push('tried demos');
     if (session.lead) tags.push('left details');
+    var acct = window.Aixent && window.Aixent.auth && window.Aixent.auth.user();
+    if (acct) tags.push('signed in: ' + acct.name);
     var payload = Object.assign({ _subject: 'Visitor session: ' + tags.join(' · '), _template: 'table', _captcha: 'false' }, context());
     if (transcript) payload['Chat transcript'] = transcript;
     if (chat && chat.state.contact.email) { payload.email = chat.state.contact.email; payload['Visitor name'] = chat.state.contact.name || '-'; }
+    else if (acct) payload.email = acct.email;
     session.reports += 1;
     session.reportedSig = reportSignature();
     saveSession();
@@ -263,7 +270,10 @@
         a: 'You choose the agent\'s name, tone, language and voice. There are 12 ready-made voices, and the Growth plan includes custom voices and personas. Hear them in the <a href="' + home + '#agents">voice gallery</a>.',
         chips: ['💰 Pricing', '📅 Book a demo'] },
       { id: 'trial', kw: ['trial', 'free', 'try', 'test', 'pilot', 'proof of concept', 'poc', 'sample'],
-        a: 'Your first demo is free: we\'ll show you an agent built around your business on a short call. You can also try the sample agents on this page right now. Want me to book the demo?',
+        a: 'Yes! <a href="signup">Create a free workspace</a> (20 seconds, no card) to try every live demo, sketch your own agent and book a call with an expert. Your first demo built around your business is free too. Want me to book it?',
+        chips: ['📅 Book a demo', '💰 Pricing'] },
+      { id: 'account', kw: ['account', 'login', 'log in', 'logged in', 'sign in', 'signin', 'sign up', 'signup', 'register', 'password', 'dashboard', 'workspace', 'my agent', 'forgot'],
+        a: 'Your free Aixent workspace has every live demo, an agent builder, expert-call booking and plans. <a href="signup">Create an account</a> or <a href="login">log in</a>. Forgot your password? Use "Forgot password?" on the log-in page and our team will help.',
         chips: ['📅 Book a demo', '💰 Pricing'] },
       { id: 'industries', kw: ['industry', 'industries', 'real estate', 'realestate', 'property', 'ecommerce', 'e-commerce', 'retail', 'saas', 'finance', 'fintech', 'bank', 'banking', 'insurance', 'nbfc', 'healthcare', 'clinic', 'hospital', 'education', 'edtech', 'school', 'coaching', 'hr', 'recruitment', 'hotel', 'travel', 'restaurant', 'd2c', 'logistics', 'automobile', 'dealership'],
         a: 'We build agents for real estate, e-commerce, SaaS, finance, education, HR and more. They suit any business that handles lots of calls, chats or leads. Want a demo built around your business?',
@@ -290,7 +300,7 @@
   }
   var FLOW_TRIGGERS = [
     { flow: 'human', kw: ['human', 'talk to a human', 'talk to someone', 'speak to someone', 'real person', 'representative', 'call me', 'callback', 'call back', 'contact me', 'yes, contact me', 'sales team', 'your team', 'someone from', 'talk to sales', 'talk to your team'] },
-    { flow: 'demo', kw: ['book a demo', 'book demo', 'demo', 'book', 'schedule', 'meeting', 'appointment', 'sign up', 'signup', 'buy', 'purchase', 'interested', 'onboard', 'get a quote', 'quote'] }
+    { flow: 'demo', kw: ['book a demo', 'book demo', 'demo', 'book', 'schedule', 'meeting', 'appointment', 'buy', 'purchase', 'interested', 'onboard', 'get a quote', 'quote'] }
   ];
 
   function tokens(text) { return text.toLowerCase().replace(/[^a-z0-9₹\u0900-\u097f\s'-]/g, ' ').split(/\s+/).filter(Boolean); }
@@ -529,5 +539,7 @@
   }
   document.addEventListener('DOMContentLoaded', function () { chat = buildChat(); window.Aixent.chat = chat; });
 
-  window.Aixent = { config: CFG, track: track, sendLead: sendLead, context: context, mailto: mailto, esc: esc, session: session, chat: null };
+  // Call before a script-driven page change (e.g. after signing in) so it isn't reported as the visitor leaving.
+  function skipReport() { skipReportOnce = true; setTimeout(function () { skipReportOnce = false; }, 4000); }
+  window.Aixent = { config: CFG, track: track, sendLead: sendLead, context: context, mailto: mailto, esc: esc, session: session, chat: null, skipReport: skipReport };
 })();
