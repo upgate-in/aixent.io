@@ -14,6 +14,7 @@
   var stopOthers = [];
   function claimAudio(stopper) { stopOthers.forEach(function (fn) { if (fn !== stopper) fn(); }); }
   function registerStopper(fn) { stopOthers.push(fn); return fn; }
+  function isAbort(e) { return !!e && e.name === 'AbortError'; }
 
   /* ═════════ 1. Voice gallery ═════════ */
   var avatars = [
@@ -60,7 +61,8 @@
       avAudio.src = AUDIO + 'avatar-' + id + '.mp3';
       $$('.avatar-card[data-id="' + id + '"]').forEach(function (c) { c.classList.add('playing'); });
       track.classList.add('paused');
-      avAudio.play().catch(function () { stopAvatar(); });
+      // a newer tap cancels this play() (AbortError); only a real failure stops the card
+      avAudio.play().catch(function (e) { if (avCurrent === id && !isAbort(e)) stopAvatar(); });
       var a = avatars.filter(function (x) { return x.id === id; })[0];
       A.track('demo', 'Played voice sample: ' + a.name + ' (' + a.lang + ')');
     }
@@ -144,7 +146,8 @@
       addLine(l, i);
       card.classList.toggle('speaking', true);
       audio.src = AUDIO + l.src + '.mp3';
-      audio.play().catch(function () { if (my === token) finish('error'); });
+      // pressing Hold while a clip is still loading cancels play() (AbortError): not a failure
+      audio.play().catch(function (e) { if (my === token && !held && !isAbort(e)) finish('error'); });
       // preload the next line
       if (CALL[i + 1]) { var n = new Audio(); n.preload = 'auto'; n.src = AUDIO + CALL[i + 1].src + '.mp3'; }
     }
