@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aixent — AI Voice & Chat Agents for B2B Teams</title>
+<meta name="description" content="AI voice agents, chat agents, and outreach bots — deployed for your team in 5 days. No engineers. Fully managed.">
+<meta property="og:title" content="Aixent — AI Voice & Chat Agents for B2B Teams">
+<meta property="og:description" content="AI voice agents, chat agents, and outreach bots — deployed for your team in 5 days. No engineers. Fully managed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235B4FE8'/%3E%3Ccircle cx='16' cy='16' r='7.75' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -329,9 +334,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;ali
 .cta-inner{max-width:640px;margin:0 auto;text-align:center;position:relative;z-index:2}
 .cta-final h2{font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:white;margin-bottom:18px}
 .cta-final p{font-size:17px;color:rgba(255,255,255,.75);margin-bottom:36px;font-weight:400;line-height:1.7}
-.btn-white{font-size:15px;font-weight:700;color:var(--violet);background:white;border:none;border-radius:var(--r-lg);padding:14px 30px;cursor:pointer;font-family:var(--ff);transition:all .2s;display:inline-flex;align-items:center;gap:9px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.btn-white{text-decoration:none;font-size:15px;font-weight:700;color:var(--violet);background:white;border:none;border-radius:var(--r-lg);padding:14px 30px;cursor:pointer;font-family:var(--ff);transition:all .2s;display:inline-flex;align-items:center;gap:9px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.25)}
-.btn-white-ghost{font-size:15px;font-weight:600;color:white;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:var(--r-lg);padding:13px 28px;cursor:pointer;font-family:var(--ff);transition:all .2s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
+.btn-white-ghost{text-decoration:none;font-size:15px;font-weight:600;color:white;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:var(--r-lg);padding:13px 28px;cursor:pointer;font-family:var(--ff);transition:all .2s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
 .btn-white-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
 .cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 
@@ -888,11 +893,11 @@ footer .logo-text span{color:#A78BFA}
     <h2>Deploy your first<br>AI agent today.</h2>
     <p>5-day setup. No engineers. Managed forever.<br>Your first demo is on us.</p>
     <div class="cta-actions">
-      <button class="btn-white" onclick="this.textContent='✓ We\'ll reach out in 24hrs!'">
+      <a class="btn-white" href="mailto:hello@aixent.io?subject=Book%20a%20free%20demo">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Book a free demo
-      </button>
-      <button class="btn-white-ghost">Talk to our team →</button>
+      </a>
+      <a class="btn-white-ghost" href="mailto:hello@aixent.io?subject=Talk%20to%20the%20Aixent%20team">Talk to our team →</a>
     </div>
   </div>
 </section>
@@ -900,7 +905,7 @@ footer .logo-text span{color:#A78BFA}
 <!-- FOOTER -->
 <footer>
   <a href="#" class="logo"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
-  <p class="footer-copy">© 2025 Aixent Technologies Pvt. Ltd.</p>
+  <p class="footer-copy">© 2026 Aixent Technologies Pvt. Ltd.</p>
   <div class="footer-right">
     <a href="#">Privacy</a>
     <a href="#">Terms</a>
@@ -974,7 +979,8 @@ function sendUCChat(){
   const inp = document.getElementById('uc-chat-input');
   const body = document.getElementById('usecase-chat');
   const text = inp.value.trim(); if(!text) return;
-  body.innerHTML += `<div class="chat-row user"><div class="ca usr">U</div><div class="cb usr">${text}</div></div>`;
+  const safe = text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  body.innerHTML += `<div class="chat-row user"><div class="ca usr">U</div><div class="cb usr">${safe}</div></div>`;
   inp.value = ''; body.scrollTop=9999;
   const tid='t'+Date.now();
   body.innerHTML += `<div id="${tid}" class="chat-row"><div class="ca bot">Z</div><div class="typing-ind"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
