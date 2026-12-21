@@ -328,7 +328,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;ali
 .testi-role{font-size:12px;color:var(--ink3)}
 
 /* ── CTA FINAL ── */
-.cta-final{background:var(--violet);padding:88px 24px;position:relative;overflow:hidden}
+.cta-final{background:var(--violet);padding:88px 24px;position:relative;overflow:hidden;overflow:clip}
 .cta-final::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 60%);border-radius:50%}
 .cta-final::after{content:'';position:absolute;bottom:-80px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 60%);border-radius:50%}
 .cta-inner{max-width:640px;margin:0 auto;text-align:center;position:relative;z-index:2}
@@ -339,6 +339,32 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;ali
 .btn-white-ghost{text-decoration:none;font-size:15px;font-weight:600;color:white;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:var(--r-lg);padding:13px 28px;cursor:pointer;font-family:var(--ff);transition:all .2s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
 .btn-white-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
 .cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ── DEMO FORM ── */
+.demo-form,.df-done{background:white;border-radius:var(--r-xl);padding:28px;text-align:left;box-shadow:0 24px 60px rgba(15,17,23,.25)}
+.df-head{margin-bottom:18px}
+.df-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.df-sub{font-size:14px;color:var(--ink3);margin-top:2px}
+.df-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.df-field{display:flex;flex-direction:column;gap:6px}
+.df-field>span{font-size:12px;font-weight:600;color:var(--ink2)}
+.df-field em{font-style:normal;font-weight:500;color:var(--ink4);margin-left:4px}
+.df-full{grid-column:1/-1}
+.df-field input,.df-field select,.df-field textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-md);padding:10px 12px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.df-field textarea{resize:vertical;min-height:80px}
+.df-field input:focus,.df-field select:focus,.df-field textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-dim);background:white}
+.df-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.df-submit{width:100%;justify-content:center;margin-top:18px}
+.df-submit:disabled{opacity:.7;cursor:wait;transform:none}
+.df-status{font-size:13px;margin-top:12px;color:var(--ink2)}
+.df-status:empty{display:none}
+.df-status.err{color:var(--red)}
+.df-status a{color:var(--violet);font-weight:600}
+.cta-final .df-note{font-size:12px;color:var(--ink3);margin:12px 0 0;text-align:center;line-height:1.5}
+.df-note a{color:var(--violet)}
+.df-done{text-align:center;padding:40px 28px;outline:none}
+.df-done-icon{width:52px;height:52px;border-radius:50%;background:var(--green-dim);color:var(--green);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+@media(max-width:560px){.df-grid{grid-template-columns:1fr}.demo-form{padding:22px}}
 
 /* ── FOOTER ── */
 footer{background:var(--ink);padding:40px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
@@ -384,7 +410,6 @@ footer .logo-text span{color:#A78BFA}
     <li><a href="#pricing">Pricing</a></li>
   </ul>
   <div class="nav-right">
-    <a href="#" class="btn-ghost">Sign in</a>
     <a href="#cta" class="btn-violet">Get started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
@@ -617,7 +642,7 @@ footer .logo-text span{color:#A78BFA}
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Transfers complex calls to your human team</li>
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Works in English, Hindi, and Hinglish</li>
         </ul>
-        <a href="#cta" class="btn-violet btn-violet-lg">Deploy voice agent →</a>
+        <a href="#cta" class="btn-violet btn-violet-lg" data-interest="Voice agent">Deploy voice agent →</a>
       </div>
       <div class="use-visual">
         <div style="background:var(--white);border-radius:var(--r-xl);border:1px solid var(--border);padding:20px">
@@ -650,7 +675,7 @@ footer .logo-text span{color:#A78BFA}
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Smart escalation to human agents</li>
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Connects to HubSpot, Zoho, Freshdesk</li>
         </ul>
-        <a href="#cta" class="btn-violet btn-violet-lg">Deploy chat agent →</a>
+        <a href="#cta" class="btn-violet btn-violet-lg" data-interest="Chat agent">Deploy chat agent →</a>
       </div>
       <div class="use-visual">
         <div class="chat-ui">
@@ -680,7 +705,7 @@ footer .logo-text span{color:#A78BFA}
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Books meetings straight into your CRM</li>
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>A/B tests messages automatically</li>
         </ul>
-        <a href="#cta" class="btn-violet btn-violet-lg">Deploy outreach agent →</a>
+        <a href="#cta" class="btn-violet btn-violet-lg" data-interest="Sales outreach">Deploy outreach agent →</a>
       </div>
       <div class="use-visual">
         <div class="email-visual">
@@ -714,7 +739,7 @@ footer .logo-text span{color:#A78BFA}
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Hindi, English, Hinglish support</li>
           <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Connects to your ops & logistics systems</li>
         </ul>
-        <a href="#cta" class="btn-violet btn-violet-lg">Deploy WhatsApp agent →</a>
+        <a href="#cta" class="btn-violet btn-violet-lg" data-interest="WhatsApp agent">Deploy WhatsApp agent →</a>
       </div>
       <div class="use-visual">
         <div style="background:#075E54;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 16px;display:flex;align-items:center;gap:10px">
@@ -821,7 +846,7 @@ footer .logo-text span{color:#A78BFA}
           <li>Monthly performance report</li>
           <li>Email support</li>
         </ul>
-        <a href="#cta" class="btn-outline-lg" style="width:100%;justify-content:center;font-size:14px;padding:11px">Get started</a>
+        <a href="#cta" data-plan="Starter" class="btn-outline-lg" style="width:100%;justify-content:center;font-size:14px;padding:11px">Get started</a>
       </div>
       <div class="price-card hot">
         <div class="price-popular">Most Popular</div>
@@ -838,7 +863,7 @@ footer .logo-text span{color:#A78BFA}
           <li>Priority WhatsApp support</li>
           <li>Custom voices & personas</li>
         </ul>
-        <a href="#cta" class="btn-violet" style="width:100%;justify-content:center;font-size:14px;padding:12px">Get started</a>
+        <a href="#cta" data-plan="Growth" class="btn-violet" style="width:100%;justify-content:center;font-size:14px;padding:12px">Get started</a>
       </div>
       <div class="price-card">
         <div class="price-tier">Scale</div>
@@ -853,7 +878,7 @@ footer .logo-text span{color:#A78BFA}
           <li>On-premise deployment option</li>
           <li>Quarterly business reviews</li>
         </ul>
-        <a href="#cta" class="btn-outline-lg" style="width:100%;justify-content:center;font-size:14px;padding:11px">Talk to us</a>
+        <a href="#cta" data-plan="Scale" class="btn-outline-lg" style="width:100%;justify-content:center;font-size:14px;padding:11px">Talk to us</a>
       </div>
     </div>
   </div>
@@ -892,12 +917,45 @@ footer .logo-text span{color:#A78BFA}
     <div class="section-eyebrow" style="color:rgba(255,255,255,.6)">// get started</div>
     <h2>Deploy your first<br>AI agent today.</h2>
     <p>5-day setup. No engineers. Managed forever.<br>Your first demo is on us.</p>
-    <div class="cta-actions">
-      <a class="btn-white" href="mailto:hello@aixent.io?subject=Book%20a%20free%20demo">
+    <form class="demo-form" id="demoForm" action="https://formsubmit.co/hello@aixent.io" method="POST">
+      <div class="df-head">
+        <div class="df-title">Book a free demo</div>
+        <div class="df-sub">Tell us what you need. We'll reach out within 24 hours.</div>
+      </div>
+      <div class="df-grid">
+        <label class="df-field"><span>Name</span><input name="name" required autocomplete="name" maxlength="100"></label>
+        <label class="df-field"><span>Work email</span><input type="email" name="email" required autocomplete="email" maxlength="150"></label>
+        <label class="df-field"><span>Company</span><input name="company" required autocomplete="organization" maxlength="150"></label>
+        <label class="df-field"><span>Phone <em>optional</em></span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+        <label class="df-field df-full"><span>What do you need?</span>
+          <select name="interest" id="dfInterest">
+            <option>Voice agent</option>
+            <option>Chat agent</option>
+            <option>Sales outreach</option>
+            <option>WhatsApp agent</option>
+            <option selected>Not sure yet</option>
+          </select>
+        </label>
+        <label class="df-field df-full"><span>Anything we should know? <em>optional</em></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      </div>
+      <input type="hidden" name="plan" id="dfPlan" value="Not chosen">
+      <input type="hidden" name="_subject" value="New demo request from aixent.io">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="df-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn-violet btn-violet-lg df-submit">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Book a free demo
-      </a>
-      <a class="btn-white-ghost" href="mailto:hello@aixent.io?subject=Talk%20to%20the%20Aixent%20team">Talk to our team →</a>
+        <span>Book my free demo</span>
+      </button>
+      <div class="df-status" id="dfStatus" role="status" aria-live="polite"></div>
+      <p class="df-note">By submitting, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <div class="df-done" id="dfDone" tabindex="-1" hidden>
+      <div class="df-done-icon">✓</div>
+      <div class="df-title">Request received.</div>
+      <div class="df-sub">We'll reach out within 24 hours to schedule your demo.</div>
+    </div>
+    <div class="cta-actions" style="margin-top:22px">
+      <a class="btn-white-ghost" href="mailto:hello@aixent.io?subject=Talk%20to%20the%20Aixent%20team">Prefer email? Talk to our team →</a>
     </div>
   </div>
 </section>
@@ -907,8 +965,8 @@ footer .logo-text span{color:#A78BFA}
   <a href="#" class="logo"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
   <p class="footer-copy">© 2026 Aixent Technologies Pvt. Ltd.</p>
   <div class="footer-right">
-    <a href="#">Privacy</a>
-    <a href="#">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
     <a href="mailto:hello@aixent.io">hello@aixent.io</a>
   </div>
 </footer>
@@ -998,6 +1056,44 @@ function sendUCChat(){
     body.scrollTop=9999;
   },1100);
 }
+
+// ── DEMO REQUEST FORM ──
+// Submissions are emailed to hello@aixent.io through FormSubmit (formsubmit.co).
+// The first submission triggers a one-time activation email to that inbox.
+const DEMO_ENDPOINT = 'https://formsubmit.co/ajax/hello@aixent.io';
+const demoForm = document.getElementById('demoForm');
+const dfStatus = document.getElementById('dfStatus');
+document.querySelectorAll('a[data-interest],a[data-plan]').forEach(a => a.addEventListener('click', () => {
+  if (a.dataset.interest) document.getElementById('dfInterest').value = a.dataset.interest;
+  if (a.dataset.plan) document.getElementById('dfPlan').value = a.dataset.plan;
+}));
+function demoMailto(data){
+  const lines = ['Name: '+data.name,'Company: '+data.company,'Email: '+data.email,'Phone: '+(data.phone||'-'),'Interested in: '+data.interest,'Plan: '+data.plan,'','Message:',data.message||'-'];
+  return 'mailto:hello@aixent.io?subject='+encodeURIComponent('Demo request: '+data.company)+'&body='+encodeURIComponent(lines.join('\n'));
+}
+demoForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!demoForm.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(demoForm));
+  if (data._honey) return;
+  const btn = demoForm.querySelector('.df-submit'), label = btn.querySelector('span');
+  btn.disabled = true; label.textContent = 'Sending…';
+  dfStatus.className = 'df-status'; dfStatus.textContent = '';
+  try {
+    const res = await fetch(DEMO_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(data) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || ('HTTP '+res.status));
+    const done = document.getElementById('dfDone');
+    demoForm.hidden = true; done.hidden = false;
+    done.focus({ preventScroll: true });
+    document.getElementById('cta').scrollLeft = 0;
+  } catch (err) {
+    dfStatus.className = 'df-status err';
+    dfStatus.innerHTML = 'We couldn\'t send your request. <a id="dfMail">Email it to hello@aixent.io instead →</a>';
+    document.getElementById('dfMail').href = demoMailto(data);
+    btn.disabled = false; label.textContent = 'Try again';
+  }
+});
 
 // ── SCROLL REVEAL ──
 const obs=new IntersectionObserver(entries=>{
