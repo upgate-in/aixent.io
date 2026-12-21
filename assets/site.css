@@ -1,0 +1,81 @@
+/* Shared components on every page: mobile menu and the help chat widget. */
+
+/* Elements toggled with the hidden attribute must stay hidden even when a class sets display. */
+[hidden]{display:none!important}
+
+/* ── Mobile menu ── */
+.nav-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid #D0D3E4;background:#fff;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:18px;height:2px;background:#0F1117;border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+nav.menu-open .nav-toggle span{background:transparent}
+nav.menu-open .nav-toggle span::before{transform:translateY(6px) rotate(45deg)}
+nav.menu-open .nav-toggle span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-toggle{display:inline-flex}
+  nav.menu-open .nav-links{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #E4E6EF;box-shadow:0 20px 40px rgba(15,17,23,.08);padding:8px 16px 16px}
+  nav.menu-open .nav-links a{display:block;padding:14px 4px;font-size:16px;color:#0F1117;border-bottom:1px solid #ECEEF5}
+}
+@media(max-width:420px){.nav-right .btn-violet{padding:8px 14px;font-size:13px}}
+
+/* ── Help chat widget ── */
+.ax-chat{position:fixed;right:20px;bottom:20px;z-index:1000;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0F1117}
+.ax-chat [hidden]{display:none!important}
+.ax-launch{width:60px;height:60px;border-radius:50%;border:none;background:#5B4FE8;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(91,79,232,.45);transition:transform .2s,background .2s;position:relative;margin-left:auto}
+.ax-launch:hover{background:#7B72F0;transform:scale(1.05)}
+.ax-launch svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;position:absolute;transition:opacity .2s,transform .2s}
+.ax-i-close{opacity:0;transform:rotate(-90deg)}
+.ax-open .ax-i-chat{opacity:0;transform:rotate(90deg)}
+.ax-open .ax-i-close{opacity:1;transform:none}
+.ax-badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+.ax-teaser{position:absolute;right:0;bottom:74px;width:270px;background:#fff;border:1px solid #E4E6EF;border-radius:16px 16px 4px 16px;box-shadow:0 16px 40px rgba(15,17,23,.14);padding:14px 32px 14px 16px;cursor:pointer;animation:axUp .35s ease}
+.ax-teaser-msg{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.5;color:#3D4257}
+.ax-teaser-msg b{color:#0F1117;font-size:14px}
+.ax-teaser-x{position:absolute;top:6px;right:8px;border:none;background:none;font-size:18px;line-height:1;color:#A8ADCA;cursor:pointer;padding:4px}
+.ax-teaser-x:hover{color:#0F1117}
+
+.ax-panel{position:absolute;right:0;bottom:76px;width:370px;height:min(580px,calc(100vh - 110px));background:#fff;border:1px solid #E4E6EF;border-radius:20px;box-shadow:0 24px 64px rgba(15,17,23,.2);display:flex;flex-direction:column;overflow:hidden;animation:axUp .25s ease}
+@keyframes axUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ax-head{display:flex;align-items:center;gap:11px;padding:16px 16px 16px 18px;background:#5B4FE8;color:#fff}
+.ax-av{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.ax-av-mark{width:20px;height:20px;border:2.5px solid #fff;border-radius:50%;position:relative}
+.ax-av-mark::after{content:'';position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ax-av::after{content:'';position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#00C07F;border:2px solid #5B4FE8}
+.ax-who{flex:1;min-width:0}
+.ax-name{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ax-status{font-size:12px;color:rgba(255,255,255,.75)}
+.ax-min{width:34px;height:34px;border-radius:10px;border:none;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ax-min:hover{background:rgba(255,255,255,.25)}
+.ax-min svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.ax-msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;background:#F5F6FA}
+.ax-row{display:flex}
+.ax-row.ax-user{justify-content:flex-end}
+.ax-bubble{max-width:84%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere}
+.ax-bot .ax-bubble{background:#fff;border:1px solid #E4E6EF;border-radius:4px 14px 14px 14px;color:#0F1117}
+.ax-user .ax-bubble{background:#5B4FE8;color:#fff;border-radius:14px 4px 14px 14px}
+.ax-bubble a{color:#5B4FE8;font-weight:600}
+.ax-user .ax-bubble a{color:#fff}
+.ax-typing{display:flex;gap:4px;align-items:center;padding:13px 14px}
+.ax-typing i{width:6px;height:6px;border-radius:50%;background:#7C82A0;animation:axDot .9s ease-in-out infinite}
+.ax-typing i:nth-child(2){animation-delay:.15s}.ax-typing i:nth-child(3){animation-delay:.3s}
+@keyframes axDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.ax-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px;background:#F5F6FA}
+.ax-chips:empty{display:none}
+.ax-chip{font:inherit;font-size:12.5px;font-weight:600;color:#5B4FE8;background:#fff;border:1.5px solid rgba(91,79,232,.3);border-radius:100px;padding:6px 12px;cursor:pointer;transition:all .15s}
+.ax-chip:hover{background:#5B4FE8;color:#fff;border-color:#5B4FE8}
+.ax-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E4E6EF;background:#fff}
+.ax-in{flex:1;min-width:0;font:inherit;font-size:14px;border:1px solid #D0D3E4;border-radius:12px;padding:10px 12px;outline:none;color:#0F1117;background:#F8F9FC}
+.ax-in:focus{border-color:#5B4FE8;background:#fff;box-shadow:0 0 0 3px rgba(91,79,232,.1)}
+.ax-send{width:42px;border:none;border-radius:12px;background:#5B4FE8;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ax-send:hover{background:#7B72F0}
+.ax-send svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.ax-foot{font-size:11px;color:#A8ADCA;text-align:center;padding:0 12px 10px;background:#fff}
+.ax-foot a{color:#7C82A0}
+@media(max-width:560px){
+  .ax-chat{right:14px;bottom:14px}
+  .ax-open .ax-launch{display:none}
+  .ax-panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0;border:none;bottom:0}
+  .ax-teaser{width:240px;bottom:70px}
+}
+@media print{.ax-chat{display:none}}

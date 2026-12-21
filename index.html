@@ -8,6 +8,12 @@
 <meta property="og:title" content="Aixent — AI Voice & Chat Agents for B2B Teams">
 <meta property="og:description" content="AI voice agents, chat agents, and outreach bots — deployed for your team in 5 days. No engineers. Fully managed.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://upgate-in.github.io/aixent.io/">
+<meta property="og:image" content="https://upgate-in.github.io/aixent.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5B4FE8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235B4FE8'/%3E%3Ccircle cx='16' cy='16' r='7.75' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -393,6 +399,8 @@ footer .logo-text span{color:#A78BFA}
   .testi-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/demos.css">
 </head>
 <body>
 
@@ -403,13 +411,15 @@ footer .logo-text span{color:#A78BFA}
     <div class="logo-mark"></div>
     <span class="logo-text">aix<span>ent</span></span>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="#agents">Agents</a></li>
+    <li><a href="#demo">Live Demo</a></li>
     <li><a href="#usecases">Use Cases</a></li>
     <li><a href="#how">How it Works</a></li>
     <li><a href="#pricing">Pricing</a></li>
   </ul>
   <div class="nav-right">
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
     <a href="#cta" class="btn-violet">Get started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
@@ -431,7 +441,7 @@ footer .logo-text span{color:#A78BFA}
     <h1 class="hero-h1">Your business never<br><span class="grad">stops talking.</span></h1>
     <p class="hero-sub">AI voice agents, chat agents, and outreach bots — deployed for your team in 5 days. No engineers. Fully managed.</p>
     <div class="hero-actions">
-      <a href="#cta" class="btn-violet btn-violet-lg">
+      <a href="#demo" class="btn-violet btn-violet-lg" data-play-call>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Try a live demo
       </a>
@@ -495,7 +505,7 @@ footer .logo-text span{color:#A78BFA}
               <div class="platform-title">Agent Dashboard</div>
               <div class="platform-subtitle">3 agents active · Last updated just now</div>
             </div>
-            <button class="btn-violet" style="font-size:13px;padding:8px 16px">+ New Agent</button>
+            <span class="btn-violet" aria-hidden="true" style="font-size:13px;padding:8px 16px;pointer-events:none">+ New Agent</span>
           </div>
           <div class="stat-row">
             <div class="stat-card">
@@ -552,6 +562,7 @@ footer .logo-text span{color:#A78BFA}
     <div class="section-eyebrow">// voice avatars</div>
     <h2 class="section-h2">Pick your agent's personality.</h2>
     <p class="section-p">12 AI voices — choose the tone, language, and personality that fits your brand perfectly.</p>
+    <div class="carousel-hint">🔊 Tap any agent to hear their voice</div>
   </div>
   <div class="carousel-track-wrap">
     <div class="carousel-track" id="carouselTrack">
@@ -561,12 +572,12 @@ footer .logo-text span{color:#A78BFA}
 </section>
 
 <!-- VOICE CALL DEMO -->
-<section class="voice-section">
+<section class="voice-section" id="demo">
   <div class="voice-inner">
     <div class="reveal">
-      <div class="section-eyebrow">// live call demo</div>
+      <div class="section-eyebrow">// sample call</div>
       <h2 class="section-h2">Hear it in action.</h2>
-      <p class="section-p" style="margin-bottom:28px">Real calls, real conversations. Your agent answers, qualifies, and books — all without a human in the loop.</p>
+      <p class="section-p" style="margin-bottom:28px">Press play and listen to Aira handle a property enquiry, from hello to a booked site visit, without a human in the loop.</p>
       <ul class="use-points" style="margin-bottom:0">
         <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Natural conversation flow, not robotic IVR</li>
         <li><span class="use-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Handles objections, FAQs, and rebooking</li>
@@ -583,7 +594,7 @@ footer .logo-text span{color:#A78BFA}
             <div class="demo-topbar-sub">+91 98765 43210</div>
           </div>
         </div>
-        <span class="demo-topbar-badge">● LIVE CALL</span>
+        <span class="demo-topbar-badge">▶ SAMPLE CALL</span>
       </div>
       <div class="call-visual">
         <div class="call-avatar-big">
@@ -595,8 +606,9 @@ footer .logo-text span{color:#A78BFA}
           </div>
         </div>
         <div class="call-name">Inbound — Real Estate Enquiry</div>
-        <div class="call-status">Connected · 1:24</div>
-        <div class="live-waveform" id="liveWave"></div>
+        <div class="call-status idle">Sample call · tap play to listen</div>
+        <button class="call-play" type="button"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></svg><span>Play the call</span></button>
+        <div class="live-waveform" id="liveWave" aria-hidden="true"></div>
         <div class="transcript-scroll" id="transcript">
           <div class="transcript-line"><span class="t-who ai">AIRA</span><span class="t-text">Thanks for calling Prestige Properties. I'm Aira, how can I help you today?</span></div>
           <div class="transcript-line"><span class="t-who">CALLER</span><span class="t-text">Hi, I wanted to know about the 2BHK flats in Sector 62.</span></div>
@@ -605,11 +617,12 @@ footer .logo-text span{color:#A78BFA}
           <div class="transcript-line"><span class="t-who ai">AIRA</span><span class="t-text">I'd love to set that up! Are you free this Saturday at 11 AM or Sunday at 3 PM?</span></div>
         </div>
         <div class="call-controls">
-          <button class="ctrl-btn" title="Mute">🔇</button>
-          <button class="ctrl-btn" title="Hold">⏸</button>
-          <button class="ctrl-btn" title="Transfer">↗</button>
-          <button class="ctrl-btn end" title="End call">📵</button>
+          <button class="ctrl-btn" type="button" data-ctrl="mute" title="Mute" aria-label="Mute" aria-pressed="false">🔇</button>
+          <button class="ctrl-btn" type="button" data-ctrl="hold" title="Hold" aria-label="Hold" aria-pressed="false">⏸</button>
+          <button class="ctrl-btn" type="button" data-ctrl="transfer" title="Transfer to a person" aria-label="Transfer to a person">↗</button>
+          <button class="ctrl-btn end" type="button" data-ctrl="end" title="End call" aria-label="End call">📵</button>
         </div>
+        <div class="call-outcome" hidden></div>
       </div>
     </div>
   </div>
@@ -624,10 +637,10 @@ footer .logo-text span{color:#A78BFA}
       <p class="section-p">From the first call to the last ticket — Aixent agents cover your entire customer journey.</p>
     </div>
     <div class="use-tabs reveal">
-      <button class="use-tab active" onclick="showTab('voice',this)"><span class="tab-icon">🎙️</span> Voice Calling</button>
-      <button class="use-tab" onclick="showTab('chat',this)"><span class="tab-icon">💬</span> Support Chat</button>
-      <button class="use-tab" onclick="showTab('sales',this)"><span class="tab-icon">📧</span> Sales Outreach</button>
-      <button class="use-tab" onclick="showTab('whatsapp',this)"><span class="tab-icon">📱</span> WhatsApp</button>
+      <button class="use-tab active" type="button" role="tab" onclick="showTab('voice',this)"><span class="tab-icon">🎙️</span> Voice Calling</button>
+      <button class="use-tab" type="button" role="tab" onclick="showTab('chat',this)"><span class="tab-icon">💬</span> Support Chat</button>
+      <button class="use-tab" type="button" role="tab" onclick="showTab('sales',this)"><span class="tab-icon">📧</span> Sales Outreach</button>
+      <button class="use-tab" type="button" role="tab" onclick="showTab('whatsapp',this)"><span class="tab-icon">📱</span> WhatsApp</button>
     </div>
 
     <!-- VOICE -->
@@ -645,20 +658,19 @@ footer .logo-text span{color:#A78BFA}
         <a href="#cta" class="btn-violet btn-violet-lg" data-interest="Voice agent">Deploy voice agent →</a>
       </div>
       <div class="use-visual">
-        <div style="background:var(--white);border-radius:var(--r-xl);border:1px solid var(--border);padding:20px">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
-            <div style="width:40px;height:40px;border-radius:50%;background:var(--violet-dim);display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--violet-border)">🎙️</div>
-            <div><div style="font-size:13px;font-weight:600">Aira · Sales Agent</div><div style="font-size:11px;color:var(--green);font-family:var(--mono);display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite"></span>Handling 3 calls</div></div>
-            <div style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink3)">02:47</div>
+        <div class="ivr" id="ivr">
+          <div class="ivr-head">
+            <div class="ivr-av">🎙️</div>
+            <div><div class="ivr-name">Aira · Sales Agent</div><div class="ivr-state">Ready to take your call</div></div>
+            <div class="ivr-timer">0:00</div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
-            <div style="display:flex;gap:8px"><span style="font-size:10px;font-weight:700;color:var(--violet);font-family:var(--mono);width:38px;flex-shrink:0;margin-top:2px">AIRA</span><span style="color:var(--ink2)">Good afternoon! Thanks for calling. How can I assist you?</span></div>
-            <div style="display:flex;gap:8px"><span style="font-size:10px;font-weight:700;color:var(--ink3);font-family:var(--mono);width:38px;flex-shrink:0;margin-top:2px">YOU</span><span style="color:var(--ink3)">I need to book a site visit for the Noida project.</span></div>
-            <div style="display:flex;gap:8px"><span style="font-size:10px;font-weight:700;color:var(--violet);font-family:var(--mono);width:38px;flex-shrink:0;margin-top:2px">AIRA</span><span style="color:var(--ink2)">Of course! I have slots Saturday 10 AM and Sunday 2 PM. Which works for you?</span></div>
-            <div style="display:flex;align-items:center;gap:3px;margin-top:4px">
-              <span style="font-size:10px;color:var(--ink4);font-family:var(--mono)">AIRA is typing</span>
-              <span style="display:flex;gap:2px"><span style="width:4px;height:4px;background:var(--ink3);border-radius:50%;animation:td .9s ease-in-out infinite"></span><span style="width:4px;height:4px;background:var(--ink3);border-radius:50%;animation:td .9s ease-in-out infinite;animation-delay:.15s"></span><span style="width:4px;height:4px;background:var(--ink3);border-radius:50%;animation:td .9s ease-in-out infinite;animation-delay:.3s"></span></span>
-            </div>
+          <div class="ivr-log" aria-live="polite">
+            <div class="ivr-intro"><b>Talk to Aira yourself 🎧</b>Call a demo real-estate line, pick what to say, and hear how Aira answers, books visits, switches to Hindi or hands over to a person. Turn your sound on.</div>
+          </div>
+          <div class="ivr-foot">
+            <div class="ivr-choices"></div>
+            <div class="ivr-hint" hidden>↑ Pick what you'd say</div>
+            <div class="ivr-actions"><button class="ivr-call" type="button">📞 Call Aira</button></div>
           </div>
         </div>
       </div>
@@ -681,14 +693,15 @@ footer .logo-text span{color:#A78BFA}
         <div class="chat-ui">
           <div class="chat-header-bar">
             <div class="chat-av">🤖</div>
-            <div><div class="chat-nm">Zara · Support Agent</div><div class="chat-st">● Online — replies instantly</div></div>
+            <div><div class="chat-nm">Zara · NovaMart Support</div><div class="chat-st">● Online — replies instantly</div></div><span class="demo-store">Demo store</span>
           </div>
           <div class="chat-body" id="usecase-chat">
-            <div class="chat-row"><div class="ca bot">Z</div><div class="cb bot">Hi! I'm Zara. What can I help you with today?</div></div>
+            <div class="chat-row"><div class="ca bot">Z</div><div class="cb bot">Hi! I'm Zara from NovaMart. I can track orders, start refunds and answer delivery questions. What do you need?</div></div>
           </div>
+          <div class="demo-chips" id="uc-chips"></div>
           <div class="chat-input-row">
-            <input class="ci" placeholder="Type a question..." id="uc-chat-input" onkeydown="if(event.key==='Enter')sendUCChat()">
-            <button class="cs" onclick="sendUCChat()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            <input class="ci" placeholder="Type a question..." aria-label="Message Zara" maxlength="300" id="uc-chat-input" onkeydown="if(event.key==='Enter')sendUCChat()">
+            <button class="cs" type="button" aria-label="Send" onclick="sendUCChat()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
           </div>
         </div>
       </div>
@@ -708,22 +721,48 @@ footer .logo-text span{color:#A78BFA}
         <a href="#cta" class="btn-violet btn-violet-lg" data-interest="Sales outreach">Deploy outreach agent →</a>
       </div>
       <div class="use-visual">
-        <div class="email-visual">
+        <form class="seq-form" id="seqForm">
+          <div class="seq-fields">
+            <label>Prospect's first name<input name="first" value="Rahul" maxlength="40" required></label>
+            <label>Their company<input name="company" value="NovaMart" maxlength="60" required></label>
+            <label>Industry
+              <select name="industry">
+                <option value="ecommerce">E-commerce</option>
+                <option value="saas">SaaS</option>
+                <option value="realestate">Real estate</option>
+                <option value="finance">Finance</option>
+                <option value="education">Education</option>
+                <option value="healthcare">Healthcare</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn-violet seq-go" type="submit">✨ Write the sequence</button>
+        </form>
+        <div class="email-visual" id="seqOut">
           <div class="email-card">
             <div class="email-day">Day 1 · Intro email</div>
-            <div class="email-subj">Quick question about [Company]'s support costs</div>
-            <div class="email-prev">Hi Rahul, congrats on the Series A! Most teams at your stage are drowning in support tickets. We helped NovaMart cut theirs by 78%...</div>
+            <div class="email-subj">Quick question about NovaMart's order queries</div>
+            <div class="email-prev">Hi Rahul, most D2C and e-commerce brands we talk to spend most of their support time on "where is my order?" and returns…</div>
           </div>
           <div class="email-card dim">
             <div class="email-day">Day 3 · Follow-up</div>
-            <div class="email-subj">Re: Support costs — one more thing</div>
-            <div class="email-prev">Just bumping this up — happy to show you a 10-min demo of exactly how it works for SaaS companies like yours.</div>
+            <div class="email-subj">Re: order queries at NovaMart</div>
+            <div class="email-prev">Hi Rahul, just bumping this up. Happy to show you a 10-minute demo…</div>
           </div>
           <div class="email-card dim2">
             <div class="email-day">Day 7 · Breakup</div>
             <div class="email-subj">Closing the loop</div>
-            <div class="email-prev">I'll stop filling your inbox — but if the timing changes, I'm one message away.</div>
+            <div class="email-prev">Hi Rahul, I'll stop filling your inbox…</div>
           </div>
+        </div>
+        <div class="seq-reply" id="seqReply" hidden>
+          <div class="seq-reply-label">Now see how the agent handles a reply</div>
+          <div class="seq-replies">
+            <button class="demo-chip" type="button" data-reply="yes">👍 "Sounds interesting"</button>
+            <button class="demo-chip" type="button" data-reply="later">⏰ "Not right now"</button>
+            <button class="demo-chip" type="button" data-reply="stop">🚫 "Stop emailing me"</button>
+          </div>
+          <div class="seq-thread" id="seqThread"></div>
         </div>
       </div>
     </div>
@@ -742,18 +781,17 @@ footer .logo-text span{color:#A78BFA}
         <a href="#cta" class="btn-violet btn-violet-lg" data-interest="WhatsApp agent">Deploy WhatsApp agent →</a>
       </div>
       <div class="use-visual">
-        <div style="background:#075E54;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 16px;display:flex;align-items:center;gap:10px">
-          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px">🤖</div>
-          <div><div style="font-size:13px;font-weight:600;color:white">Kiran · Order Support</div><div style="font-size:11px;color:rgba(255,255,255,.6)">online</div></div>
+        <div class="wa-head">
+          <div class="wa-av">🤖</div>
+          <div><div class="wa-nm">Kiran · NovaMart Support</div><div class="wa-st" id="waStatus">online</div></div>
+          <span class="demo-store" style="background:rgba(255,255,255,.15);border-color:transparent;color:#fff">Demo</span>
         </div>
-        <div class="wa-visual" style="border-radius:0 0 var(--r-xl) var(--r-xl)">
-          <div class="wa-msg out">Where is my order #4821? <div class="wa-time">9:41 AM ✓✓</div></div>
-          <div class="wa-msg in">📦 Order #4821 is out for delivery! Arriving by 6 PM today. Track here: track.link/4821 <div class="wa-time">9:41 AM</div></div>
-          <div class="wa-msg out">Can I change the address? <div class="wa-time">9:42 AM ✓✓</div></div>
-          <div class="wa-msg in">Sure! Please share the new address and I'll update it before dispatch 🙌 <div class="wa-time">9:42 AM</div></div>
-          <div class="wa-msg out">New address: 42 MG Road, Sector 14, Gurugram <div class="wa-time">9:43 AM ✓</div></div>
-          <div class="wa-msg in" style="opacity:.7">Got it! Updating now... ⚙️</div>
-        </div>
+        <div class="wa-visual live" id="waBody" aria-live="polite"></div>
+        <div class="wa-quick" id="waQuick"></div>
+        <form class="wa-input" id="waForm" autocomplete="off">
+          <input id="waInput" placeholder="Type a message" aria-label="WhatsApp message" maxlength="200">
+          <button class="wa-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+        </form>
       </div>
     </div>
   </div>
@@ -885,7 +923,7 @@ footer .logo-text span{color:#A78BFA}
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testi-section">
+<section class="testi-section" id="results">
   <div class="testi-inner">
     <div class="center reveal">
       <div class="section-eyebrow">// client results</div>
@@ -917,7 +955,7 @@ footer .logo-text span{color:#A78BFA}
     <div class="section-eyebrow" style="color:rgba(255,255,255,.6)">// get started</div>
     <h2>Deploy your first<br>AI agent today.</h2>
     <p>5-day setup. No engineers. Managed forever.<br>Your first demo is on us.</p>
-    <form class="demo-form" id="demoForm" action="https://formsubmit.co/hello@aixent.io" method="POST">
+    <form class="demo-form" id="demoForm" action="https://formsubmit.co/upgate.in@gmail.com" method="POST">
       <div class="df-head">
         <div class="df-title">Book a free demo</div>
         <div class="df-sub">Tell us what you need. We'll reach out within 24 hours.</div>
@@ -955,7 +993,7 @@ footer .logo-text span{color:#A78BFA}
       <div class="df-sub">We'll reach out within 24 hours to schedule your demo.</div>
     </div>
     <div class="cta-actions" style="margin-top:22px">
-      <a class="btn-white-ghost" href="mailto:hello@aixent.io?subject=Talk%20to%20the%20Aixent%20team">Prefer email? Talk to our team →</a>
+      <button class="btn-white-ghost" type="button" data-open-chat="">💬 Prefer to chat? Ask us anything →</button>
     </div>
   </div>
 </section>
@@ -967,139 +1005,12 @@ footer .logo-text span{color:#A78BFA}
   <div class="footer-right">
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
-    <a href="mailto:hello@aixent.io">hello@aixent.io</a>
+    <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a>
   </div>
 </footer>
 
-<script>
-// ── AVATAR CAROUSEL DATA ──
-const avatars = [
-  { emoji:'👩‍💼', name:'Aira', role:'Sales specialist', tag:'voice', tagLabel:'VOICE', color:'rgba(91,79,232,.1)' },
-  { emoji:'🧑‍💻', name:'Kiran', role:'Tech support', tag:'c', tagLabel:'CHAT', color:'rgba(0,192,127,.1)' },
-  { emoji:'👨‍🎤', name:'Arjun', role:'Outbound caller', tag:'v', tagLabel:'VOICE', color:'rgba(91,79,232,.1)' },
-  { emoji:'👩‍🔬', name:'Zara', role:'Customer success', tag:'c', tagLabel:'CHAT', color:'rgba(0,192,127,.1)' },
-  { emoji:'🧑‍🏫', name:'Rahul', role:'Lead qualifier', tag:'s', tagLabel:'SALES', color:'rgba(59,130,246,.1)' },
-  { emoji:'👩‍🦱', name:'Priya', role:'WhatsApp agent', tag:'w', tagLabel:'WHATSAPP', color:'rgba(245,158,11,.1)' },
-  { emoji:'👨‍💼', name:'Dev', role:'Enterprise sales', tag:'v', tagLabel:'VOICE', color:'rgba(91,79,232,.1)' },
-  { emoji:'👩‍🦳', name:'Meera', role:'Support specialist', tag:'c', tagLabel:'CHAT', color:'rgba(0,192,127,.1)' },
-  { emoji:'🧑‍🎤', name:'Vivek', role:'Cold outreach', tag:'s', tagLabel:'SALES', color:'rgba(59,130,246,.1)' },
-  { emoji:'👩‍💻', name:'Anaya', role:'Order management', tag:'w', tagLabel:'WHATSAPP', color:'rgba(245,158,11,.1)' },
-  { emoji:'👨‍🔬', name:'Rishi', role:'Finance specialist', tag:'v', tagLabel:'VOICE', color:'rgba(91,79,232,.1)' },
-  { emoji:'👩‍🎓', name:'Siya', role:'HR assistant', tag:'c', tagLabel:'CHAT', color:'rgba(0,192,127,.1)' },
-];
-function makeCard(a) {
-  return `<div class="avatar-card" onclick="selectAvatar(this)">
-    <div class="avatar-face" style="background:${a.color}">
-      ${a.emoji}
-      <div class="voice-ring"></div><div class="voice-ring"></div>
-    </div>
-    <div class="avatar-name">${a.name}</div>
-    <div class="avatar-role">${a.role}</div>
-    <div class="avatar-tag"><span class="atag atag-${a.tag}">${a.tagLabel}</span></div>
-    <div class="waveform-mini">${Array(6).fill('<div class="wm-bar"></div>').join('')}</div>
-  </div>`;
-}
-const track = document.getElementById('carouselTrack');
-const doubled = [...avatars, ...avatars];
-track.innerHTML = doubled.map(makeCard).join('');
-function selectAvatar(el){
-  document.querySelectorAll('.avatar-card').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-}
-
-// ── LIVE WAVEFORM ──
-const wave = document.getElementById('liveWave');
-for(let i=0;i<28;i++){
-  const b = document.createElement('div');
-  b.className = 'lw-bar';
-  b.style.cssText = `height:${Math.random()*36+6}px;animation:wmAnim ${.5+Math.random()*.8}s ease-in-out infinite;animation-delay:${Math.random()*1}s`;
-  wave.appendChild(b);
-}
-
-// ── USE CASE TABS ──
-function showTab(id, btn) {
-  document.querySelectorAll('.use-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.use-panel').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('tab-'+id).classList.add('active');
-}
-
-// ── CHAT DEMO ──
-const botReply = {
-  default:["I can help with that! Let me check for you.","Sure thing — could you share your order number?","Great question. Based on our policy here's what applies..."],
-  refund:["Refunds go back to your original payment in 5–7 business days. Want me to initiate one?"],
-  order:["I can track that right away! Share your order ID and I'll pull the details."],
-  price:["Plans start at ₹15,000/month. Want me to connect you with our team for a custom quote?"],
-  hi:["Hi! I'm Zara, your support agent. I can help with orders, refunds, pricing, and more. What do you need?"],
-  agent:["Aixent agents handle voice calls, chat support, and WhatsApp — all managed by our team. Want a demo?"],
-};
-function sendUCChat(){
-  const inp = document.getElementById('uc-chat-input');
-  const body = document.getElementById('usecase-chat');
-  const text = inp.value.trim(); if(!text) return;
-  const safe = text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  body.innerHTML += `<div class="chat-row user"><div class="ca usr">U</div><div class="cb usr">${safe}</div></div>`;
-  inp.value = ''; body.scrollTop=9999;
-  const tid='t'+Date.now();
-  body.innerHTML += `<div id="${tid}" class="chat-row"><div class="ca bot">Z</div><div class="typing-ind"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
-  body.scrollTop=9999;
-  setTimeout(()=>{
-    const el=document.getElementById(tid); if(el)el.remove();
-    const l=text.toLowerCase();
-    let r=botReply.default[Math.floor(Math.random()*botReply.default.length)];
-    if(l.includes('refund')||l.includes('return'))r=botReply.refund[0];
-    else if(l.includes('order')||l.includes('track')||l.includes('delivery'))r=botReply.order[0];
-    else if(l.includes('price')||l.includes('cost')||l.includes('plan'))r=botReply.price[0];
-    else if(l.includes('hi')||l.includes('hello')||l.includes('hey'))r=botReply.hi[0];
-    else if(l.includes('agent')||l.includes('voice')||l.includes('chat'))r=botReply.agent[0];
-    body.innerHTML+=`<div class="chat-row"><div class="ca bot">Z</div><div class="cb bot">${r}</div></div>`;
-    body.scrollTop=9999;
-  },1100);
-}
-
-// ── DEMO REQUEST FORM ──
-// Submissions are emailed to hello@aixent.io through FormSubmit (formsubmit.co).
-// The first submission triggers a one-time activation email to that inbox.
-const DEMO_ENDPOINT = 'https://formsubmit.co/ajax/hello@aixent.io';
-const demoForm = document.getElementById('demoForm');
-const dfStatus = document.getElementById('dfStatus');
-document.querySelectorAll('a[data-interest],a[data-plan]').forEach(a => a.addEventListener('click', () => {
-  if (a.dataset.interest) document.getElementById('dfInterest').value = a.dataset.interest;
-  if (a.dataset.plan) document.getElementById('dfPlan').value = a.dataset.plan;
-}));
-function demoMailto(data){
-  const lines = ['Name: '+data.name,'Company: '+data.company,'Email: '+data.email,'Phone: '+(data.phone||'-'),'Interested in: '+data.interest,'Plan: '+data.plan,'','Message:',data.message||'-'];
-  return 'mailto:hello@aixent.io?subject='+encodeURIComponent('Demo request: '+data.company)+'&body='+encodeURIComponent(lines.join('\n'));
-}
-demoForm.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!demoForm.reportValidity()) return;
-  const data = Object.fromEntries(new FormData(demoForm));
-  if (data._honey) return;
-  const btn = demoForm.querySelector('.df-submit'), label = btn.querySelector('span');
-  btn.disabled = true; label.textContent = 'Sending…';
-  dfStatus.className = 'df-status'; dfStatus.textContent = '';
-  try {
-    const res = await fetch(DEMO_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(data) });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || ('HTTP '+res.status));
-    const done = document.getElementById('dfDone');
-    demoForm.hidden = true; done.hidden = false;
-    done.focus({ preventScroll: true });
-    document.getElementById('cta').scrollLeft = 0;
-  } catch (err) {
-    dfStatus.className = 'df-status err';
-    dfStatus.innerHTML = 'We couldn\'t send your request. <a id="dfMail">Email it to hello@aixent.io instead →</a>';
-    document.getElementById('dfMail').href = demoMailto(data);
-    btn.disabled = false; label.textContent = 'Try again';
-  }
-});
-
-// ── SCROLL REVEAL ──
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
-},{threshold:0.08});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-</script>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
 </body>
 </html>
