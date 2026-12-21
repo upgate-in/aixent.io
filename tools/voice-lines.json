@@ -1,0 +1,43 @@
+{
+  "_about": "Every voice clip on the site. Regenerate with: python tools/make_audio.py (see README). 'text' is what is spoken; the on-screen transcript lives in assets/demos.js. 'phone' adds a telephone-line filter.",
+  "clips": [
+    {"id": "avatar-aira",   "voice": "af_heart",   "lang": "en-us", "text": "Hi, I'm Aira. I answer every sales call in seconds, qualify the lead, and book the meeting straight into your calendar."},
+    {"id": "avatar-kiran",  "voice": "hm_psi",     "lang": "hi",    "text": "नमस्ते, मैं किरन हूँ। आपके कस्टमर्स की टेक्निकल प्रॉब्लम्स, मैं चौबीसों घंटे सॉल्व करता हूँ।"},
+    {"id": "avatar-arjun",  "voice": "am_michael", "lang": "en-us", "text": "Hey, this is Arjun. I make outbound calls for your team. Follow-ups, reminders and renewals, and I never forget to call back."},
+    {"id": "avatar-zara",   "voice": "bf_emma",    "lang": "en-gb", "text": "Hello, I'm Zara. I look after your customers after they buy, so every question gets a friendly, accurate answer."},
+    {"id": "avatar-rahul",  "voice": "hm_omega",   "lang": "hi",    "text": "हाय, मैं राहुल हूँ। मैं हर लीड से सही सवाल पूछता हूँ, और सिर्फ़ गंभीर खरीदारों को आपकी सेल्स टीम तक पहुँचाता हूँ।"},
+    {"id": "avatar-priya",  "voice": "hf_alpha",   "lang": "hi",    "text": "नमस्ते! मैं प्रिया हूँ। व्हाट्सऐप पर ऑर्डर, डिलीवरी और रिटर्न से जुड़े हर सवाल का जवाब, मैं तुरंत देती हूँ।"},
+    {"id": "avatar-dev",    "voice": "bm_george",  "lang": "en-gb", "text": "Good afternoon, I'm Dev. I handle enterprise enquiries with care, from the first call to a booked meeting with your senior team."},
+    {"id": "avatar-meera",  "voice": "hf_beta",    "lang": "hi",    "text": "नमस्ते, मैं मीरा हूँ। आपकी सपोर्ट टीम का काम आधा करने के लिए, मैं आम सवालों के जवाब ख़ुद देती हूँ।"},
+    {"id": "avatar-vivek",  "voice": "am_fenrir",  "lang": "en-us", "text": "Hi, Vivek here. I write personalised outreach, handle the replies, and book demos while your team focuses on closing."},
+    {"id": "avatar-anaya",  "voice": "af_bella",   "lang": "en-us", "text": "Hi, I'm Anaya. Where's my order? Can I change the address? I answer questions like these instantly, any time of day."},
+    {"id": "avatar-rishi",  "voice": "bm_lewis",   "lang": "en-gb", "text": "Hello, I'm Rishi. I help customers with payments, invoices and E M I options, clearly and without the hold music."},
+    {"id": "avatar-siya",   "voice": "af_kore",    "lang": "en-us", "text": "Hi, I'm Siya. I answer your employees' H R questions, from leave balances to policies, so your H R team can focus on people."},
+
+    {"id": "call-01", "voice": "af_heart",   "lang": "en-us", "text": "Thanks for calling Prestige Properties. I'm Aira. How can I help you today?"},
+    {"id": "call-02", "voice": "am_michael", "lang": "en-us", "phone": true, "text": "Hi, I wanted to know about the two B H K flats in Sector sixty-two."},
+    {"id": "call-03", "voice": "af_heart",   "lang": "en-us", "text": "Great choice! We have four units available, starting at sixty-eight lakh rupees. Are you looking to buy, or to invest?"},
+    {"id": "call-04", "voice": "am_michael", "lang": "en-us", "phone": true, "text": "To buy, for self use. When can I visit?"},
+    {"id": "call-05", "voice": "af_heart",   "lang": "en-us", "text": "I'd love to set that up! Are you free this Saturday at eleven A M, or Sunday at three P M?"},
+    {"id": "call-06", "voice": "am_michael", "lang": "en-us", "phone": true, "text": "Saturday at eleven works."},
+    {"id": "call-07", "voice": "af_heart",   "lang": "en-us", "text": "Perfect. You're booked for Saturday at eleven A M. May I have your name for the visit?"},
+    {"id": "call-08", "voice": "am_michael", "lang": "en-us", "phone": true, "text": "It's Rohan Mehta."},
+    {"id": "call-09", "voice": "af_heart",   "lang": "en-us", "text": "Thank you, Rohan. I've sent the location and a confirmation to your WhatsApp. See you on Saturday!"},
+
+    {"id": "ivr-greet",     "voice": "af_heart", "lang": "en-us", "text": "Good afternoon, thanks for calling Prestige Properties! I'm Aira. How can I help you today?"},
+    {"id": "ivr-visit",     "voice": "af_heart", "lang": "en-us", "text": "Of course! I have slots this Saturday at ten A M, and Sunday at two P M. Which works better for you?"},
+    {"id": "ivr-sat",       "voice": "af_heart", "lang": "en-us", "text": "Done! You're booked for Saturday at ten A M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"},
+    {"id": "ivr-sun",       "voice": "af_heart", "lang": "en-us", "text": "Done! You're booked for Sunday at two P M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"},
+    {"id": "ivr-neither",   "voice": "af_heart", "lang": "en-us", "text": "No problem. Our team also does weekday evenings. I'll have someone call you to fix a time that suits you. Is there anything else I can help with?"},
+    {"id": "ivr-price",     "voice": "af_heart", "lang": "en-us", "text": "Our two B H K homes start at sixty-eight lakh rupees, and three B H K homes start at ninety-two lakh. Would you like to see them in person?"},
+    {"id": "ivr-brochure",  "voice": "af_heart", "lang": "en-us", "text": "Sure! I've sent the brochure and floor plans to your WhatsApp. Is there anything else I can help with?"},
+    {"id": "ivr-transfer",  "voice": "af_heart", "lang": "en-us", "text": "Of course. I'm connecting you to our sales team now, and I've shared our conversation with them, so you won't have to repeat yourself."},
+    {"id": "ivr-bye",       "voice": "af_heart", "lang": "en-us", "text": "Thanks for calling Prestige Properties. Have a lovely day!"},
+    {"id": "ivr-hindi",     "voice": "af_heart", "lang": "en-us", "text": "Of course! Let me switch to Hindi."},
+    {"id": "ivr-hi-greet",  "voice": "hf_alpha", "lang": "hi",    "text": "जी बिल्कुल! आप साइट विज़िट बुक करना चाहेंगे, या कीमतों के बारे में जानना चाहेंगे?"},
+    {"id": "ivr-hi-visit",  "voice": "hf_alpha", "lang": "hi",    "text": "ज़रूर! शनिवार सुबह दस बजे, या रविवार दोपहर दो बजे, आपके लिए कौन सा समय ठीक रहेगा?"},
+    {"id": "ivr-hi-done",   "voice": "hf_alpha", "lang": "hi",    "text": "बहुत बढ़िया! आपकी विज़िट बुक हो गई है। लोकेशन मैंने आपके व्हाट्सऐप पर भेज दी है। धन्यवाद!"},
+    {"id": "ivr-hi-price",  "voice": "hf_alpha", "lang": "hi",    "text": "हमारे टू बीएचके घर, अड़सठ लाख रुपये से शुरू होते हैं। क्या आप इन्हें देखने आना चाहेंगे?"},
+    {"id": "ivr-hi-bye",    "voice": "hf_alpha", "lang": "hi",    "text": "कोई बात नहीं! जब चाहें, हमें कॉल करें। धन्यवाद!"}
+  ]
+}
