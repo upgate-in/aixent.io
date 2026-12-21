@@ -1,0 +1,913 @@
+{
+ "_about": "Every voice on the site, generated with ElevenLabs by tools/make_voices.py (see README). 'text' is what is spoken; 'show' is the on-screen text when it differs (digits, Latin-script Hinglish); 'tr' is the English translation shown under non-English lines. 'find' steers the automatic pick from the ElevenLabs voice library; set 'voice' to a voice ID (or 'public_owner_id/voice_id' for a library voice) to pin one. Voices with gallery:false are only used in the sample call and Talk to Aira.",
+ "settings": {
+  "model": "eleven_v3",
+  "fallback_models": [
+   "eleven_multilingual_v2"
+  ],
+  "v3_tags": true,
+  "output_format": "mp3_44100_128",
+  "stt_check": true,
+  "min_match": 0.8
+ },
+ "groups": [
+  {
+   "id": "en-in",
+   "label": "Indian English"
+  },
+  {
+   "id": "en-south",
+   "label": "South Indian English"
+  },
+  {
+   "id": "hi",
+   "label": "Hindi"
+  },
+  {
+   "id": "hi-dialect",
+   "label": "Hindi dialects"
+  },
+  {
+   "id": "regional",
+   "label": "Regional languages"
+  }
+ ],
+ "voices": [
+  {
+   "id": "aira",
+   "name": "Aira",
+   "emoji": "👩‍💼",
+   "role": "Sales specialist",
+   "group": "en-in",
+   "tag": "DELHI",
+   "label": "Indian English · Delhi",
+   "lang": "en",
+   "gender": "female",
+   "age": "young",
+   "tone": "friendly",
+   "find": {
+    "keywords": [
+     "indian",
+     "delhi",
+     "hindi accent"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hi, this is Aira from Prestige Properties! I pick up every enquiry within seconds, even at midnight, ask a few quick questions, and book your site visit straight into the calendar. So, shall we fix a time?"
+  },
+  {
+   "id": "arjun",
+   "name": "Arjun",
+   "emoji": "👨‍💼",
+   "role": "Outbound caller",
+   "group": "en-in",
+   "tag": "MUMBAI",
+   "label": "Indian English · Mumbai",
+   "lang": "en",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "confident",
+   "find": {
+    "keywords": [
+     "indian",
+     "mumbai",
+     "professional"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hello, good evening! Arjun here, calling from NovaMart. You'd left a couple of items in your cart, so I thought I'd check. Any questions on size or delivery? I can help you right now."
+  },
+  {
+   "id": "rishi",
+   "name": "Rishi",
+   "emoji": "👨‍🔬",
+   "role": "Finance specialist",
+   "group": "en-in",
+   "tag": "CALM",
+   "label": "Indian English · calm",
+   "lang": "en",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "calm",
+   "find": {
+    "keywords": [
+     "indian",
+     "calm",
+     "banking"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your EMI of twelve thousand five hundred rupees is due on the fifth. Would you like me to send the payment link on WhatsApp?",
+   "show": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your EMI of ₹12,500 is due on the 5th. Would you like me to send the payment link on WhatsApp?"
+  },
+  {
+   "id": "lakshmi",
+   "name": "Lakshmi",
+   "emoji": "👩‍🦱",
+   "role": "Customer support",
+   "group": "en-south",
+   "tag": "CHENNAI",
+   "label": "South Indian English · Chennai",
+   "lang": "en",
+   "gender": "female",
+   "age": "middle_aged",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "tamil",
+     "chennai",
+     "south indian"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hello, good morning! Lakshmi this side. Tell me, how can I help you? Your order is already dispatched, and it will reach you by tomorrow evening itself. No need to worry at all, I'll send you the tracking link right now."
+  },
+  {
+   "id": "karthik",
+   "name": "Karthik",
+   "emoji": "🧑‍💻",
+   "role": "Tech support",
+   "group": "en-south",
+   "tag": "BENGALURU",
+   "label": "South Indian English · Bengaluru",
+   "lang": "en",
+   "gender": "male",
+   "age": "young",
+   "tone": "reassuring",
+   "find": {
+    "keywords": [
+     "kannada",
+     "bangalore",
+     "bengaluru",
+     "south indian"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hi, Karthik here from the support team. Don't worry, we'll sort this out together. Just restart the app once and log in again. Is it working now? Super! Anything else, you can call me anytime."
+  },
+  {
+   "id": "sai",
+   "name": "Sai",
+   "emoji": "🧑‍🏫",
+   "role": "Sales executive",
+   "group": "en-south",
+   "tag": "HYDERABAD",
+   "label": "South Indian English · Hyderabad",
+   "lang": "en",
+   "gender": "male",
+   "age": "young",
+   "tone": "friendly",
+   "find": {
+    "keywords": [
+     "telugu",
+     "hyderabad",
+     "south indian"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hello sir, Sai here from Prestige Properties! I saw your enquiry for the three B H K in Gachibowli. Shall I block a site visit for you this Saturday morning? Ten thirty will be fine?",
+   "show": "Hello sir, Sai here from Prestige Properties! I saw your enquiry for the 3BHK in Gachibowli. Shall I block a site visit for you this Saturday morning? 10:30 will be fine?"
+  },
+  {
+   "id": "anjali",
+   "name": "Anjali",
+   "emoji": "👩‍⚕️",
+   "role": "Clinic receptionist",
+   "group": "en-south",
+   "tag": "KOCHI",
+   "label": "South Indian English · Kochi",
+   "lang": "en",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "malayalam",
+     "kerala",
+     "malayali",
+     "south indian"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hello, this is Anjali from City Care Clinic. Your appointment with Doctor Thomas is confirmed for Monday, ten thirty in the morning. Please come fifteen minutes early, okay? And do carry your old reports also.",
+   "show": "Hello, this is Anjali from City Care Clinic. Your appointment with Dr. Thomas is confirmed for Monday, 10:30 AM. Please come 15 minutes early, okay? And do carry your old reports also."
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "emoji": "👩",
+   "role": "WhatsApp agent",
+   "group": "hi",
+   "tag": "WARM",
+   "label": "Hindi · warm",
+   "lang": "hi",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "hindi",
+     "warm",
+     "friendly"
+    ]
+   },
+   "voice": "",
+   "text": "नमस्ते! मैं प्रिया बोल रही हूँ। आपका ऑर्डर पैक हो गया है, और कल शाम तक आपके घर पहुँच जाएगा। कुछ भी पूछना हो, तो बेझिझक मैसेज कीजिए, मैं यहीं हूँ!",
+   "tr": "Hello! This is Priya. Your order is packed and will reach your home by tomorrow evening. Anything you want to ask, just message me, I'm right here!"
+  },
+  {
+   "id": "rahul",
+   "name": "Rahul",
+   "emoji": "🧑‍💼",
+   "role": "Lead qualifier",
+   "group": "hi",
+   "tag": "ENERGETIC",
+   "label": "Hindi · energetic",
+   "lang": "hi",
+   "gender": "male",
+   "age": "young",
+   "tone": "excited",
+   "find": {
+    "keywords": [
+     "hindi",
+     "energetic",
+     "sales"
+    ]
+   },
+   "voice": "",
+   "text": "हैलो! मैं राहुल। बस दो मिनट दीजिए, आपके बजट में सबसे बढ़िया ऑप्शन बताता हूँ। और अगर पसंद आए, तो आज ही साइट विज़िट फ़िक्स कर देते हैं, ठीक है?",
+   "tr": "Hello! I'm Rahul. Give me just two minutes and I'll show you the best options in your budget. And if you like one, we'll fix a site visit today itself, okay?"
+  },
+  {
+   "id": "meera",
+   "name": "Meera",
+   "emoji": "👩‍🦳",
+   "role": "Banking & insurance",
+   "group": "hi",
+   "tag": "CALM",
+   "label": "Hindi · calm & formal",
+   "lang": "hi",
+   "gender": "female",
+   "age": "middle_aged",
+   "tone": "calm",
+   "find": {
+    "keywords": [
+     "hindi",
+     "calm",
+     "news",
+     "formal"
+    ]
+   },
+   "voice": "",
+   "text": "नमस्कार, मैं मीरा, आपकी इंश्योरेंस कंपनी से। आपकी पॉलिसी का प्रीमियम पंद्रह तारीख़ को देय है। आप चाहें, तो मैं अभी आपके फ़ोन पर पेमेंट लिंक भेज सकती हूँ।",
+   "show": "नमस्कार, मैं मीरा, आपकी इंश्योरेंस कंपनी से। आपकी पॉलिसी का प्रीमियम 15 तारीख़ को देय है। आप चाहें, तो मैं अभी आपके फ़ोन पर पेमेंट लिंक भेज सकती हूँ।",
+   "tr": "Good day, I'm Meera from your insurance company. Your policy premium is due on the 15th. If you like, I can send a payment link to your phone right now."
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "emoji": "🧑‍🎤",
+   "role": "Support, Hinglish",
+   "group": "hi",
+   "tag": "HINGLISH",
+   "label": "Hinglish · casual",
+   "lang": "hi",
+   "gender": "male",
+   "age": "young",
+   "tone": "casual",
+   "find": {
+    "keywords": [
+     "hinglish",
+     "young",
+     "casual"
+    ]
+   },
+   "voice": "",
+   "text": "Hey! Dev here. आपका ऑर्डर out for delivery है, बस एक-दो घंटे में पहुँच जाएगा। कोई भी doubt हो, तो बिंदास पूछो, मैं हूँ ना!",
+   "show": "Hey! Dev here. Aapka order out for delivery hai, bas ek-do ghante mein pahunch jayega. Koi bhi doubt ho, toh bindaas pucho, main hoon na!",
+   "tr": "Hey! Dev here. Your order is out for delivery, it'll reach you in an hour or two. Any doubts, just ask freely, I'm here!"
+  },
+  {
+   "id": "kiran",
+   "name": "Kiran",
+   "emoji": "👨‍🔧",
+   "role": "Tech support",
+   "group": "hi",
+   "tag": "PATIENT",
+   "label": "Hindi · patient",
+   "lang": "hi",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "reassuring",
+   "find": {
+    "keywords": [
+     "hindi",
+     "deep",
+     "mature"
+    ]
+   },
+   "voice": "",
+   "text": "जी, मैं किरन। आप बिल्कुल परेशान मत होइए, आपकी प्रॉब्लम हम अभी ठीक कर देते हैं। बस एक बार अपना रजिस्टर्ड मोबाइल नंबर बता दीजिए।",
+   "tr": "Yes, I'm Kiran. Please don't worry at all, we'll fix your problem right now. Just tell me your registered mobile number once."
+  },
+  {
+   "id": "gurpreet",
+   "name": "Gurpreet",
+   "emoji": "👳‍♂️",
+   "role": "Car service desk",
+   "group": "hi-dialect",
+   "tag": "PUNJABI",
+   "label": "Punjabi Hindi",
+   "lang": "hi",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "cheerful",
+   "find": {
+    "keywords": [
+     "punjabi",
+     "punjab",
+     "sikh",
+     "sardar"
+    ]
+   },
+   "voice": "",
+   "text": "सत श्री अकाल जी! मैं गुरप्रीत। ओ पाजी, कोई गल नहीं, आपकी गाड़ी की सर्विस कल सुबह दस बजे पक्की कर दी है। होर कुछ चाहिए हो, तो बेझिझक दस्सो जी!",
+   "tr": "Sat Sri Akal! I'm Gurpreet. No problem at all, brother, your car service is confirmed for tomorrow at 10 AM. If you need anything else, just tell me!"
+  },
+  {
+   "id": "sunil",
+   "name": "Sunil",
+   "emoji": "👨‍🌾",
+   "role": "Loan officer",
+   "group": "hi-dialect",
+   "tag": "HARYANVI",
+   "label": "Haryanvi Hindi",
+   "lang": "hi",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "cheerful",
+   "find": {
+    "keywords": [
+     "haryanvi",
+     "haryana",
+     "jat",
+     "rustic",
+     "desi"
+    ]
+   },
+   "voice": "",
+   "text": "राम राम जी! मैं सुनील। के हाल सै? थारे ट्रैक्टर का लोन पास हो गया सै, बधाई हो! बाकी के कागज़ काल ताईं भेज दियो, फेर पैसा सीधा खाते में आ ज्यागा।",
+   "tr": "Ram Ram! I'm Sunil. How are you? Your tractor loan has been approved, congratulations! Send the remaining papers by tomorrow, and the money will come straight into your account."
+  },
+  {
+   "id": "pooja",
+   "name": "Pooja",
+   "emoji": "👩‍🦰",
+   "role": "Delivery support",
+   "group": "hi-dialect",
+   "tag": "BIHARI",
+   "label": "Bihari Hindi",
+   "lang": "hi",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "bihari",
+     "bihar",
+     "bhojpuri",
+     "patna"
+    ]
+   },
+   "voice": "",
+   "text": "प्रणाम! हम पूजा बोल रहे हैं। आपका पार्सल कल्हे पहुँच जाएगा, एकदम पक्का। कउनो दिक्कत हो, तो हमको फ़ोन कर दीजिएगा, हम हैं न!",
+   "tr": "Pranam! This is Pooja speaking. Your parcel will reach you tomorrow, for sure. If there's any problem, just give me a call, I'm here!"
+  },
+  {
+   "id": "raghav",
+   "name": "Raghav",
+   "emoji": "🧔",
+   "role": "Home services",
+   "group": "hi-dialect",
+   "tag": "MP · INDORI",
+   "label": "MP Hindi · Indori",
+   "lang": "hi",
+   "gender": "male",
+   "age": "young",
+   "tone": "cheerful",
+   "find": {
+    "keywords": [
+     "indori",
+     "indore",
+     "bhopal",
+     "madhya pradesh",
+     "malwi"
+    ]
+   },
+   "voice": "",
+   "text": "हओ भिया, राम राम! अपन राघव बोल रहे हैं। आपकी बुकिंग एकदम पक्की हो गई है, कायको टेंशन लेने का? कल सुबह दस बजे अपनी टीम पहुँच जाएगी, गज़ब काम करेगी!",
+   "tr": "Yes brother, Ram Ram! Raghav here. Your booking is all confirmed, why take tension? Our team will reach you tomorrow at 10 AM and do a superb job!"
+  },
+  {
+   "id": "sameer",
+   "name": "Sameer",
+   "emoji": "😎",
+   "role": "Delivery support",
+   "group": "hi-dialect",
+   "tag": "MUMBAIYA",
+   "label": "Mumbaiya Hindi",
+   "lang": "hi",
+   "gender": "male",
+   "age": "young",
+   "tone": "casual",
+   "find": {
+    "keywords": [
+     "mumbai",
+     "bambaiya",
+     "tapori",
+     "bombay"
+    ]
+   },
+   "voice": "",
+   "text": "क्या बोलता है बॉस! अपुन समीर। आपका पार्सल कल पक्का पहुँचेगा, टेंशन नहीं लेने का। कुछ भी लफड़ा हुआ, तो सीधा अपुन को फ़ोन करने का, क्या!",
+   "tr": "What's up, boss! Sameer here. Your parcel will definitely arrive tomorrow, no tension. If there's any trouble at all, call me directly!"
+  },
+  {
+   "id": "zoya",
+   "name": "Zoya",
+   "emoji": "🧕",
+   "role": "Restaurant bookings",
+   "group": "hi-dialect",
+   "tag": "LUCKNOWI",
+   "label": "Lucknowi Hindi",
+   "lang": "hi",
+   "gender": "female",
+   "age": "middle_aged",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "lucknow",
+     "urdu",
+     "lucknowi",
+     "tehzeeb",
+     "soft"
+    ]
+   },
+   "voice": "",
+   "text": "आदाब! मैं ज़ोया। आप बिल्कुल फ़िक्र न करें, आपकी टेबल आज शाम आठ बजे के लिए बुक हो चुकी है। तशरीफ़ लाइएगा, हमें आपका इंतज़ार रहेगा।",
+   "tr": "Adaab! I'm Zoya. Please don't worry at all, your table is booked for 8 o'clock this evening. Do come, we'll be waiting for you."
+  },
+  {
+   "id": "kavya",
+   "name": "Kavya",
+   "emoji": "👩‍💻",
+   "role": "Order support",
+   "group": "regional",
+   "tag": "TAMIL",
+   "label": "Tamil",
+   "lang": "ta",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "tamil",
+     "chennai"
+    ]
+   },
+   "voice": "",
+   "text": "வணக்கம்! நான் காவ்யா. உங்க ஆர்டர் நாளைக்கு சாயங்காலம் வந்துடும். வேற ஏதாவது சந்தேகம் இருந்தா, தயங்காம கேளுங்க!",
+   "tr": "Vanakkam! I'm Kavya. Your order will arrive tomorrow evening. If you have any other doubts, feel free to ask!"
+  },
+  {
+   "id": "harsha",
+   "name": "Harsha",
+   "emoji": "👨‍💻",
+   "role": "Real estate sales",
+   "group": "regional",
+   "tag": "TELUGU",
+   "label": "Telugu",
+   "lang": "te",
+   "gender": "male",
+   "age": "young",
+   "tone": "friendly",
+   "find": {
+    "keywords": [
+     "telugu",
+     "hyderabad",
+     "andhra"
+    ]
+   },
+   "voice": "",
+   "text": "నమస్కారం! నేను హర్ష. మీ సైట్ విజిట్ ఈ శనివారం ఉదయం పది గంటలకు బుక్ అయింది. లొకేషన్ మీ వాట్సాప్‌కి పంపించాను. ఏమైనా సందేహాలుంటే అడగండి!",
+   "tr": "Namaskaram! I'm Harsha. Your site visit is booked for this Saturday at 10 AM. I've sent the location to your WhatsApp. Ask me if you have any questions!"
+  },
+  {
+   "id": "divya",
+   "name": "Divya",
+   "emoji": "👩‍⚕️",
+   "role": "Clinic receptionist",
+   "group": "regional",
+   "tag": "KANNADA",
+   "label": "Kannada",
+   "lang": "kn",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "kannada",
+     "bangalore",
+     "karnataka"
+    ]
+   },
+   "voice": "",
+   "text": "ನಮಸ್ಕಾರ! ನಾನು ದಿವ್ಯ. ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ. ಏನಾದ್ರೂ ಬದಲಾವಣೆ ಬೇಕಿದ್ರೆ ಹೇಳಿ, ನಾನು ಮಾಡ್ತೀನಿ.",
+   "tr": "Namaskara! I'm Divya. Your appointment is confirmed for tomorrow at 10 AM. If you need any change, just tell me and I'll do it."
+  },
+  {
+   "id": "arun",
+   "name": "Arun",
+   "emoji": "🧑‍💼",
+   "role": "Loan assistance",
+   "group": "regional",
+   "tag": "MALAYALAM",
+   "label": "Malayalam",
+   "lang": "ml",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "calm",
+   "find": {
+    "keywords": [
+     "malayalam",
+     "kerala",
+     "kochi"
+    ]
+   },
+   "voice": "",
+   "text": "നമസ്കാരം! ഞാൻ അരുൺ. നിങ്ങളുടെ ലോൺ അപേക്ഷ ഞങ്ങൾക്ക് കിട്ടി. ആവശ്യമുള്ള ഡോക്യുമെന്റുകൾ വാട്ട്സാപ്പിൽ അയച്ചാൽ മതി, ബാക്കിയെല്ലാം ഞങ്ങൾ നോക്കിക്കോളാം.",
+   "tr": "Namaskaram! I'm Arun. We've received your loan application. Just send the required documents on WhatsApp, and we'll take care of everything else."
+  },
+  {
+   "id": "riya",
+   "name": "Riya",
+   "emoji": "👩‍🎨",
+   "role": "Order support",
+   "group": "regional",
+   "tag": "BENGALI",
+   "label": "Bengali",
+   "lang": "bn",
+   "gender": "female",
+   "age": "young",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "bengali",
+     "bangla",
+     "kolkata"
+    ]
+   },
+   "voice": "",
+   "text": "নমস্কার! আমি রিয়া। আপনার অর্ডারটা কাল বিকেলের মধ্যে পৌঁছে যাবে। আর কিছু জানার থাকলে নির্দ্বিধায় জিজ্ঞেস করুন!",
+   "tr": "Nomoshkar! I'm Riya. Your order will arrive by tomorrow afternoon. If there's anything else you'd like to know, feel free to ask!"
+  },
+  {
+   "id": "omkar",
+   "name": "Omkar",
+   "emoji": "👨‍🏫",
+   "role": "Real estate sales",
+   "group": "regional",
+   "tag": "MARATHI",
+   "label": "Marathi",
+   "lang": "mr",
+   "gender": "male",
+   "age": "middle_aged",
+   "tone": "friendly",
+   "find": {
+    "keywords": [
+     "marathi",
+     "pune",
+     "maharashtra"
+    ]
+   },
+   "voice": "",
+   "text": "नमस्कार! मी ओंकार बोलतोय. तुमची साइट व्हिजिट या रविवारी सकाळी अकरा वाजता बुक झाली आहे. काही अडचण असेल तर नक्की कळवा!",
+   "tr": "Namaskar! This is Omkar. Your site visit is booked for this Sunday at 11 AM. If there's any problem, do let us know!"
+  },
+  {
+   "id": "hetal",
+   "name": "Hetal",
+   "emoji": "👩‍🍳",
+   "role": "Order support",
+   "group": "regional",
+   "tag": "GUJARATI",
+   "label": "Gujarati",
+   "lang": "gu",
+   "gender": "female",
+   "age": "middle_aged",
+   "tone": "warm",
+   "find": {
+    "keywords": [
+     "gujarati",
+     "ahmedabad",
+     "gujarat"
+    ]
+   },
+   "voice": "",
+   "text": "કેમ છો! હું હેતલ. તમારો ઓર્ડર આવતીકાલે સાંજ સુધીમાં પહોંચી જશે. બીજું કંઈ જોઈતું હોય તો ચોક્કસ કહેજો!",
+   "tr": "Kem chho! I'm Hetal. Your order will arrive by tomorrow evening. If you need anything else, do tell me!"
+  },
+  {
+   "id": "harleen",
+   "name": "Harleen",
+   "emoji": "👩‍🦱",
+   "role": "Clinic receptionist",
+   "group": "regional",
+   "tag": "PUNJABI",
+   "label": "Punjabi",
+   "lang": "pa",
+   "gender": "female",
+   "age": "young",
+   "tone": "cheerful",
+   "find": {
+    "keywords": [
+     "punjabi",
+     "punjab",
+     "amritsar"
+    ]
+   },
+   "voice": "",
+   "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਹਰਲੀਨ। ਤੁਹਾਡੀ ਅਪਾਇੰਟਮੈਂਟ ਕੱਲ੍ਹ ਸਵੇਰੇ ਦਸ ਵਜੇ ਪੱਕੀ ਹੋ ਗਈ ਹੈ। ਹੋਰ ਕੁਝ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ ਦੱਸੋ ਜੀ!",
+   "tr": "Sat Sri Akal! I'm Harleen. Your appointment is confirmed for tomorrow at 10 AM. Let me know if you need anything else!"
+  },
+  {
+   "id": "aira-hi",
+   "name": "Aira (Hindi)",
+   "emoji": "👩‍💼",
+   "role": "Sales specialist",
+   "group": "hi",
+   "tag": "HINDI",
+   "label": "Hindi",
+   "lang": "hi",
+   "gender": "female",
+   "age": "young",
+   "tone": "friendly",
+   "find": {
+    "keywords": [
+     "hindi",
+     "professional",
+     "customer service"
+    ]
+   },
+   "voice": "",
+   "text": "नमस्ते, मैं आइरा।",
+   "gallery": false
+  },
+  {
+   "id": "rohan",
+   "name": "Rohan (caller)",
+   "emoji": "🙂",
+   "role": "Caller",
+   "group": "en-in",
+   "tag": "CALLER",
+   "label": "Indian English",
+   "lang": "en",
+   "gender": "male",
+   "age": "young",
+   "tone": "neutral",
+   "find": {
+    "keywords": [
+     "indian",
+     "conversational"
+    ],
+    "accent": "indian"
+   },
+   "voice": "",
+   "text": "Hi.",
+   "gallery": false
+  },
+  {
+   "id": "rohan-hi",
+   "name": "Rohan (caller, Hindi)",
+   "emoji": "🙂",
+   "role": "Caller",
+   "group": "hi",
+   "tag": "CALLER",
+   "label": "Hindi",
+   "lang": "hi",
+   "gender": "male",
+   "age": "young",
+   "tone": "neutral",
+   "find": {
+    "keywords": [
+     "hindi",
+     "conversational",
+     "natural"
+    ]
+   },
+   "voice": "",
+   "text": "हाँ जी।",
+   "gallery": false
+  }
+ ],
+ "lines": [
+  {
+   "id": "call-en-01",
+   "speaker": "aira",
+   "text": "Thanks for calling Prestige Properties, this is Aira. How can I help you today?"
+  },
+  {
+   "id": "call-en-02",
+   "speaker": "rohan",
+   "text": "Hi, I wanted to know about the two B H K flats in Sector sixty-two.",
+   "phone": true,
+   "show": "Hi, I wanted to know about the 2BHK flats in Sector 62."
+  },
+  {
+   "id": "call-en-03",
+   "speaker": "aira",
+   "text": "Great choice! We have four units available, starting at sixty-eight lakhs. Are you looking to buy for yourself, or as an investment?",
+   "show": "Great choice! We have 4 units available, starting at ₹68 lakhs. Are you looking to buy for yourself, or as an investment?"
+  },
+  {
+   "id": "call-en-04",
+   "speaker": "rohan",
+   "text": "For self use. When can I come and see it?",
+   "phone": true
+  },
+  {
+   "id": "call-en-05",
+   "speaker": "aira",
+   "text": "Sure! Are you free this Saturday at eleven in the morning, or Sunday at three in the afternoon?",
+   "show": "Sure! Are you free this Saturday at 11 AM, or Sunday at 3 PM?"
+  },
+  {
+   "id": "call-en-06",
+   "speaker": "rohan",
+   "text": "Saturday at eleven works for me.",
+   "phone": true
+  },
+  {
+   "id": "call-en-07",
+   "speaker": "aira",
+   "text": "Perfect, you're booked for Saturday at eleven A M. May I have your name for the visit?",
+   "show": "Perfect, you're booked for Saturday at 11 AM. May I have your name for the visit?"
+  },
+  {
+   "id": "call-en-08",
+   "speaker": "rohan",
+   "text": "It's Rohan Mehta.",
+   "phone": true
+  },
+  {
+   "id": "call-en-09",
+   "speaker": "aira",
+   "text": "Thank you, Rohan ji! I've sent the location and a confirmation to your WhatsApp. See you on Saturday!"
+  },
+  {
+   "id": "call-hi-01",
+   "speaker": "aira-hi",
+   "text": "नमस्ते, प्रेस्टीज प्रॉपर्टीज़ में कॉल करने के लिए धन्यवाद! मैं आइरा बोल रही हूँ, बताइए, मैं आपकी क्या मदद कर सकती हूँ?",
+   "tr": "Hello, thank you for calling Prestige Properties! This is Aira. Tell me, how can I help you?"
+  },
+  {
+   "id": "call-hi-02",
+   "speaker": "rohan-hi",
+   "text": "हाँ जी, नमस्ते। मुझे सेक्टर बासठ वाले टू बीएचके फ़्लैट्स के बारे में जानना था।",
+   "phone": true,
+   "show": "हाँ जी, नमस्ते। मुझे सेक्टर 62 वाले 2BHK फ़्लैट्स के बारे में जानना था।",
+   "tr": "Yes, hello. I wanted to know about the 2BHK flats in Sector 62."
+  },
+  {
+   "id": "call-hi-03",
+   "speaker": "aira-hi",
+   "text": "जी ज़रूर! अभी चार यूनिट्स अवेलेबल हैं, अड़सठ लाख से शुरू। आप ख़ुद रहने के लिए ले रहे हैं, या इन्वेस्टमेंट के लिए?",
+   "show": "जी ज़रूर! अभी 4 यूनिट्स अवेलेबल हैं, ₹68 लाख से शुरू। आप ख़ुद रहने के लिए ले रहे हैं, या इन्वेस्टमेंट के लिए?",
+   "tr": "Of course! 4 units are available right now, starting at ₹68 lakhs. Are you buying to live in, or as an investment?"
+  },
+  {
+   "id": "call-hi-04",
+   "speaker": "rohan-hi",
+   "text": "ख़ुद रहने के लिए। देखने कब आ सकते हैं?",
+   "phone": true,
+   "tr": "To live in. When can I come and see them?"
+  },
+  {
+   "id": "call-hi-05",
+   "speaker": "aira-hi",
+   "text": "बिल्कुल! इस शनिवार सुबह ग्यारह बजे, या रविवार दोपहर तीन बजे, आपको कौन सा टाइम ठीक लगेगा?",
+   "show": "बिल्कुल! इस शनिवार सुबह 11 बजे, या रविवार दोपहर 3 बजे, आपको कौन सा टाइम ठीक लगेगा?",
+   "tr": "Absolutely! This Saturday at 11 AM, or Sunday at 3 PM: which time suits you?"
+  },
+  {
+   "id": "call-hi-06",
+   "speaker": "rohan-hi",
+   "text": "शनिवार ग्यारह बजे ठीक रहेगा।",
+   "phone": true,
+   "show": "शनिवार 11 बजे ठीक रहेगा।",
+   "tr": "Saturday at 11 works."
+  },
+  {
+   "id": "call-hi-07",
+   "speaker": "aira-hi",
+   "text": "बढ़िया! शनिवार सुबह ग्यारह बजे आपकी विज़िट बुक हो गई है। विज़िट के लिए आपका नाम बता दीजिए?",
+   "show": "बढ़िया! शनिवार सुबह 11 बजे आपकी विज़िट बुक हो गई है। विज़िट के लिए आपका नाम बता दीजिए?",
+   "tr": "Great! Your visit is booked for Saturday at 11 AM. May I have your name for the visit?"
+  },
+  {
+   "id": "call-hi-08",
+   "speaker": "rohan-hi",
+   "text": "रोहन मेहता।",
+   "phone": true,
+   "tr": "Rohan Mehta."
+  },
+  {
+   "id": "call-hi-09",
+   "speaker": "aira-hi",
+   "text": "धन्यवाद रोहन जी! लोकेशन और कन्फ़र्मेशन मैंने आपके व्हाट्सऐप पर भेज दिया है। शनिवार को मिलते हैं!",
+   "tr": "Thank you, Rohan ji! I've sent the location and confirmation to your WhatsApp. See you on Saturday!"
+  },
+  {
+   "id": "ivr-greet",
+   "speaker": "aira",
+   "text": "Good afternoon, thanks for calling Prestige Properties! I'm Aira. How can I help you today?"
+  },
+  {
+   "id": "ivr-visit",
+   "speaker": "aira",
+   "text": "Of course! I have slots this Saturday at ten A M, and Sunday at two P M. Which works better for you?"
+  },
+  {
+   "id": "ivr-sat",
+   "speaker": "aira",
+   "text": "Done! You're booked for Saturday at ten A M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
+  },
+  {
+   "id": "ivr-sun",
+   "speaker": "aira",
+   "text": "Done! You're booked for Sunday at two P M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
+  },
+  {
+   "id": "ivr-neither",
+   "speaker": "aira",
+   "text": "No problem. Our team also does weekday evenings. I'll have someone call you to fix a time that suits you. Is there anything else I can help with?"
+  },
+  {
+   "id": "ivr-price",
+   "speaker": "aira",
+   "text": "Our two B H K homes start at sixty-eight lakh rupees, and three B H K homes start at ninety-two lakh. Would you like to see them in person?"
+  },
+  {
+   "id": "ivr-brochure",
+   "speaker": "aira",
+   "text": "Sure! I've sent the brochure and floor plans to your WhatsApp. Is there anything else I can help with?"
+  },
+  {
+   "id": "ivr-transfer",
+   "speaker": "aira",
+   "text": "Of course. I'm connecting you to our sales team now, and I've shared our conversation with them, so you won't have to repeat yourself."
+  },
+  {
+   "id": "ivr-bye",
+   "speaker": "aira",
+   "text": "Thanks for calling Prestige Properties. Have a lovely day!"
+  },
+  {
+   "id": "ivr-hindi",
+   "speaker": "aira",
+   "text": "Of course! Let me switch to Hindi."
+  },
+  {
+   "id": "ivr-hi-greet",
+   "speaker": "aira-hi",
+   "text": "जी बिल्कुल! आप साइट विज़िट बुक करना चाहेंगे, या कीमतों के बारे में जानना चाहेंगे?"
+  },
+  {
+   "id": "ivr-hi-visit",
+   "speaker": "aira-hi",
+   "text": "ज़रूर! शनिवार सुबह दस बजे, या रविवार दोपहर दो बजे, आपके लिए कौन सा समय ठीक रहेगा?"
+  },
+  {
+   "id": "ivr-hi-done",
+   "speaker": "aira-hi",
+   "text": "बहुत बढ़िया! आपकी विज़िट बुक हो गई है। लोकेशन मैंने आपके व्हाट्सऐप पर भेज दी है। धन्यवाद!"
+  },
+  {
+   "id": "ivr-hi-price",
+   "speaker": "aira-hi",
+   "text": "हमारे टू बीएचके घर, अड़सठ लाख रुपये से शुरू होते हैं। क्या आप इन्हें देखने आना चाहेंगे?"
+  },
+  {
+   "id": "ivr-hi-bye",
+   "speaker": "aira-hi",
+   "text": "कोई बात नहीं! जब चाहें, हमें कॉल करें। धन्यवाद!"
+  }
+ ]
+}
