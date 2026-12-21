@@ -2,28 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Aixent</title>
-<meta name="description" content="How Aixent Technologies Pvt. Ltd. collects and uses personal data on aixent.io.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235B4FE8'/%3E%3Ccircle cx='16' cy='16' r='7.75' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://aixent.io/privacy">
+<meta name="robots" content="index,follow">
+<meta name="description" content="How Aixent Technologies Pvt. Ltd. collects, uses and protects personal data on aixent.io and in the Aixent workspace.">
+<meta name="theme-color" content="#5B4FE8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aixent">
+<meta property="og:title" content="Privacy Policy — Aixent">
+<meta property="og:description" content="How Aixent Technologies Pvt. Ltd. collects, uses and protects personal data on aixent.io and in the Aixent workspace.">
+<meta property="og:url" content="https://aixent.io/privacy">
+<meta property="og:image" content="https://aixent.io/assets/og.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/page.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<link rel="stylesheet" href="assets/ui.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/page.css">
 </head>
 <body>
 
-<nav>
+<!-- nav -->
+<nav class="site-nav">
 <div class="nav-inner">
-  <a href="./" class="logo"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
-  <a href="./#cta" class="btn-violet">Book a demo →</a>
+  <a href="./" class="logo" aria-label="Aixent home"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-menu"><button class="nav-menu-btn" type="button" aria-expanded="false">Product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-drop"><a href="ai-voice-agent"><span class="nd-ico">🎙️</span><span><b>AI voice agents</b><small>Answer and make calls 24/7, in English and Hindi</small></span></a><a href="ai-chat-agent"><span class="nd-ico">💬</span><span><b>Chat agents</b><small>Resolve support questions on your website</small></span></a><a href="whatsapp-ai-agent"><span class="nd-ico">📱</span><span><b>WhatsApp agents</b><small>Orders, updates and leads on WhatsApp</small></span></a><a href="ai-sales-outreach"><span class="nd-ico">📧</span><span><b>Sales outreach</b><small>Personalised sequences that book meetings</small></span></a></div></li>
+    <li class="nav-menu"><button class="nav-menu-btn" type="button" aria-expanded="false">Solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-drop"><a href="real-estate-ai-agent"><span class="nd-ico">🏠</span><span><b>Real estate</b><small>Qualify buyers and book site visits</small></span></a><a href="healthcare-ai-agent"><span class="nd-ico">🩺</span><span><b>Clinics & healthcare</b><small>Book, move and confirm appointments</small></span></a><a href="education-ai-agent"><span class="nd-ico">🎓</span><span><b>Education</b><small>Answer admission enquiries and follow up</small></span></a><a href="ecommerce-ai-agent"><span class="nd-ico">🛍️</span><span><b>E-commerce & D2C</b><small>Order status, returns and delivery updates</small></span></a><a href="finance-ai-agent"><span class="nd-ico">🏦</span><span><b>Financial services</b><small>Qualify loan and policy leads, send reminders</small></span></a></div></li>
+    <li><a href="./#demo">Live demo</a></li>
+    <li><a href="pricing">Pricing</a></li>
+    <li><a href="resources">Guides</a></li>
+    <li class="nav-mobile-only"><a href="login" data-auth="out">Log in</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login" class="nav-login" data-auth="out">Log in</a>
+    <a href="signup" class="btn-violet" data-auth-cta>Start free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </div>
 </div>
 </nav>
+<!-- /nav -->
 
-<main>
+<main class="legal">
   <div class="eyebrow">// legal</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 22 December 2026</p>
+  <p class="updated">Last updated: 21 December 2026</p>
 
   <div class="doc">
     <h2>Who we are</h2>
@@ -33,18 +64,22 @@
     <h2>What we collect</h2>
     <ul>
       <li><strong>Demo requests.</strong> When you fill in the demo form, we collect your name, work email, company, phone number (if you give it), the type of agent you're interested in, the plan you clicked (if any) and your message.</li>
+      <li><strong>Your account.</strong> When you create a free account, we collect your name, email address, company, and (if you give them) your phone number, role and what you're looking for. Your password never leaves your browser in readable form: it is stored only as a salted, one-way hash.</li>
+      <li><strong>Your workspace.</strong> When you use the platform, we receive what you choose to send us: agent build requests (the details of the agent you sketched), expert call bookings (topics, preferred time, phone and notes), plan and billing requests (plan, billing name, GSTIN, billing email and phone), ROI estimates you ask us to email, and profile changes. Drafts you save without sending stay in your browser.</li>
       <li><strong>Help chat.</strong> When you use the chat in the bottom-right corner, we receive the conversation, along with any name, email, phone number or company you share in it.</li>
       <li><strong>How you use the site.</strong> During your visit, the site notes which pages and sections you view, which demos you try, which preset replies you pick in them, how long you stay and how far you scroll. It also notes the page that sent you here, any campaign (UTM) tags in the link, your device type, operating system, browser, screen size, language, time zone and local time. It does not record anything you type into the demos.</li>
       <li><strong>Emails you send us.</strong> If you email us, we receive your email address and whatever you include in the message.</li>
       <li><strong>Technical data.</strong> When your browser loads the site, our hosting provider and Google Fonts receive standard technical information such as your IP address and browser type, as any web server does.</li>
     </ul>
     <p>We send ourselves a short report of how a visit went when a visitor leaves the site after trying a demo, chatting or staying a while, and we attach the same visit details to demo requests and chat messages. If your browser sends a Do Not Track or Global Privacy Control signal, we don't send these visit reports.</p>
-    <p>The site doesn't use cookies or advertising trackers. To tell a new visitor from a returning one, it keeps a random visitor ID and a visit count in your browser's local storage, and details of the current visit in session storage. You can clear them at any time in your browser's settings.</p>
+    <p>The site doesn't use cookies or advertising trackers. To tell a new visitor from a returning one, it keeps a random visitor ID and a visit count in your browser's local storage, and details of the current visit in session storage. Your account, sign-in session and workspace (saved drafts and progress) are also kept in your browser's local storage on the device you use. If you're signed in, visit reports include your name and email so our team knows who to help. You can clear all of this at any time in your browser's settings, or delete your account from the Account page of the platform.</p>
+    <p>We don't take payments on this website. If you pay for a plan online, the payment is handled by our payment provider on their own secure page, and we don't receive your card or bank details.</p>
     <p>The voice, call, chat, outreach and WhatsApp demos are scripted simulations with AI-generated voices. What you type into them stays in your browser.</p>
 
     <h2>How we use it</h2>
     <ul>
-      <li>To reply to your request, schedule and run your demo, and send you information you asked for.</li>
+      <li>To create and run your account and workspace, and to reply to your requests: demos, expert calls, agent builds and plan purchases.</li>
+      <li>To send you emails you asked for, such as your welcome email, booking confirmations and ROI estimates.</li>
       <li>To understand which parts of the site and which demos are useful, so we can improve them.</li>
       <li>To discuss and provide our services if you decide to work with us.</li>
       <li>To keep this website secure and working.</li>
@@ -52,12 +87,13 @@
     <p>We do not sell your personal data, and we do not use it for advertising.</p>
 
     <h2>Consent</h2>
-    <p>We process the data you submit on the basis of your consent, which you give by submitting the form, using the chat or emailing us, in line with India's Digital Personal Data Protection Act, 2023. You can withdraw your consent at any time by writing to <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a>. Withdrawal does not affect processing that happened before it.</p>
+    <p>We process the data you submit on the basis of your consent, which you give by creating an account, submitting a form, using the chat or emailing us, in line with India's Digital Personal Data Protection Act, 2023. You can withdraw your consent at any time by writing to <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a>. Withdrawal does not affect processing that happened before it.</p>
 
     <h2>Who we share it with</h2>
     <p>We share personal data only with service providers that help us run this website and respond to you, and only as much as they need:</p>
     <ul>
-      <li><strong>FormSubmit</strong> (formsubmit.co), which delivers demo requests, chat messages and visit reports to our inbox.</li>
+      <li><strong>FormSubmit</strong> (formsubmit.co), which delivers sign-ups, demo and expert-call requests, plan requests, chat messages and visit reports to our inbox, and sends the confirmation emails you receive.</li>
+      <li>If we move accounts to a hosted sign-in service (such as Supabase), that provider stores your account details and password hash on our behalf. We'll update this policy when we do.</li>
       <li><strong>Google</strong> (Gmail), our email provider, which stores the messages we send and receive.</li>
       <li>Our website hosting provider (GitHub Pages) and Google Fonts, as described under technical data above.</li>
     </ul>
@@ -67,7 +103,7 @@
     <p>We keep demo requests, chat conversations, visit reports and related emails for as long as we need them to respond to you and, if you become a client, to manage our relationship. You can ask us to delete your data at any time.</p>
 
     <h2>Your rights</h2>
-    <p>You can ask us for a summary of the personal data we hold about you, ask us to correct, complete, update or erase it, withdraw your consent, and nominate someone to exercise these rights for you. Write to <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a> and we will respond as soon as we can. If you are not satisfied with our response, you can complain to the Data Protection Board of India.</p>
+    <p>You can delete your account at any time from the Account page of the platform, which also asks our team to erase the copies we hold. You can also ask us for a summary of the personal data we hold about you, ask us to correct, complete, update or erase it, withdraw your consent, and nominate someone to exercise these rights for you. Write to <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a> and we will respond as soon as we can. If you are not satisfied with our response, you can complain to the Data Protection Board of India.</p>
 
     <h2>Security</h2>
     <p>The website is served only over encrypted HTTPS connections, and we limit access to the data you send us to the people who need it to respond to you. No system is perfectly secure, so please don't send us sensitive personal data through the form.</p>
@@ -80,17 +116,29 @@
   </div>
 </main>
 
-<footer>
-  <a href="./" class="logo"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
-  <p class="footer-copy">© 2026 Aixent Technologies Pvt. Ltd.</p>
-  <div class="footer-right">
-    <a href="privacy.html" aria-current="page">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a>
+<!-- footer -->
+<footer class="site-footer">
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <a href="./" class="logo" aria-label="Aixent home"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
+      <p>AI voice, chat, WhatsApp and outreach agents for growing businesses. Set up in about 5 days, managed by our team every month after.</p>
+      <a class="ft-mail" href="mailto:upgate.in@gmail.com" data-contact-email>upgate.in@gmail.com</a>
+      <div class="ft-ctas"><a href="signup" class="btn-violet" data-auth-cta>Start free</a><a href="contact" class="ft-ghost">Book a demo</a></div>
+    </div>
+    <div class="ft-col"><h4>Product</h4><ul><li><a href="ai-voice-agent">AI voice agents</a></li><li><a href="ai-chat-agent">Chat agents</a></li><li><a href="whatsapp-ai-agent">WhatsApp agents</a></li><li><a href="ai-sales-outreach">Sales outreach</a></li><li><a href="./#demo">Live demo</a></li><li><a href="pricing">Pricing</a></li></ul></div>
+    <div class="ft-col"><h4>Solutions</h4><ul><li><a href="real-estate-ai-agent">Real estate</a></li><li><a href="healthcare-ai-agent">Clinics & healthcare</a></li><li><a href="education-ai-agent">Education</a></li><li><a href="ecommerce-ai-agent">E-commerce & D2C</a></li><li><a href="finance-ai-agent">Financial services</a></li></ul></div>
+    <div class="ft-col"><h4>Resources</h4><ul><li><a href="resources">All guides</a></li><li><a href="what-is-an-ai-voice-agent">What is an AI voice agent?</a></li><li><a href="ai-voice-agent-cost-india">AI voice agent cost in India</a></li><li><a href="ai-voice-agent-vs-ivr-vs-call-center">AI agent vs IVR vs call center</a></li><li><a href="./#roi">ROI calculator</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div class="ft-col"><h4>Company</h4><ul><li><a href="contact">Contact us</a></li><li><a href="login">Log in</a></li><li><a href="signup">Create account</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
   </div>
+  <div class="ft-giant" aria-hidden="true">aixent</div>
+  <div class="ft-bottom"><p>© 2026 Aixent Technologies Pvt. Ltd. All rights reserved.</p><p>Made in India 🇮🇳 · Voice, chat &amp; WhatsApp agents in English, Hindi and Hinglish</p></div>
 </footer>
+<!-- /footer -->
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

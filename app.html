@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
+<title>Your workspace — Aixent</title>
+<meta name="description" content="Your Aixent workspace: try every live demo, build a draft agent, talk to an expert and choose a plan.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5B4FE8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/demos.css">
+<style>@view-transition{navigation:none}</style>
+</head>
+<body class="app-body">
+<div class="app" id="app" hidden>
+  <div class="side-scrim" data-side-close></div>
+  <aside class="app-side" id="appSide" aria-label="Workspace">
+    <a href="./" class="logo" aria-label="Aixent home"><div class="logo-mark"></div><span class="logo-text">aix<span>ent</span></span></a>
+    <a class="sidebar-item" href="#home" data-nav="home"><span class="si">🏠</span>Home</a>
+    <div class="sidebar-section">Live demos</div>
+    <a class="sidebar-item" href="#call" data-nav="call"><span class="si">🎧</span>Sample call</a>
+    <a class="sidebar-item" href="#ivr" data-nav="ivr"><span class="si">📞</span>Talk to Aira</a>
+    <a class="sidebar-item" href="#chat" data-nav="chat"><span class="si">💬</span>Support chat</a>
+    <a class="sidebar-item" href="#whatsapp" data-nav="whatsapp"><span class="si">📱</span>WhatsApp agent</a>
+    <a class="sidebar-item" href="#outreach" data-nav="outreach"><span class="si">📧</span>Outreach agent</a>
+    <a class="sidebar-item" href="#voices" data-nav="voices"><span class="si">🎙️</span>Voice library</a>
+    <div class="sidebar-section">Build</div>
+    <a class="sidebar-item" href="#builder" data-nav="builder"><span class="si">🛠️</span>Agent builder</a>
+    <div class="sidebar-section">Go live</div>
+    <a class="sidebar-item" href="#expert" data-nav="expert"><span class="si">👩‍💼</span>Talk to an expert</a>
+    <a class="sidebar-item" href="#plans" data-nav="plans"><span class="si">💳</span>Plans &amp; billing</a>
+    <a class="sidebar-item" href="#account" data-nav="account"><span class="si">⚙️</span>Account</a>
+    <div class="side-card">
+      <div class="side-plan" data-plan-label>Free workspace</div>
+      <b>Go live in about 5 days</b>
+      <p>We build, connect and manage your agent. You just review and approve.</p>
+      <a href="#plans">See plans →</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-top">
+      <button class="nav-toggle app-burger" type="button" aria-label="Open menu" aria-controls="appSide" data-side-open><span></span></button>
+      <div><div class="app-crumb" data-company>Workspace</div><div class="app-title" data-view-title>Home</div></div>
+      <div class="app-top-right">
+        <a href="#expert" class="btn-violet">📞 <span class="hide-sm">Talk to an expert</span></a>
+        <button class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false" data-user-btn>U</button>
+        <div class="user-menu" hidden data-user-menu>
+          <div class="um-head"><b data-user-full></b><span data-user-email></span></div>
+          <a href="#account">Account settings</a>
+          <a href="#plans">Plans &amp; billing</a>
+          <a href="./">Back to website</a>
+          <button type="button" data-logout>Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <main class="app-view" data-view="home">
+      <section class="welcome">
+        <div>
+          <h1><span data-greeting>Welcome</span>, <span data-user-name></span> 👋</h1>
+          <p>Your free workspace is ready. Try the agents live, build a draft of your own, then let our team take it live in about 5 days.</p>
+          <div class="w-actions"><a href="#ivr" class="btn-white">📞 Start with Talk to Aira</a><a href="#builder" class="btn-white-ghost">🛠️ Build my agent</a></div>
+        </div>
+        <div class="ring" data-ring><span><b data-progress>0/8</b><small>done</small></span></div>
+      </section>
+      <div class="home-grid">
+        <div class="card">
+          <h2>Your getting-started checklist</h2>
+          <p class="muted">Each one takes a minute or two. Tick them off in any order.</p>
+          <ul class="checklist" data-checklist></ul>
+        </div>
+        <div class="stack">
+          <div class="card next-card">
+            <h3>Ready to put an agent on your phones?</h3>
+            <p>A 30-minute call with an expert maps your workflows, then we build, test and launch your agent. Most go live within 5 days.</p>
+            <div class="row"><a href="#expert" class="btn-violet">Book an expert call →</a><a href="#plans" class="ghost">Compare plans</a></div>
+          </div>
+          <div class="card">
+            <h3>Your workspace</h3>
+            <div class="mini-stats">
+              <div><b data-stat="demos">0</b><span>Demos tried</span></div>
+              <div><b data-stat="drafts">0</b><span>Agent drafts</span></div>
+              <div><b data-stat="plan">Free</b><span>Plan</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-launch">
+        <a class="dl-card" href="#ivr"><div class="agent-orb orb-live" style="background:rgba(91,79,232,.1)">📞</div><b>Aira · Voice agent</b><span>Call a demo real-estate line. Speak English or Hindi, book a visit, or ask for a person.</span><em>Call Aira →</em></a>
+        <a class="dl-card" href="#chat"><div class="agent-orb orb-live" style="background:rgba(0,192,127,.1)">💬</div><b>Zara · Support chat</b><span>Track an order, start a refund and check delivery for a demo store.</span><em>Open chat →</em></a>
+        <a class="dl-card" href="#whatsapp"><div class="agent-orb orb-live" style="background:rgba(245,158,11,.12)">📱</div><b>Kiran · WhatsApp</b><span>Order tracking and address changes, the way your customers already message.</span><em>Open WhatsApp →</em></a>
+        <a class="dl-card" href="#outreach"><div class="agent-orb orb-idle" style="background:rgba(59,130,246,.1)">📧</div><b>Outreach agent</b><span>Write a personalised 3-email sequence for any prospect and see how replies are handled.</span><em>Write a sequence →</em></a>
+        <a class="dl-card" href="#call"><div class="agent-orb orb-live" style="background:rgba(91,79,232,.1)">🎧</div><b>Sample call</b><span>Listen to a full inbound call, from hello to a booked site visit.</span><em>Play the call →</em></a>
+        <a class="dl-card" href="#voices"><div class="agent-orb orb-live" style="background:rgba(167,139,250,.14)">🎙️</div><b>Voice library</b><span>Hear all 12 voices across English, Hindi and Hinglish.</span><em>Browse voices →</em></a>
+      </div>
+    </main>
+
+    <!-- SAMPLE CALL -->
+    <main class="app-view" data-view="call" hidden>
+      <div class="view-head"><div><h1>Sample call: inbound property enquiry</h1><p>Aira answers, qualifies the caller and books a site visit, with no human in the loop. Try Hold, Mute and Transfer while it plays.</p></div></div>
+      <div class="demo-view">
+        <div class="demo-stage"><div class="voice-demo-card reveal">
+      <div class="demo-topbar">
+        <div class="demo-topbar-left">
+          <div class="status-orb"></div>
+          <div>
+            <div class="demo-topbar-title">Aira · Voice Agent</div>
+            <div class="demo-topbar-sub">+91 98765 43210</div>
+          </div>
+        </div>
+        <span class="demo-topbar-badge">▶ SAMPLE CALL</span>
+      </div>
+      <div class="call-visual">
+        <div class="call-avatar-big">
+          🎙️
+          <div class="call-rings">
+            <div class="call-ring"></div>
+            <div class="call-ring"></div>
+            <div class="call-ring"></div>
+          </div>
+        </div>
+        <div class="call-name">Inbound — Real Estate Enquiry</div>
+        <div class="call-status idle">Sample call · tap play to listen</div>
+        <button class="call-play" type="button"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></svg><span>Play the call</span></button>
+        <div class="live-waveform" id="liveWave" aria-hidden="true"></div>
+        <div class="transcript-scroll" id="transcript">
+          <div class="transcript-line"><span class="t-who ai">AIRA</span><span class="t-text">Thanks for calling Prestige Properties. I'm Aira, how can I help you today?</span></div>
+          <div class="transcript-line"><span class="t-who">CALLER</span><span class="t-text">Hi, I wanted to know about the 2BHK flats in Sector 62.</span></div>
+          <div class="transcript-line"><span class="t-who ai">AIRA</span><span class="t-text">Great choice! We have 4 units available starting at ₹68 lakhs. Are you looking to buy or invest?</span></div>
+          <div class="transcript-line"><span class="t-who">CALLER</span><span class="t-text">Buy, for self use. When can I visit?</span></div>
+          <div class="transcript-line"><span class="t-who ai">AIRA</span><span class="t-text">I'd love to set that up! Are you free this Saturday at 11 AM or Sunday at 3 PM?</span></div>
+        </div>
+        <div class="call-controls">
+          <button class="ctrl-btn" type="button" data-ctrl="mute" title="Mute" aria-label="Mute" aria-pressed="false">🔇</button>
+          <button class="ctrl-btn" type="button" data-ctrl="hold" title="Hold" aria-label="Hold" aria-pressed="false">⏸</button>
+          <button class="ctrl-btn" type="button" data-ctrl="transfer" title="Transfer to a person" aria-label="Transfer to a person">↗</button>
+          <button class="ctrl-btn end" type="button" data-ctrl="end" title="End call" aria-label="End call">📵</button>
+        </div>
+        <div class="call-outcome" hidden></div>
+      </div>
+    </div></div>
+        <div class="demo-side">
+          <div class="card"><h3>What to notice</h3><ul><li>Natural back-and-forth, not press-1 menus</li><li>Qualifies budget and intent before booking</li><li>Offers two concrete slots and confirms one</li><li>A full transcript goes to your CRM after the call</li></ul></div>
+          <div class="card next-card"><h3>Want this on your number?</h3><p>We script it around your projects, prices and calendar.</p><div class="row"><a href="#builder" class="btn-violet">Build my agent →</a><a href="#expert" class="ghost">Talk to an expert</a></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TALK TO AIRA -->
+    <main class="app-view" data-view="ivr" hidden>
+      <div class="view-head"><div><h1>Talk to Aira</h1><p>A live, branching voice call. Pick what you'd say and hear how Aira answers, switches to Hindi, books a visit or hands over to a person. Turn your sound on.</p></div></div>
+      <div class="demo-view">
+        <div class="demo-stage"><div class="use-visual">
+        <div class="ivr" id="ivr">
+          <div class="ivr-head">
+            <div class="ivr-av">🎙️</div>
+            <div><div class="ivr-name">Aira · Sales Agent</div><div class="ivr-state">Ready to take your call</div></div>
+            <div class="ivr-timer">0:00</div>
+          </div>
+          <div class="ivr-log" aria-live="polite">
+            <div class="ivr-intro"><b>Talk to Aira yourself 🎧</b>Call a demo real-estate line, pick what to say, and hear how Aira answers, books visits, switches to Hindi or hands over to a person. Turn your sound on.</div>
+          </div>
+          <div class="ivr-foot">
+            <div class="ivr-choices"></div>
+            <div class="ivr-hint" hidden>↑ Pick what you'd say</div>
+            <div class="ivr-actions"><button class="ivr-call" type="button">📞 Call Aira</button></div>
+          </div>
+        </div>
+      </div></div>
+        <div class="demo-side">
+          <div class="card"><h3>Try these paths</h3><ul><li>Ask about prices, then book Saturday</li><li>Switch to Hindi halfway through</li><li>Say you want a person and see the hand-off</li><li>Each call ends with a summary your team receives</li></ul><div class="tip">💡 In production, your callers simply talk. The choices here stand in for their voice.</div></div>
+          <div class="card next-card"><h3>Your numbers, your scripts</h3><p>Connect your existing number, CRM and calendar. We handle the setup.</p><div class="row"><a href="#builder" class="btn-violet">Build my agent →</a></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SUPPORT CHAT -->
+    <main class="app-view" data-view="chat" hidden>
+      <div class="view-head"><div><h1>Support chat agent</h1><p>Zara is the support agent for NovaMart, a demo store. Track an order, ask for a refund or check delivery. Type your own message too.</p></div></div>
+      <div class="demo-view">
+        <div class="demo-stage"><div class="use-visual">
+        <div class="chat-ui">
+          <div class="chat-header-bar">
+            <div class="chat-av">🤖</div>
+            <div><div class="chat-nm">Zara · NovaMart Support</div><div class="chat-st">● Online — replies instantly</div></div><span class="demo-store">Demo store</span>
+          </div>
+          <div class="chat-body" id="usecase-chat">
+            <div class="chat-row"><div class="ca bot">Z</div><div class="cb bot">Hi! I'm Zara from NovaMart. I can track orders, start refunds and answer delivery questions. What do you need?</div></div>
+          </div>
+          <div class="demo-chips" id="uc-chips"></div>
+          <div class="chat-input-row">
+            <input class="ci" placeholder="Type a question..." aria-label="Message Zara" maxlength="300" id="uc-chat-input" onkeydown="if(event.key==='Enter')sendUCChat()">
+            <button class="cs" type="button" aria-label="Send" onclick="sendUCChat()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+      </div></div>
+        <div class="demo-side">
+          <div class="card"><h3>How it works for you</h3><ul><li>Learns from your PDFs, website and policies</li><li>One line of code to add it to your site or app</li><li>Hands over to your team with the full chat</li><li>Connects to HubSpot, Zoho and Freshdesk</li></ul></div>
+          <div class="card next-card"><h3>Train it on your docs</h3><p>Send us your FAQs and policies; we'll have a working draft for review within days.</p><div class="row"><a href="#builder" class="btn-violet">Start a draft →</a></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- WHATSAPP -->
+    <main class="app-view" data-view="whatsapp" hidden>
+      <div class="view-head"><div><h1>WhatsApp agent</h1><p>Kiran handles order updates and address changes for NovaMart on WhatsApp. Tap a quick reply or type a message.</p></div></div>
+      <div class="demo-view">
+        <div class="demo-stage"><div class="use-visual">
+        <div class="wa-head">
+          <div class="wa-av">🤖</div>
+          <div><div class="wa-nm">Kiran · NovaMart Support</div><div class="wa-st" id="waStatus">online</div></div>
+          <span class="demo-store" style="background:rgba(255,255,255,.15);border-color:transparent;color:#fff">Demo</span>
+        </div>
+        <div class="wa-visual live" id="waBody" aria-live="polite"></div>
+        <div class="wa-quick" id="waQuick"></div>
+        <form class="wa-input" id="waForm" autocomplete="off">
+          <input id="waInput" placeholder="Type a message" aria-label="WhatsApp message" maxlength="200">
+          <button class="wa-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+        </form>
+      </div></div>
+        <div class="demo-side">
+          <div class="card"><h3>Built for WhatsApp</h3><ul><li>Runs on the official WhatsApp Business API</li><li>Order status, returns and delivery updates</li><li>Hindi, English and Hinglish</li><li>Connects to your ops and logistics systems</li></ul></div>
+          <div class="card next-card"><h3>Put this on your WhatsApp number</h3><p>We help with the Business API setup and templates.</p><div class="row"><a href="#expert" class="btn-violet">Talk to an expert →</a></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- OUTREACH -->
+    <main class="app-view" data-view="outreach" hidden>
+      <div class="view-head"><div><h1>Sales outreach agent</h1><p>Enter any prospect and industry. The agent writes a personalised 3-email sequence, then shows how it handles replies.</p></div></div>
+      <div class="demo-view">
+        <div class="demo-stage"><div class="use-visual">
+        <form class="seq-form" id="seqForm">
+          <div class="seq-fields">
+            <label>Prospect's first name<input name="first" value="Rahul" maxlength="40" required></label>
+            <label>Their company<input name="company" value="NovaMart" maxlength="60" required></label>
+            <label>Industry
+              <select name="industry">
+                <option value="ecommerce">E-commerce</option>
+                <option value="saas">SaaS</option>
+                <option value="realestate">Real estate</option>
+                <option value="finance">Finance</option>
+                <option value="education">Education</option>
+                <option value="healthcare">Healthcare</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn-violet seq-go" type="submit">✨ Write the sequence</button>
+        </form>
+        <div class="email-visual" id="seqOut">
+          <div class="email-card">
+            <div class="email-day">Day 1 · Intro email</div>
+            <div class="email-subj">Quick question about NovaMart's order queries</div>
+            <div class="email-prev">Hi Rahul, most D2C and e-commerce brands we talk to spend most of their support time on "where is my order?" and returns…</div>
+          </div>
+          <div class="email-card dim">
+            <div class="email-day">Day 3 · Follow-up</div>
+            <div class="email-subj">Re: order queries at NovaMart</div>
+            <div class="email-prev">Hi Rahul, just bumping this up. Happy to show you a 10-minute demo…</div>
+          </div>
+          <div class="email-card dim2">
+            <div class="email-day">Day 7 · Breakup</div>
+            <div class="email-subj">Closing the loop</div>
+            <div class="email-prev">Hi Rahul, I'll stop filling your inbox…</div>
+          </div>
+        </div>
+        <div class="seq-reply" id="seqReply" hidden>
+          <div class="seq-reply-label">Now see how the agent handles a reply</div>
+          <div class="seq-replies">
+            <button class="demo-chip" type="button" data-reply="yes">👍 "Sounds interesting"</button>
+            <button class="demo-chip" type="button" data-reply="later">⏰ "Not right now"</button>
+            <button class="demo-chip" type="button" data-reply="stop">🚫 "Stop emailing me"</button>
+          </div>
+          <div class="seq-thread" id="seqThread"></div>
+        </div>
+      </div></div>
+        <div class="demo-side">
+          <div class="card"><h3>In your workspace</h3><ul><li>Personalised email and LinkedIn sequences</li><li>Handles replies, objections and reschedules</li><li>Books meetings straight into your CRM</li><li>A/B tests messages automatically</li></ul></div>
+          <div class="card next-card"><h3>Fill your calendar</h3><p>Tell us your ideal customer and we'll build your first sequences.</p><div class="row"><a href="#expert" class="btn-violet">Plan it with an expert →</a></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VOICES -->
+    <main class="app-view" data-view="voices" hidden>
+      <div class="view-head"><div><h1>Voice library</h1><p>12 voices across English, Hindi and Hinglish. Tap any card to hear it. Your agent can also use a custom voice and persona on Growth and Scale.</p></div></div>
+      <div class="demo-stage"><div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Cards injected by JS -->
+    </div>
+  </div></div>
+      <div class="card next-card" style="margin-top:20px"><h3>Found the one?</h3><p>Pick it in the agent builder and hear your own greeting.</p><div class="row"><a href="#builder" class="btn-violet">Open the agent builder →</a></div></div>
+    </main>
+
+    <!-- BUILDER -->
+    <main class="app-view" data-view="builder" hidden>
+      <div class="view-head"><div><h1>Agent builder</h1><p>Sketch your agent: who it is, what it does and what it knows. Test it on the right, then send it to our team to build for real.</p></div></div>
+      <div class="builder">
+        <form class="b-form" id="builderForm" novalidate>
+          <div class="card">
+            <div class="b-step">Step 1 · Identity</div>
+            <div class="df-grid">
+              <label class="df-field"><span>Agent name</span><input name="agent" value="Aira" maxlength="30" required></label>
+              <label class="df-field"><span>Business name</span><input name="business" maxlength="60" placeholder="Your company" required></label>
+              <label class="df-field df-full"><span>Industry</span><select name="industry"><option>Real estate</option><option>Healthcare &amp; clinics</option><option>Education</option><option>E-commerce &amp; D2C</option><option>Financial services</option><option>SaaS &amp; tech</option><option>Other</option></select></label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="b-step">Step 2 · Channel, language and voice</div>
+            <div class="df-field"><span>Where will it work?</span><div class="chips-radio" data-group="channel">
+              <label><input type="radio" name="channel" value="Voice calls" checked><span>🎙️ Voice calls</span></label>
+              <label><input type="radio" name="channel" value="Website chat"><span>💬 Website chat</span></label>
+              <label><input type="radio" name="channel" value="WhatsApp"><span>📱 WhatsApp</span></label>
+              <label><input type="radio" name="channel" value="Sales outreach"><span>📧 Outreach</span></label>
+            </div></div>
+            <div class="df-field"><span>Language</span><div class="chips-radio">
+              <label><input type="radio" name="lang" value="English" checked><span>English</span></label>
+              <label><input type="radio" name="lang" value="Hindi"><span>हिन्दी Hindi</span></label>
+              <label><input type="radio" name="lang" value="Hinglish"><span>Hinglish</span></label>
+            </div></div>
+            <div class="df-field"><span>Voice <em>tap to hear it</em></span><div class="voice-pick" data-voices></div></div>
+          </div>
+          <div class="card">
+            <div class="b-step">Step 3 · Job and knowledge</div>
+            <label class="df-field"><span>Main goal</span><select name="goal"><option>Qualify leads and book meetings</option><option>Answer support questions</option><option>Confirm orders and appointments</option><option>Follow up and send reminders</option></select></label>
+            <label class="df-field"><span>Greeting</span><textarea name="greeting" rows="2" maxlength="240"></textarea></label>
+            <div class="df-field"><span>Top questions your customers ask <em>your agent answers from these in the test chat</em></span>
+              <div class="faq-rows" data-faqs></div>
+            </div>
+            <label class="df-field"><span>Hand over to a person when… <em>optional</em></span><input name="handoff" maxlength="160" placeholder="the caller asks for a discount, or is upset"></label>
+          </div>
+          <div class="b-actions">
+            <button class="btn-ghost" type="button" data-save>💾 Save draft</button>
+            <button class="btn-violet btn-violet-lg" type="submit"><span>🚀 Send to our team to build</span></button>
+          </div>
+          <p class="df-status" data-b-status></p>
+        </form>
+        <div class="b-preview">
+          <div class="phone">
+            <div class="phone-in">
+              <div class="phone-top"><div class="pav" data-p-emoji>👩‍💼</div><div><b data-p-name>Aira</b><small>● Online · <span data-p-biz>Your company</span></small></div><span class="chan" data-p-chan>VOICE</span></div>
+              <div class="phone-log" data-p-log aria-live="polite"></div>
+              <form data-p-form><input name="q" placeholder="Ask your agent something…" autocomplete="off" aria-label="Ask your agent"><button class="cs" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>
+            </div>
+          </div>
+          <div class="b-actions"><button class="btn-violet" type="button" data-speak>🔊 Hear the greeting</button><button class="btn-ghost" type="button" data-reset-chat>↺ Restart test</button></div>
+          <p class="tip">The greeting plays in your browser's built-in voice. Your real agent uses the voice you picked, tuned to your brand.</p>
+        </div>
+      </div>
+      <div class="card done-card" data-b-done hidden tabindex="-1">
+        <div class="df-done-icon">✓</div>
+        <h2>Your agent is in the build queue 🎉</h2>
+        <p>We've sent your draft to the team. An expert will reach out within 24 hours to walk through it and plan your launch.</p>
+        <div class="row"><a href="#expert" class="btn-violet">Pick a call time now →</a><button class="btn-ghost" type="button" data-b-again>Edit the draft</button></div>
+      </div>
+    </main>
+
+    <!-- EXPERT -->
+    <main class="app-view" data-view="expert" hidden>
+      <div class="view-head"><div><h1>Talk to an expert</h1><p>A free 30-minute call. We'll map your calls and chats, show what an agent would handle, and give you a launch plan and price.</p></div></div>
+      <div class="demo-view">
+        <form class="card" id="expertForm" novalidate style="display:flex;flex-direction:column;gap:18px">
+          <div class="df-field"><span>What should we cover?</span><div class="chips-radio" data-topics>
+            <label><input type="checkbox" name="topic" value="Voice agent"><span>🎙️ Voice agent</span></label>
+            <label><input type="checkbox" name="topic" value="Chat agent"><span>💬 Chat agent</span></label>
+            <label><input type="checkbox" name="topic" value="WhatsApp agent"><span>📱 WhatsApp</span></label>
+            <label><input type="checkbox" name="topic" value="Sales outreach"><span>📧 Outreach</span></label>
+            <label><input type="checkbox" name="topic" value="Pricing and plans"><span>💳 Pricing</span></label>
+            <label><input type="checkbox" name="topic" value="Integrations"><span>🔌 Integrations</span></label>
+          </div></div>
+          <div class="df-field"><span>Pick a day</span><div class="slot-days" data-days></div></div>
+          <div class="df-field"><span>Preferred time <em>India time (IST)</em></span><div class="slots" data-slots></div></div>
+          <div class="df-grid">
+            <label class="df-field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+            <label class="df-field"><span>How should we meet?</span><select name="how"><option>Phone call</option><option>Google Meet</option><option>WhatsApp call</option><option>Zoom</option></select></label>
+            <label class="df-field df-full"><span>Anything we should know? <em>optional</em></span><textarea name="notes" rows="3" placeholder="e.g. we get about 1,200 calls a month, mostly after 7 PM"></textarea></label>
+          </div>
+          <p class="df-status" data-e-status></p>
+          <button class="btn-violet btn-violet-lg af-submit" type="submit"><span>Request this time</span></button>
+          <p class="af-terms">We'll confirm by email. Need another time? Pick the closest one and add a note.</p>
+        </form>
+        <div class="demo-side">
+          <div class="card"><h3>On the call</h3><ul><li>Your call and chat volumes, and where leads leak</li><li>A live walk-through tailored to your business</li><li>Which plan fits, with a clear monthly price</li><li>A launch plan: most agents go live in about 5 days</li></ul></div>
+          <div class="card" data-booking-link hidden><h3>Prefer to book directly?</h3><p class="muted">See live availability and pick a slot.</p><a class="btn-ghost" target="_blank" rel="noopener" data-booking-a style="margin-top:12px">Open booking page ↗</a></div>
+          <div class="card"><h3>Rather chat now?</h3><p class="muted">Ask anything in the chat at the bottom right, or email <a data-contact-email-link href="mailto:upgate.in@gmail.com">upgate.in@gmail.com</a>.</p></div>
+        </div>
+      </div>
+      <div class="card done-card" data-e-done hidden tabindex="-1">
+        <div class="df-done-icon">✓</div>
+        <h2>Request received 🎉</h2>
+        <p data-e-when></p>
+        <div class="row"><a class="btn-violet" data-ics download="aixent-expert-call.ics">📅 Add to calendar</a><a href="#home" class="btn-ghost">Back to home</a></div>
+      </div>
+    </main>
+
+    <!-- PLANS -->
+    <main class="app-view" data-view="plans" hidden>
+      <div class="view-head"><div><h1>Plans &amp; billing</h1><p>Every plan includes full setup, onboarding and ongoing managed service. No hidden fees.</p></div></div>
+      <div class="plan-current"><span class="pc-tag" data-plan-label>Free workspace</span><span class="muted" data-plan-note>You're on the free workspace: every demo, the agent builder and expert calls.</span></div>
+      <div class="pricing-grid" data-plans>
+        <div class="price-card" data-plan="Starter">
+          <div class="price-tier">Starter</div>
+          <div class="price-amount"><sup>₹</sup>15,000</div>
+          <div class="price-period">per month · 1 agent</div>
+          <hr class="price-line">
+          <ul class="price-list"><li>1 AI agent (voice or chat)</li><li>500 conversations/month</li><li>Knowledge base setup</li><li>1 CRM integration</li><li>Monthly performance report</li><li>Email support</li></ul>
+          <button class="btn-ghost" type="button" data-buy="Starter">Subscribe to Starter</button>
+        </div>
+        <div class="price-card hot" data-plan="Growth">
+          <div class="price-popular">MOST POPULAR</div>
+          <div class="price-tier">Growth</div>
+          <div class="price-amount"><sup>₹</sup>35,000</div>
+          <div class="price-period">per month · up to 3 agents</div>
+          <hr class="price-line">
+          <ul class="price-list"><li>3 agents, any combination</li><li>2,000 conversations/month</li><li>Voice + Chat + WhatsApp</li><li>Unlimited integrations</li><li>Bi-weekly tuning sessions</li><li>Priority WhatsApp support</li><li>Custom voices &amp; personas</li></ul>
+          <button class="btn-violet" type="button" data-buy="Growth">Subscribe to Growth</button>
+        </div>
+        <div class="price-card" data-plan="Scale">
+          <div class="price-tier">Scale</div>
+          <div class="price-amount">Custom</div>
+          <div class="price-period">enterprise · unlimited agents</div>
+          <hr class="price-line">
+          <ul class="price-list"><li>Unlimited agents &amp; conversations</li><li>Dedicated account manager</li><li>Custom agent development</li><li>SLA guarantees &amp; uptime</li><li>On-premise deployment option</li><li>Quarterly business reviews</li></ul>
+          <a class="btn-ghost" href="#expert" data-scale>Talk to sales</a>
+        </div>
+      </div>
+      <form class="card checkout" id="checkoutForm" hidden novalidate>
+        <h2>Start <span data-co-plan>Growth</span></h2>
+        <p class="muted">Tell us where to send the invoice. Our team confirms your onboarding call and sends a secure payment link within 24 hours. Nothing is charged today.</p>
+        <div class="sum"><span><span data-co-plan>Growth</span> plan · billed monthly</span><b data-co-price>₹35,000/mo</b></div>
+        <div class="df-grid">
+          <label class="df-field"><span>Billing name / company</span><input name="billing" required autocomplete="organization"></label>
+          <label class="df-field"><span>GSTIN <em>optional</em></span><input name="gstin" maxlength="15" placeholder="22AAAAA0000A1Z5"></label>
+          <label class="df-field"><span>Billing email</span><input name="bemail" type="email" required autocomplete="email"></label>
+          <label class="df-field"><span>Phone</span><input name="bphone" type="tel" required autocomplete="tel"></label>
+          <label class="df-field df-full"><span>When do you want to go live?</span><select name="start"><option>As soon as possible</option><option>Within this month</option><option>Next month</option><option>Just exploring timelines</option></select></label>
+        </div>
+        <p class="df-status" data-co-status></p>
+        <div class="b-actions"><button class="btn-ghost" type="button" data-co-cancel>Cancel</button><button class="btn-violet af-submit" type="submit"><span>Confirm &amp; request invoice</span></button></div>
+      </form>
+      <div class="card done-card" data-co-done hidden tabindex="-1">
+        <div class="df-done-icon">✓</div>
+        <h2>You're in! 🚀</h2>
+        <p data-co-msg></p>
+        <div class="row"><a href="#builder" class="btn-violet">Prepare your agent draft →</a><a href="#expert" class="btn-ghost">Pick an onboarding time</a></div>
+      </div>
+    </main>
+
+    <!-- ACCOUNT -->
+    <main class="app-view" data-view="account" hidden>
+      <div class="view-head"><div><h1>Account</h1><p>Your profile and workspace settings.</p></div></div>
+      <div class="acct-grid">
+        <form class="card" id="profileForm" style="display:flex;flex-direction:column;gap:14px">
+          <h2>Profile</h2>
+          <div class="df-grid">
+            <label class="df-field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+            <label class="df-field"><span>Company</span><input name="company" autocomplete="organization"></label>
+            <label class="df-field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="df-field"><span>Role</span><input name="role" placeholder="Founder, Head of Sales…"></label>
+            <label class="df-field df-full"><span>Email</span><input name="email" type="email" readonly></label>
+          </div>
+          <p class="df-status" data-pf-status></p>
+          <button class="btn-violet" type="submit" style="align-self:flex-start"><span>Save changes</span></button>
+        </form>
+        <div class="stack">
+          <div class="card"><h3>Sign-in</h3><p class="muted" data-provider-note></p><button class="btn-ghost" type="button" data-logout style="margin-top:14px">Log out</button></div>
+          <div class="card"><h3>Delete workspace</h3><p class="muted">Removes your workspace and asks our team to delete your details.</p><button class="btn-ghost danger" type="button" data-delete style="margin-top:14px">Delete my workspace</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<noscript><p style="padding:40px;text-align:center">The Aixent workspace needs JavaScript. <a href="./">Back to the website</a></p></noscript>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

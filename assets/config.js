@@ -21,5 +21,33 @@ window.AIXENT_CONFIG = {
 
   // Help chat (bottom-right)
   chatName: 'Aixent Assistant',
-  chatGreetDelaySeconds: 12
+  chatGreetDelaySeconds: 12,
+
+  // Accounts (Log in / Create account, and the dashboard at /app).
+  //   provider 'local'    - accounts live in the visitor's browser. Works with no setup; every sign-up is still
+  //                         emailed to leadEmail. A visitor who switches device creates a new workspace.
+  //   provider 'supabase' - real accounts that work on any device. Create a free project at supabase.com, then
+  //                         paste Project URL and the anon public key (Project Settings → API) below.
+  //                         Set googleSignIn: true after enabling Google under Authentication → Providers.
+  auth: {
+    provider: 'local',
+    supabaseUrl: '',
+    supabaseAnonKey: '',
+    googleSignIn: false
+  },
+
+  // Ask visitors to create a free account before they use the interactive demos (Talk to Aira, support chat,
+  // WhatsApp, outreach). The voice samples and the sample call always stay open. Set false to open everything.
+  gateDemos: true,
+
+  // Buying a plan from the dashboard. Paste a payment link per plan (Razorpay, Stripe, Cashfree, PayU...) and the
+  // "Subscribe" button opens it. Left empty, the button sends a purchase request to leadEmail and the team follows up.
+  paymentLinks: {
+    Starter: '',
+    Growth: ''
+  },
+
+  // Booking a call with an expert from the dashboard. Paste a Calendly / Cal.com / Google booking-page link to
+  // show it; left empty, visitors pick a preferred time and it is emailed to leadEmail.
+  bookingUrl: ''
 };

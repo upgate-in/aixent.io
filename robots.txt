@@ -1,4 +1,6 @@
+# Aixent: https://aixent.io
 User-agent: *
 Allow: /
+Disallow: /app
 
-Sitemap: https://upgate-in.github.io/aixent.io/sitemap.xml
+Sitemap: https://aixent.io/sitemap.xml
