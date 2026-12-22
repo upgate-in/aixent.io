@@ -90,7 +90,7 @@
     "speaker": "male",
     "length": 0.97,
     "pitch": 0,
-    "say": "हैलो, गुड ईवनिंग! अर्जुन हियर, कॉलिंग फ़्रॉम नोवामार्ट। यूड लेफ़्ट अ कपल ऑफ़ आइटम्स इन योर कार्ट, सो आइड चेक। एनी क्वेश्चन्स ऑन साइज़ ऑर डिलीवरी? आई कैन हेल्प यू राइट नाउ।"
+    "say": "हैलो, गुड ईवनिंग! अर्जुन हियर, कॉलिंग फ़्रॉम नोवामार्ट। यूड लेफ़्ट अ कपल ऑफ़ आइटम्स इन योर कार्ट, सो आई थॉट आइड चेक। एनी क्वेश्चन्स ऑन साइज़ ऑर डिलीवरी? आई कैन हेल्प यू राइट नाउ।"
    }
   },
   {
@@ -120,7 +120,8 @@
     "model": "en",
     "speaker": "male",
     "length": 1.08,
-    "pitch": -1
+    "pitch": -1,
+    "say": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your ee em eye of twelve thousand five hundred rupees is due on the fifth. Would you like me to send the payment link on WhatsApp?"
    }
   },
   {
@@ -909,7 +910,8 @@
    "speaker": "rohan",
    "text": "Hi, I wanted to know about the two B H K flats in Sector sixty-two.",
    "phone": true,
-   "show": "Hi, I wanted to know about the 2BHK flats in Sector 62."
+   "show": "Hi, I wanted to know about the 2BHK flats in Sector 62.",
+   "say": "Hi, I wanted to know about the two bee aitch kay flats in Sector sixty-two."
   },
   {
    "id": "call-en-03",
@@ -1018,7 +1020,8 @@
   {
    "id": "ivr-greet",
    "speaker": "aira",
-   "text": "Good afternoon, thanks for calling Prestige Properties! I'm Aira. How can I help you today?"
+   "text": "Good afternoon, thanks for calling Prestige Properties! I'm Aira. How can I help you today?",
+   "say": "Good afternoon, thanks for calling Prestige Properties! This is Aira, how can I help you today?"
   },
   {
    "id": "ivr-visit",
@@ -1028,22 +1031,26 @@
   {
    "id": "ivr-sat",
    "speaker": "aira",
-   "text": "Done! You're booked for Saturday at ten A M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
+   "text": "Done! You're booked for Saturday at ten A M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?",
+   "say": "Done, you're booked for Saturday at ten A M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
   },
   {
    "id": "ivr-sun",
    "speaker": "aira",
-   "text": "Done! You're booked for Sunday at two P M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
+   "text": "Done! You're booked for Sunday at two P M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?",
+   "say": "Done, you're booked for Sunday at two P M at our Noida project. I've sent the location to your WhatsApp. Is there anything else I can help with?"
   },
   {
    "id": "ivr-neither",
    "speaker": "aira",
-   "text": "No problem. Our team also does weekday evenings. I'll have someone call you to fix a time that suits you. Is there anything else I can help with?"
+   "text": "No problem. Our team also does weekday evenings. I'll have someone call you to fix a time that suits you. Is there anything else I can help with?",
+   "say": "No problem. Our team also does week day evenings. I'll have someone call you to fix a time that suits you. Is there anything else I can help with?"
   },
   {
    "id": "ivr-price",
    "speaker": "aira",
-   "text": "Our two B H K homes start at sixty-eight lakh rupees, and three B H K homes start at ninety-two lakh. Would you like to see them in person?"
+   "text": "Our two B H K homes start at sixty-eight lakh rupees, and three B H K homes start at ninety-two lakh. Would you like to see them in person?",
+   "say": "Our two bee aitch kay homes start at sixty-eight lakh rupees, and three bee aitch kay homes start at ninety-two lakh. Would you like to see them in person?"
   },
   {
    "id": "ivr-brochure",
@@ -1063,7 +1070,8 @@
   {
    "id": "ivr-hindi",
    "speaker": "aira",
-   "text": "Of course! Let me switch to Hindi."
+   "text": "Of course! Let me switch to Hindi.",
+   "say": "Of course! Let me switch to Hindee."
   },
   {
    "id": "ivr-hi-greet",

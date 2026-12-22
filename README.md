@@ -9,7 +9,7 @@ Live at **https://upgate-in.github.io/aixent.io/** until the custom domain is co
 **Landing page** (`index.html`)
 - **Hero:** animated voice waves, a sign-up call to action and a sample call.
 - **Where revenue leaks:** the problem, in three cards.
-- **Voice gallery:** 26 voices (once generated, see [Voice clips](#voice-clips)): Indian English, South Indian English, Hindi in five tones, six Hindi dialects and eight regional languages. Language filters, plus the words of each clip highlighted as it plays, with an English translation.
+- **Voice gallery:** 26 voices: Indian English, South Indian English, Hindi in five tones, six Hindi dialects and eight regional languages. Language filters, plus the words of each clip highlighted as it plays, with an English translation.
 - **Sample call:** in Indian English or Hindi, with a synced transcript (Hindi lines carry an English translation) and working call controls.
 - **Use cases:** four interactive demos, namely Talk to Aira, the support chat, the outreach generator and the WhatsApp agent.
 - **Industries:** a card for each industry, linking to its own page.
@@ -172,7 +172,9 @@ python3.11 -m venv .venv && .venv/bin/pip install TTS==0.22.0 "torch<2.6"
 .venv/bin/python tools/make_voices.py generate --models /path/to/that/folder --prune
 ```
 
-Each model is about 1.5 GB. A full run takes a few minutes on a laptop processor. ffmpeg (with rubberband, which most builds include) does the pitch, loudness and phone-line sound. To check each clip with speech recognition, `pip install faster-whisper` and add `--whisper small`.
+Each model is about 1.5 GB. A full run takes about six minutes on a 4-core processor. ffmpeg (with rubberband, which most builds include) does the pitch, loudness and phone-line sound.
+
+To check the clips with speech recognition, `pip install faster-whisper` and run `make_voices.py check --whisper large-v3`. It transcribes each clip, compares it with its line and lists any below 0.6. A low score can just mean Whisper wrote the words in another script, so listen before changing anything. If a word comes out wrong, give the line a `say` with the word spelled the way it sounds (for example "bee aitch kay" for BHK), then run `generate --only <clip>`. The on-screen text stays as it is.
 
 #### Or use ElevenLabs (paid)
 

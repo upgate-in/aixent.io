@@ -1,0 +1,418 @@
+{
+ "voices": {},
+ "clips": {
+  "voice-priya": {
+   "speaker": "priya",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.975,
+   "heard": " नमस्ते मैं प्रिया बोल रही हूँ आपका ओर्डर पैक हो गया है और कल शाम तक आपके घर पहुँच जाएगा कुछ भी पूछना हो तो बेजिजक मैसेज कीजिए मैं यही हूँ"
+  },
+  "voice-rahul": {
+   "speaker": "rahul",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.966,
+   "heard": " हेलो, मैं राहूल, बस दो मिनिट दीजिए, आपके बज़ट में सबसे बढ़िया ओप्शन बताता हूँ  और अगर पसंद आए, तो आज ही साइट विजिट फिक्स कर देती हैं, ठीक है"
+  },
+  "voice-riya": {
+   "speaker": "riya",
+   "engine": "indic",
+   "model": "bn/female",
+   "match": 0.852,
+   "heard": " মোসকার আমি রিজোয়া আপনার অডোর্টা কাল বিকেলের মধে পোছে জাবের আর কিছু জানার থাকলে নির্দি ধানো জিগেশ করুন।"
+  },
+  "voice-aira": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.975,
+   "heard": " Hey, this is Aya from Prestige Properties. I pick up every enquiry within seconds, even at midnight, ask a few quick questions and book your site visit straight into the calendar. So, shall we fix our time?"
+  },
+  "voice-rishi": {
+   "speaker": "rishi",
+   "engine": "indic",
+   "model": "en/male",
+   "match": 0.868,
+   "heard": " Good morning, this is Rishi from Finege. Just a gentle reminder, your EMI of Rs. 12,500 is due on the 5th.  Would you like me to send the payment link on WhatsApp?"
+  },
+  "voice-lakshmi": {
+   "speaker": "lakshmi",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.995,
+   "heard": " Hello, good morning. Lakshmi this site. Tell me, how can I help you? Your order is already  dispatched and it will reach you by tomorrow evening itself. No need to worry at all,  I'll send you the tracking link right now."
+  },
+  "call-en-01": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.993,
+   "heard": " Thanks for calling Prestige Properties. This is Air. How can I help you today?"
+  },
+  "call-en-02": {
+   "speaker": "rohan",
+   "engine": "indic",
+   "model": "en/male",
+   "match": 0.869,
+   "heard": " Hey, I wanted to know about the two BHK flats in Sector 62."
+  },
+  "call-en-03": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.926,
+   "heard": " Great choice. We have 4 units available starting at 68 lakhs.  Are you looking to buy for yourself or as an investment?"
+  },
+  "call-en-04": {
+   "speaker": "rohan",
+   "engine": "indic",
+   "model": "en/male",
+   "match": 1.0,
+   "heard": " for self-use. When can I come and see it?"
+  },
+  "call-en-05": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.92,
+   "heard": " Sure.  Are you free this Saturday at 11 in the morning or Sunday at 3 in the afternoon?"
+  },
+  "call-en-06": {
+   "speaker": "rohan",
+   "engine": "indic",
+   "model": "en/male",
+   "match": 0.862,
+   "heard": " Saturday at 11 works for me."
+  },
+  "call-en-07": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.914,
+   "heard": " Perfect. You have booked for Saturday at 11am. May I have your name for the visit?"
+  },
+  "call-en-08": {
+   "speaker": "rohan",
+   "engine": "indic",
+   "model": "en/male",
+   "match": 1.0,
+   "heard": " It's Rohan Mehta."
+  },
+  "call-en-09": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.995,
+   "heard": " Thank you, Rohan J.  I've sent the location and a confirmation to your WhatsApp.  See you on Saturday."
+  },
+  "ivr-greet": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.96,
+   "heard": " Good afternoon, thanks for calling Prestige Properties.  This is Air, how can I help you today?"
+  },
+  "ivr-visit": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.93,
+   "heard": " Of course. I have slots this Saturday at 10am and Sunday at 2pm, which works better for you."
+  },
+  "ivr-sat": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.975,
+   "heard": " Done, you're booked for Saturday at 10am at our Noida project.  I've sent the location to your WhatsApp.  Is there anything else I can help with?"
+  },
+  "ivr-sun": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.978,
+   "heard": " Done, you're booked for Sunday at 2pm at our Noida project.  I've sent the location to your WhatsApp.  Is there anything else I can help with?"
+  },
+  "ivr-neither": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.996,
+   "heard": " No problem. Our team also does week day evenings.  I'll have someone call you to fix a time that suits you.  Is there anything else I can help with?"
+  },
+  "ivr-price": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.837,
+   "heard": " Our 2 BHK homes start at 68 lakh rupees and 3 BHK homes start at 982 lakh.  Would you like to see them in person?"
+  },
+  "ivr-brochure": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 0.96,
+   "heard": " Sure. I will send the brochure and floor plans to your WhatsApp. Is there anything else I can help with?"
+  },
+  "ivr-transfer": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 1.0,
+   "heard": " Of course. I'm connecting you to our sales team now, and I've shared our conversation with them, so you won't have to repeat yourself."
+  },
+  "ivr-bye": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 1.0,
+   "heard": " Thanks for calling Prestige Properties. Have a lovely day."
+  },
+  "ivr-hindi": {
+   "speaker": "aira",
+   "engine": "indic",
+   "model": "en/female",
+   "match": 1.0,
+   "heard": " Of course. Let me switch to Hindi."
+  },
+  "voice-hetal": {
+   "speaker": "hetal",
+   "engine": "indic",
+   "model": "gu/female",
+   "match": 0.878,
+   "heard": " કેમ છો હોં હીત તમારો ઓળ્ડર આવતિકાલે સાંજ સુધીમાં પહોંચી જશે બીજું કંઈ જોઈતું હોય તો �"
+  },
+  "voice-arjun": {
+   "speaker": "arjun",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 1.0,
+   "heard": " Hello, good evening. Arjun here, calling from Novamart. You'd left a couple of items in your  cart, so I thought I'd check. Any questions on size or delivery? I can help you right now."
+  },
+  "voice-meera": {
+   "speaker": "meera",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.93,
+   "heard": " नमस्कार मैं मीरा आपकी इंशुरंस कमपनी से  आपकी पॉलिसी का प्रेमियम 15 तारीख को दिये है  आप चाहें तो मैं अभी आपके फोन पर पेमेंट लिंक भेज सकती हूँ"
+  },
+  "voice-dev": {
+   "speaker": "dev",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.724,
+   "heard": " ए, देव हीर, आपका ओडर आउट फ़ॉर डिलिवरी है, बस एक दो घंटे में पहुंचाएगा, कोई भी डाउट हो, तो बिनदास पूछो, मैं हूँ ना"
+  },
+  "voice-kiran": {
+   "speaker": "kiran",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.95,
+   "heard": " जी, मैं किरन। आप बिलकुल परिशान मत हो ये, आपकी प्रॉबलम हम अभी ठीक कर देते हैं। बस एक बार अपना रजिस्टर्ड मोबाइल नंबर बता दीजिये।"
+  },
+  "voice-pooja": {
+   "speaker": "pooja",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.947,
+   "heard": " प्रणाम, हम पूजा बोल रहे हैं, आपका पारसल कल हे पहुँच जाएगा, एकड़म पक्का, कोनो दिक्कत हो, तो हमको फोन कर दीजेगा, हम है नर"
+  },
+  "voice-raghav": {
+   "speaker": "raghav",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.982,
+   "heard": " हाओ भिया, राम राम, अपन राघव बोल रहे हैं, आपकी बुकिंग एकदम पक्की हो गई है, कायको टेंशन लेने का, कल सुबह 10 बजे अपनी टीम पहुँच जाएगी, गजब काम करेगी."
+  },
+  "voice-zoya": {
+   "speaker": "zoya",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.958,
+   "heard": " आदाब, मैं जोया, आप बिलकुल फिक्र न करें, आपकी टेबल आज शाम 8 बजे के लिए बुक हो चुकी है, कश्रीफ लाईगा, हमें आपका इंतजार रहेगा."
+  },
+  "call-hi-01": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.816,
+   "heard": " नमस्ते, Prestige Properties में कॉल करने के लिए धन्यवाद. मैं आईरा बोल रही हूँ, बताईए, मैं आपकी क्या मदद कर सकती हूँ?"
+  },
+  "call-hi-02": {
+   "speaker": "rohan-hi",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.865,
+   "heard": " हाँ जी, नमस्ते  मुझे सेक्टर 62 वाले 2BHK फ्लैट्स के बारे में जानना था"
+  },
+  "call-hi-03": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.962,
+   "heard": " जी जरूर अभी चार यूनिट्स अवेलेबल हैं 68 लाग से शुरू आप खुद रहने के लिए ले रहे हैं या इन्वेस्टमेंट के लिए"
+  },
+  "call-hi-04": {
+   "speaker": "rohan-hi",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 1.0,
+   "heard": " खुद रहने के लिए देखने कब आ सकते हैं?"
+  },
+  "call-hi-05": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.914,
+   "heard": " बिल्कुल इस शनिवार सुबा 11 बजे या रविवार दोपहर 3 बजे आपको कौन सा टाइम ठीक लगेगा?"
+  },
+  "call-hi-06": {
+   "speaker": "rohan-hi",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.84,
+   "heard": " शनिवार 11 बजे ठीक रहेगा"
+  },
+  "call-hi-07": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.951,
+   "heard": " बढ़िया, शनिवार सुबह 11 बजे आपकी विजिट बुक हो गई है, विजिट के लिए आपका नाम बता दीजिए"
+  },
+  "call-hi-08": {
+   "speaker": "rohan-hi",
+   "engine": "indic",
+   "model": "hi/male",
+   "match": 0.9,
+   "heard": " रोहन मेहदा"
+  },
+  "call-hi-09": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.967,
+   "heard": " धन्यवाद रोहन जी  लोकेशन और कन्फर्मेशन मैंने आपके वाटस आप पर भेज दिया है  शनिवार को मिलते हैं"
+  },
+  "ivr-hi-greet": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 1.0,
+   "heard": " जी बिल्कुल आप साइट विजिट बुक करना चाहेंगे या कीमतों के बारे में जानना चाहेंगे"
+  },
+  "ivr-hi-visit": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.94,
+   "heard": " जरूर, शनिवार सुबा 10 बजे या रविवार दोपहर 2 बजे आपके लिए कौन सा समय ठीक रहेगा?"
+  },
+  "ivr-hi-done": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.963,
+   "heard": " बहुत बढ़िया. आपकी विजिट बुक हो गई है. लोकेशन मैंने आपके वाटस आप पर भेज दी है. धन्यवाद."
+  },
+  "ivr-hi-price": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 0.887,
+   "heard": " हमारे 2BH के घर 68 लाख रुपए से शुरू होते हैं. क्या आप इन्हें देखने आना चाहेंगे?"
+  },
+  "ivr-hi-bye": {
+   "speaker": "aira-hi",
+   "engine": "indic",
+   "model": "hi/female",
+   "match": 1.0,
+   "heard": " कोई बात नहीं. जब चाहें हमें कॉल करें. धन्यवाद."
+  },
+  "voice-karthik": {
+   "speaker": "karthik",
+   "engine": "indic",
+   "model": "kn/male",
+   "match": 0.986,
+   "heard": " hi karthik here from the support team don't worry we'll sort this code together just restart the app  once and log in again is it working now super anything else you can call me anytime"
+  },
+  "voice-divya": {
+   "speaker": "divya",
+   "engine": "indic",
+   "model": "kn/female",
+   "match": 0.9,
+   "heard": " ನಮಸ್ಕಾರಾಗ್. ನಾನು ದಿವಿಯಾಗ್. ನಿಮ್ಮ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ನಾಳೆ ಬೆಳಿಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಕನ್ವರ್ಮಾಗಿದೆ. ಇನಾದ್ರು ಬದಲಾವಣೆ ಬೇಕಿದ್ರೆ ಹೇಳಿ. ನಾನು ಮಾಡ್ತಿಯಿ."
+  },
+  "voice-anjali": {
+   "speaker": "anjali",
+   "engine": "indic",
+   "model": "ml/female",
+   "match": 0.931,
+   "heard": " Hello, this is Anjali from CityCare Clinic. Your appointment with Dr. Thomas is confirmed for Monday 10.30 in the morning. Please come 15 minutes early, okay? And do carry your old reports also."
+  },
+  "voice-arun": {
+   "speaker": "arun",
+   "engine": "indic",
+   "model": "ml/male",
+   "match": 0.115,
+   "heard": " నమస్కారం యాన అరুం నింగలుడే లోన్ అపేచా నఙ్గలుకు కిట్టి ఆవిష్యం ఉల్ల డోకుమేన్టుగల్ వాట్ సాప్ ఇల్ ఆయచాల మధి బాకి ఎల్లాం నఙ్"
+  },
+  "voice-sameer": {
+   "speaker": "sameer",
+   "engine": "indic",
+   "model": "mr/male",
+   "match": 0.96,
+   "heard": " क्या बोलता है बॉस, अपुन समिर आपका पार्सल कल पक्का पहुंचेगा, तेंशन नहीं लेने कार कुछ भी लफड रहो, तो सीधा अपुन को फोन करने का क्या?"
+  },
+  "voice-omkar": {
+   "speaker": "omkar",
+   "engine": "indic",
+   "model": "mr/male",
+   "match": 0.915,
+   "heard": " मस्कार, मी ओंकार बोलतोए, तुमची साइट विजिट या रविवारी सकाली अक्रा वास्ता बोक जाली आहे, काही अडचन असेल तर नक्की कलवा."
+  },
+  "voice-gurpreet": {
+   "speaker": "gurpreet",
+   "engine": "indic",
+   "model": "pa/male",
+   "match": 0.923,
+   "heard": " स्री अकाल जी, मैं गुर्परीत। उपा जी, कोई गल नहीं, आपकी गाड़ी की सर्विस कल सुबह दस बजे पक्की कर दी है। और कुछ चाहिए हो, तो बेजेज़क दसो जी।"
+  },
+  "voice-harleen": {
+   "speaker": "harleen",
+   "engine": "indic",
+   "model": "pa/female",
+   "match": 0.883,
+   "heard": " ਸੀ ਅਕਾਰ ਜੀ, ਮੈ ਹਰਲੀ, ਤੁਹਾਡੀ ਅਪਾਈਂਟਮੇਂਟ ਕਲ ਸਵੇਰੇ ਦੱਸ ਵਜੇ ਪਕਿ ਹੋ ਗਈ ਹੈ, ਹੋਰ ਕੁਝ ਚਾਹਿਦਾ ਹੋਵੇ, ਤਾਂ ਦੱਸੋ ਜੀ."
+  },
+  "voice-sunil": {
+   "speaker": "sunil",
+   "engine": "indic",
+   "model": "raj/male",
+   "match": 0.974,
+   "heard": " राम राम जी, मैं सुनिल के हाल सै, थारे ट्रैक्टर का लोन पास हो गया सै, बधाई हो, बाकी के कागज काल ताई भेज दियो, फिर पैसा सीधा खाते में आ जागा"
+  },
+  "voice-kavya": {
+   "speaker": "kavya",
+   "engine": "indic",
+   "model": "ta/female",
+   "match": 0.962,
+   "heard": " வளக்கம்! நான் காவியா. உங்க ஆட்டர் நாளைக்கு சாயங்காலம் வந்துடும்.  வேற ஏதாவது சந்தேகம் இருந்தா, தயங்காமல் கேளுங்க."
+  },
+  "voice-sai": {
+   "speaker": "sai",
+   "engine": "indic",
+   "model": "te/male",
+   "match": 0.927,
+   "heard": " Hello sir, Sai here from Prestige Properties. I saw your enquiry for the 3BHK in Gatchibowli.  Shall I block a site visit for you this Saturday morning? 10.30 will be fine."
+  },
+  "voice-harsha": {
+   "speaker": "harsha",
+   "engine": "indic",
+   "model": "te/male",
+   "match": 0.928,
+   "heard": " నాస్కారం నేను హర్షార్  మీ సైట్ విజుట్ ఈ సెనివారం ఉదేయం పది గంటలకు బుక్ ఆయింది  లోకేషన్ మీ వాట్సాప్ కి పంపించాను  యమైనా సందేహాలుంటే అడగండి"
+  }
+ }
+}

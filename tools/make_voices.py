@@ -403,21 +403,42 @@ class Indic:
 
     def synth(self, model):
         if model not in self.loaded:
+            self.loaded.clear()  # one model in memory at a time: each takes a few GB
             m = self.dir / model
             if not (m / "fastpitch" / "best_model.pth").exists():
                 sys.exit(f"The '{model}' model isn't in {self.dir}. Download {model}.zip from {INDIC_RELEASES} and unzip it there.")
+            # the published configs name the speakers file by a path on AI4Bharat's machines: point it at ours
+            conf = json.loads((m / "fastpitch/config.json").read_text(encoding="utf-8"))
+            speakers = str((m / "fastpitch/speakers.pth").resolve())
+            conf["speakers_file"] = speakers
+            if isinstance(conf.get("model_args"), dict):
+                conf["model_args"]["speakers_file"] = speakers
+            fixed = pathlib.Path(tempfile.gettempdir()) / f"indic-{model}-config.json"
+            fixed.write_text(json.dumps(conf), encoding="utf-8")
             self.loaded[model] = self.Synthesizer(
-                tts_checkpoint=str(m / "fastpitch/best_model.pth"), tts_config_path=str(m / "fastpitch/config.json"),
+                tts_checkpoint=str(m / "fastpitch/best_model.pth"), tts_config_path=str(fixed),
                 tts_speakers_file=str(m / "fastpitch/speakers.pth"), vocoder_checkpoint=str(m / "hifigan/best_model.pth"),
                 vocoder_config=str(m / "hifigan/config.json"), use_cuda=False)
         return self.loaded[model]
+
+    def fit(self, model, text):
+        """Make text use only characters the model knows: a danda becomes a full stop, so sentences keep their pause."""
+        c = self.synth(model).tts_config.characters
+        known = set(c.characters or "") | set(c.punctuations or "") | {" "}
+        for a, b in (("\u0964", "."), ("\u0965", "."), ("\u2019", "'"), ("\u2018", "'"), ("\u2014", ","), ("\u2013", ",")):
+            if a not in known:
+                text = text.replace(a, b)
+        unknown = {ch for ch in text if ch not in known}
+        for ch in unknown - {"\u200c", "\u200d"}:
+            print(f"    note: the {model} model doesn't know {ch!r}; it is left out")
+        return "".join(ch for ch in text if ch in known)
 
     def speak(self, x, text):
         """WAV bytes of `text` in the voice that x (a speaker's "indic" settings) describes."""
         import io, wave
         s = self.synth(x["model"])
         s.tts_model.length_scale = float(x.get("length", 1.0))
-        samples = s.tts(text, speaker_name=x["speaker"])
+        samples = s.tts(self.fit(x["model"], text), speaker_name=x["speaker"])
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
             w.setnchannels(1)
@@ -447,6 +468,7 @@ def generate_indic(cfg, lock, models_dir, only=None, whisper=None):
             print("faster-whisper isn't installed, so the clips won't be checked (pip install faster-whisper).")
     AUDIO.mkdir(parents=True, exist_ok=True)
     problems, low = [], cfg["settings"].get("min_match_indic", 0.6)
+    todo.sort(key=lambda c: (voices[c[1]].get("indic") or {}).get("model", ""))  # load each model once
     for cid, sid, text, phone in todo:
         v = voices[sid]
         x = v.get("indic")
@@ -468,6 +490,25 @@ def generate_indic(cfg, lock, models_dir, only=None, whisper=None):
         save_lock(lock)
     write_manifest(cfg)
     return problems
+
+
+def check_clips(cfg, lock, model_name, only=None):
+    """Transcribe the clips that exist and compare them with their lines; returns the ones to listen to."""
+    from faster_whisper import WhisperModel
+    model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    voices = {v["id"]: v for v in cfg["voices"]}
+    low, flagged = cfg["settings"].get("min_match_indic", 0.6), []
+    for cid, sid, text, _ in clips_for(cfg):
+        path = AUDIO / f"{cid}.mp3"
+        if (only and cid not in only and sid not in only) or not path.exists():
+            continue
+        match, heard = whisper_check(model, path, text, voices[sid]["lang"])
+        lock["clips"].setdefault(cid, {"speaker": sid}).update(match=match, heard=heard[:300])
+        print(f"  {cid:<14} {sid:<9} {match:.2f}  {heard[:110]}")
+        if match < low:
+            flagged.append(f"{cid} ({match:.2f})")
+    save_lock(lock)
+    return flagged
 
 
 # ── manifest for the site ─────────────────────────────────────────────────────────────────────────────────
@@ -498,7 +539,7 @@ def prune(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["pick", "generate", "manifest"])
+    ap.add_argument("command", choices=["pick", "generate", "check", "manifest"])
     ap.add_argument("--only", default="", help="comma-separated speaker or clip ids")
     ap.add_argument("--refresh", action="store_true", help="pick: search again even for speakers that already have a pick")
     ap.add_argument("--keep-voices", action="store_true", help="generate: leave the library voices in your account")
@@ -523,6 +564,9 @@ def main():
                 prune(cfg)
             if problems:
                 print("\nListen to these before publishing:\n  " + "\n  ".join(problems))
+        elif a.command == "check":
+            flagged = check_clips(cfg, lock, a.whisper or "small", only=only)
+            print("\nListen to these:\n  " + "\n  ".join(flagged) if flagged else "\nEvery clip matched its line.")
         else:
             write_manifest(cfg)
     except ApiError as e:

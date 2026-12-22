@@ -39,7 +39,7 @@
     ['chat', 'Try the support chat', 'Track an order, ask for a refund', '#chat'],
     ['whatsapp', 'Try the WhatsApp agent', 'Change a delivery address', '#whatsapp'],
     ['outreach', 'Write an outreach sequence', 'For any prospect and industry', '#outreach'],
-    ['voices', 'Hear the voice library', A.voiceSummary ? A.voiceSummary.n + ' voices in ' + A.voiceSummary.langs + ' languages' : '12 voices in 3 languages', '#voices'],
+    ['voices', 'Hear the voice library', A.voiceSummary ? A.voiceSummary.n + ' voices in ' + A.voiceSummary.langs + ' languages' : 'Indian English, Hindi and more', '#voices'],
     ['builder', 'Build your draft agent', 'Name, voice, greeting, FAQs', '#builder'],
     ['expert', 'Book a call with an expert', 'Free, 30 minutes', '#expert']
   ];
