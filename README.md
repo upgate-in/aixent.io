@@ -9,8 +9,8 @@ Live at **https://upgate-in.github.io/aixent.io/** until the custom domain is co
 **Landing page** (`index.html`)
 - **Hero:** animated voice waves, a sign-up call to action and a sample call.
 - **Where revenue leaks:** the problem, in three cards.
-- **Voice gallery:** 12 voices with audio samples.
-- **Sample call:** a synced transcript and working call controls.
+- **Voice gallery:** 26 voices: Indian English, South Indian English, Hindi in five tones, six Hindi dialects and eight regional languages. Language filters, plus the words of each clip highlighted as it plays, with an English translation.
+- **Sample call:** in Indian English or Hindi, with a synced transcript (Hindi lines carry an English translation) and working call controls.
 - **Use cases:** four interactive demos, namely Talk to Aira, the support chat, the outreach generator and the WhatsApp agent.
 - **Industries:** a card for each industry, linking to its own page.
 - **ROI calculator:** visitors can email the estimate to themselves, and you get it as a lead.
@@ -137,18 +137,82 @@ python3 tools/build.py
 - **Product and industry pages** come from `tools/make_landing_pages.py`. Edit the `PAGES` data there and run it, then run `build.py`. If you'd rather edit a generated `tools/pages/*.html` file directly, don't re-run that script, or your edits will be overwritten.
 - **Home page:** edit `index.html` directly. Its styles are in `assets/main.css`, the original theme, and `assets/ui.css`.
 - **Help chat answers:** edit the `KB()` list in `assets/site.js`.
-- **Demo scripts:** `assets/demos.js`. If you change a spoken line, also change `tools/voice-lines.json` and regenerate the audio (below).
+- **Demo scripts:** every spoken line is in `tools/voices.json`. Change it there and regenerate that clip (below). The Talk to Aira menu lives in `assets/demos.js` (`IVR`): if you change a line there, change it in `voices.json` too.
 
 ### Voice clips
 
-They're made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open-source (Apache-2.0) voice model:
+`tools/voices.json` holds every speaker and line:
+
+- **Indian English:** Delhi, Mumbai and a calm banking voice.
+- **South Indian English:** Chennai, Bengaluru, Hyderabad and Kochi.
+- **Hindi in five tones:** warm, energetic, calm and formal, casual Hinglish, and patient.
+- **Hindi dialects:** Punjabi, Haryanvi, Bihari, MP (Indori), Mumbaiya and Lucknowi.
+- **Regional languages:** Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati and Punjabi, each written in its own script.
+- **The sample call** in Indian English and in Hindi, and the Talk to Aira lines.
+
+The dialect lines are written in each dialect's own words ("के हाल सै", "हम पूजा बोल रहे हैं", "हओ भिया").
+
+**Until the clips are generated, the site plays the original twelve voices and English call.** `assets/voices.js` lists only the clips that exist, so nothing ever points at a missing file.
+
+#### The free engine (default): AI4Bharat Indic-TTS
+
+[AI4Bharat Indic-TTS](https://github.com/AI4Bharat/Indic-TTS) is free under the MIT licence. It runs on your own computer with no account or key, and it was trained on native speakers of each language. It has one male and one female voice per language, so the tones come from speed and pitch (the `indic` settings of each speaker).
+
+Accents come from which language's model reads a line:
+- **Karthik, Sai and Anjali:** their English lines are written in Kannada, Telugu and Malayalam script, so they come out with Bengaluru, Hyderabad and Kerala accents.
+- **Arjun:** his English line is in Devanagari and read by the Hindi model.
+- **Gurpreet:** the Punjabi model reads his Hindi line, written in Gurmukhi.
+- **Sunil:** the Rajasthani model reads his Haryanvi line.
+- **Sameer:** the Marathi model reads his Mumbaiya line.
 
 ```bash
-python -m venv .venv && .venv/bin/pip install kokoro-onnx soundfile
-# download kokoro-v1.0.onnx and voices-v1.0.bin from
-# https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
-.venv/bin/python tools/make_audio.py --models /path/to/model/folder
+python3.11 -m venv .venv && .venv/bin/pip install TTS==0.22.0 "torch<2.6"
+# download en, hi, ta, te, kn, ml, bn, mr, gu, pa and raj .zip from
+# https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release and unzip them into one folder
+.venv/bin/python tools/make_voices.py generate --models /path/to/that/folder --prune
 ```
+
+Each model is about 1.5 GB. A full run takes about six minutes on a 4-core processor. ffmpeg (with rubberband, which most builds include) does the pitch, loudness and phone-line sound.
+
+To check the clips with speech recognition, `pip install faster-whisper` and run `make_voices.py check --whisper large-v3`. It transcribes each clip, compares it with its line and lists any below 0.6. A low score can just mean Whisper wrote the words in another script, so listen before changing anything. If a word comes out wrong, give the line a `say` with the word spelled the way it sounds (for example "bee aitch kay" for BHK), then run `generate --only <clip>`. The on-screen text stays as it is.
+
+#### Or use ElevenLabs (paid)
+
+ElevenLabs sounds more natural and has library voices with real regional accents, but it needs a paid plan for a business site.
+
+You need:
+- **An ElevenLabs API key.** Use a paid plan (Starter or above): the free plan doesn't allow commercial use. Check ElevenLabs' current pricing.
+- **About 7,000 characters of credit for a full run,** plus a few minutes of speech-to-text.
+- **Python 3.9+ and ffmpeg.** ffmpeg evens out the volume and adds the phone-line sound on the caller's side.
+
+On your computer:
+
+```bash
+git checkout claude/great-dijkstra-1fyi2m
+export ELEVENLABS_API_KEY=your-key
+python3 tools/make_voices.py pick        # choose a library voice for each speaker (free)
+```
+
+Open `tools/voice-picks.html` in a browser and listen. For each speaker it shows the voice chosen from the ElevenLabs voice library, plus up to five alternatives with ElevenLabs' preview clips. To use a different voice, copy its `"voice": "…"` line into that speaker in `tools/voices.json`. To use a voice from your own ElevenLabs account, put its voice ID there instead.
+
+Then make the clips:
+
+```bash
+python3 tools/make_voices.py generate --engine elevenlabs --prune
+```
+
+What `generate` does:
+- **Makes every clip,** with `eleven_v3` (needed for the regional languages) and `eleven_multilingual_v2` as a fallback.
+- **Checks each clip with speech-to-text** and remakes it once if the words don't match. At the end it lists anything to check by ear.
+- **Updates `assets/voices.js`**, so the new voices appear on the site.
+- **Respects your voice slots:** library voices go into your account one at a time and are removed after use.
+- **`--prune`** deletes the old clips that nothing uses any more.
+
+Commit `assets/audio`, `assets/voices.js` and `tools/voices.lock.json`. To redo one speaker or line, run `generate --only sunil` or `generate --only call-hi-03`. The lock file remembers which voice each speaker uses, so a rerun sounds the same.
+
+**Or have Claude run it in a cloud session:** save the key in the session environment's settings as a network secret for host `api.elevenlabs.io`, header `xi-api-key`. The tool then works without `ELEVENLABS_API_KEY`.
+
+The older clips were made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (`tools/make_audio.py`, `tools/voice-lines.json`). They play only until the new clips are generated.
 
 ## Going live on aixent.io
 
@@ -207,7 +271,10 @@ What moves the needle next:
 | `assets/page.css` | Document styles for the Privacy and Terms pages |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | For search engines and AI assistants |
 | `tools/build.py`, `tools/pages/`, `tools/make_landing_pages.py` | Page builder and page sources |
-| `tools/voice-lines.json`, `tools/make_audio.py` | Voice clip script and generator |
+| `tools/voices.json`, `tools/make_voices.py` | Voice roster, every spoken line, and the ElevenLabs generator |
+| `tools/voices.lock.json` | The voice chosen for each speaker (written by the generator; `tools/voice-picks.html` is its listening page, not committed) |
+| `assets/voices.js` | Which voices and calls have clips (written by the generator) |
+| `tools/voice-lines.json`, `tools/make_audio.py` | The older Kokoro clips, used until the ElevenLabs ones exist |
 
 ## Limits worth knowing
 

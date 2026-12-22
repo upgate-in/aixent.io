@@ -39,7 +39,7 @@
     ['chat', 'Try the support chat', 'Track an order, ask for a refund', '#chat'],
     ['whatsapp', 'Try the WhatsApp agent', 'Change a delivery address', '#whatsapp'],
     ['outreach', 'Write an outreach sequence', 'For any prospect and industry', '#outreach'],
-    ['voices', 'Hear the voice library', '12 voices in 3 languages', '#voices'],
+    ['voices', 'Hear the voice library', A.voiceSummary ? A.voiceSummary.n + ' voices in ' + A.voiceSummary.langs + ' languages' : 'Indian English, Hindi and more', '#voices'],
     ['builder', 'Build your draft agent', 'Name, voice, greeting, FAQs', '#builder'],
     ['expert', 'Book a call with an expert', 'Free, 30 minutes', '#expert']
   ];
@@ -101,10 +101,20 @@
     'Other': [['What are your hours?', 'We are open Monday to Saturday, 10 AM to 7 PM.'], ['How do I place an order?', 'I can take your order right here. What would you like?'], ['Can I speak to someone?', 'Of course, I will connect you with our team.']]
   };
   var bf = $('#builderForm');
-  var voices = A.voices || [{ id: 'aira', emoji: '👩‍💼', name: 'Aira', lang: 'EN' }];
-  $('[data-voices]').innerHTML = voices.map(function (v, i) {
-    return '<label><input type="radio" name="voice" value="' + v.id + '"' + (i === 0 ? ' checked' : '') + '><span class="vp"><i>' + v.emoji + '</i><b>' + v.name + '</b><small>' + v.lang + '</small></span></label>';
-  }).join('');
+  var allVoices = A.voices || [{ id: 'aira', emoji: '👩‍💼', name: 'Aira', label: 'EN', src: 'avatar-aira' }];
+  var voices = allVoices;
+  // with the full voice library, offer the voices that suit the agent's language
+  var LANG_GROUPS = { English: ['en-in', 'en-south'], Hindi: ['hi', 'hi-dialect'], Hinglish: ['hi', 'hi-dialect', 'en-in'] };
+  function renderVoices(keep) {
+    var g = LANG_GROUPS[val('lang')], cur = keep || val('voice');
+    voices = g && allVoices[0].group ? allVoices.filter(function (v) { return g.indexOf(v.group) >= 0; }) : allVoices;
+    if (!voices.length) voices = allVoices;
+    if (!voices.some(function (v) { return v.id === cur; })) cur = voices[0].id;
+    $('[data-voices]').innerHTML = voices.map(function (v) {
+      return '<label><input type="radio" name="voice" value="' + v.id + '"' + (v.id === cur ? ' checked' : '') + '><span class="vp"><i>' + v.emoji + '</i><b>' + esc(v.name) + '</b><small>' + esc(v.label || v.lang) + '</small></span></label>';
+    }).join('');
+  }
+  renderVoices();
   function faqRows(list) {
     $('[data-faqs]').innerHTML = list.map(function (qa, i) {
       return '<div class="faq-row"><input class="ci" name="q' + i + '" value="' + esc(qa[0]) + '" placeholder="Question" aria-label="Question ' + (i + 1) + '"><input class="ci" name="a' + i + '" value="' + esc(qa[1]) + '" placeholder="Answer" aria-label="Answer ' + (i + 1) + '"></div>';
@@ -170,9 +180,10 @@
   var stopSample = function () { sample.pause(); };
   bf.addEventListener('change', function (e) {
     if (e.target.name === 'industry' && !faqsEdited) faqRows(TEMPLATES[val('industry')] || TEMPLATES.Other);
+    if (e.target.name === 'lang') renderVoices();
     if (e.target.name === 'voice') {
       if (A.claimAudio) A.claimAudio(stopSample);
-      sample.src = 'assets/audio/avatar-' + e.target.value + '.mp3'; sample.play().catch(function () { /* blocked or cancelled */ });
+      sample.src = 'assets/audio/' + voiceObj().src + '.mp3'; sample.play().catch(function () { /* blocked or cancelled */ });
     }
     preview();
   });
@@ -183,7 +194,7 @@
   });
   $('[data-speak]').addEventListener('click', function () {
     var text = val('greeting') || greetingFor(), l = val('lang');
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { if (A.claimAudio) A.claimAudio(stopSample); sample.src = 'assets/audio/avatar-' + voiceObj().id + '.mp3'; sample.play().catch(function () {}); return; }
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { if (A.claimAudio) A.claimAudio(stopSample); sample.src = 'assets/audio/' + voiceObj().src + '.mp3'; sample.play().catch(function () {}); return; }
     if (A.stopDemos) A.stopDemos();
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text), want = l === 'Hindi' ? 'hi' : 'en';
@@ -200,7 +211,8 @@
     if (d) {
       bf.agent.value = d.agent || 'Aira';
       bf.industry.value = d.industry || 'Real estate';
-      [['channel', d.channel], ['lang', d.lang], ['voice', d.voiceId]].forEach(function (p) { var r = $('input[name="' + p[0] + '"][value="' + p[1] + '"]', bf); if (r) r.checked = true; });
+      [['channel', d.channel], ['lang', d.lang]].forEach(function (p) { var r = $('input[name="' + p[0] + '"][value="' + p[1] + '"]', bf); if (r) r.checked = true; });
+      renderVoices(d.voiceId);
       bf.goal.value = d.goal || bf.goal.value;
       bf.handoff.value = d.handoff || '';
       faqRows(d.faqs && d.faqs.length ? d.faqs.concat([['', ''], ['', '']]).slice(0, 3) : TEMPLATES[bf.industry.value]);

@@ -17,6 +17,38 @@
 .alang{font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;font-family:var(--mono);letter-spacing:.04em;background:var(--bg2);color:var(--ink3)}
 .av-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
 .av-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),#A78BFA);transition:width .15s linear}
+.atag-r{background:rgba(236,72,153,.1);color:#DB2777}
+.alang[lang]:not(:lang(en)){font-family:var(--ff);letter-spacing:0;font-size:11px}
+/* language filter above the gallery */
+.voice-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:960px;margin:0 auto 10px;padding:0 24px}
+.vf{font:600 13px var(--ff);color:var(--ink2);background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:7px 14px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.vf span{font:600 11px var(--mono);color:var(--ink4);margin-left:3px}
+.vf:hover{border-color:var(--violet-border);color:var(--violet)}
+.vf[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:0 4px 14px var(--violet-glow)}
+.vf[aria-pressed="true"] span{color:rgba(255,255,255,.75)}
+.vf:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+/* a filtered set sits still and wraps instead of scrolling */
+.carousel-track.static{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:16px 24px;max-width:calc(var(--cols,5) * 220px + 28px);margin:0 auto;box-sizing:border-box}
+.carousel-track-wrap.is-static::before,.carousel-track-wrap.is-static::after{display:none}
+/* the words of the clip that is playing */
+.voice-caption{max-width:720px;margin:6px auto 0;padding:16px 22px;min-height:118px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-lg);text-align:left;transition:border-color .3s,box-shadow .3s}
+.voice-caption:not(.idle){border-color:var(--violet-border);box-shadow:0 6px 24px var(--violet-dim)}
+.voice-caption.idle{display:flex;align-items:center;justify-content:center;text-align:center}
+.vc-hint{font-size:13px;color:var(--ink3);margin:0}
+.vc-who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);margin-bottom:6px;flex-wrap:wrap}
+.vc-who b{font-size:14px;color:var(--ink)}
+.vc-emoji{font-size:18px}
+.vc-line{font-size:17px;line-height:1.65;color:var(--ink4);margin:0;font-weight:500;animation:fadeUp .3s ease}
+.vc-line span{transition:color .25s}
+.vc-line span.said{color:var(--ink)}
+.vc-tr{font-size:13px;line-height:1.6;color:var(--ink3);margin:8px 0 0}
+.vc-tr span{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin-right:8px}
+/* sample call: language switch and translations */
+.call-lang{display:inline-flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--border);border-radius:100px;margin:10px 0 2px}
+.call-lang button{font:600 12px var(--ff);color:var(--ink3);background:none;border:0;border-radius:100px;padding:6px 14px;cursor:pointer;transition:all .2s}
+.call-lang button[aria-pressed="true"]{background:var(--white);color:var(--violet);box-shadow:var(--shadow-sm)}
+.call-lang button:focus-visible{outline:3px solid var(--violet);outline-offset:1px}
+.t-tr{display:block;font-size:11px;color:var(--ink3);margin-top:2px;font-weight:400}
 
 /* ── Sample call player ── */
 .voice-demo-card .call-ring{animation-play-state:paused;opacity:0}
@@ -129,6 +161,12 @@
 .wa-send svg{width:16px;height:16px;fill:currentColor}
 
 @media(max-width:900px){
+  .voice-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 20px 6px;scroll-snap-type:x proximity}
+  .voice-filters::-webkit-scrollbar{display:none}
+  .carousel-track.static{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:none;scroll-snap-type:x mandatory}
+  .carousel-track.static .avatar-card{scroll-snap-align:center}
+  .voice-caption{margin:6px 16px 0;padding:14px 16px}
+  .vc-line{font-size:15px}
   .seq-fields{grid-template-columns:1fr}
   .ivr{min-height:380px}
 }

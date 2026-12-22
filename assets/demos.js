@@ -28,7 +28,23 @@
   function isAbort(e) { return !!e && e.name === 'AbortError'; }
 
   /* ═════════ 1. Voice gallery ═════════ */
-  var avatars = [
+  // assets/voices.js (written by tools/make_voices.py) lists the voices and sample calls whose clips exist.
+  // Until it lists any, the original twelve voices and the original sample call play.
+  var VM = window.AIXENT_VOICES || {};
+  var HAS_VOICES = !!(VM.voices && VM.voices.length);
+  var GROUP_LOOK = {
+    'en-in':      { tag: 'v', color: 'rgba(91,79,232,.1)' },
+    'en-south':   { tag: 'c', color: 'rgba(0,192,127,.1)' },
+    'hi':         { tag: 's', color: 'rgba(59,130,246,.1)' },
+    'hi-dialect': { tag: 'w', color: 'rgba(245,158,11,.1)' },
+    'regional':   { tag: 'r', color: 'rgba(236,72,153,.1)' }
+  };
+  var NATIVE = { en: 'English', hi: 'हिन्दी', ta: 'தமிழ்', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', bn: 'বাংলা', mr: 'मराठी', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ' };
+  var avatars = HAS_VOICES ? VM.voices.map(function (v) {
+    var g = GROUP_LOOK[v.group] || GROUP_LOOK['en-in'];
+    return { id: v.id, emoji: v.emoji, name: v.name, role: v.role, tag: g.tag, tagLabel: v.tag || v.label, lang: NATIVE[v.lang] || v.lang.toUpperCase(),
+             color: g.color, group: v.group, code: v.lang, label: v.label, src: 'voice-' + v.id, show: v.show || '', tr: v.tr || '' };
+  }) : [
     { id: 'aira',  emoji: '👩‍💼', name: 'Aira',  role: 'Sales specialist',   tag: 'v', tagLabel: 'VOICE',    lang: 'EN',       color: 'rgba(91,79,232,.1)' },
     { id: 'kiran', emoji: '🧑‍💻', name: 'Kiran', role: 'Tech support',       tag: 'c', tagLabel: 'CHAT',     lang: 'HINGLISH', color: 'rgba(0,192,127,.1)' },
     { id: 'arjun', emoji: '👨‍🎤', name: 'Arjun', role: 'Outbound caller',    tag: 'v', tagLabel: 'VOICE',    lang: 'EN',       color: 'rgba(91,79,232,.1)' },
@@ -41,49 +57,138 @@
     { id: 'anaya', emoji: '👩‍💻', name: 'Anaya', role: 'Order management',   tag: 'w', tagLabel: 'WHATSAPP', lang: 'EN',       color: 'rgba(245,158,11,.1)' },
     { id: 'rishi', emoji: '👨‍🔬', name: 'Rishi', role: 'Finance specialist', tag: 'v', tagLabel: 'VOICE',    lang: 'EN-UK',    color: 'rgba(91,79,232,.1)' },
     { id: 'siya',  emoji: '👩‍🎓', name: 'Siya',  role: 'HR assistant',       tag: 'c', tagLabel: 'CHAT',     lang: 'EN',       color: 'rgba(0,192,127,.1)' }
-  ];
+  ].map(function (a) { a.src = 'avatar-' + a.id; a.label = a.lang; return a; });
+
+  // A one-line description of the voice library, for text marked data-voice-summary="… {n} … {langs} … {hi} … {regional} …"
+  var summary = null;
+  if (HAS_VOICES) {
+    var codes = {}, regional = {};
+    avatars.forEach(function (a) { codes[a.code] = 1; if (a.group === 'regional') regional[a.code] = 1; });
+    summary = { n: avatars.length, langs: Object.keys(codes).length, regional: Object.keys(regional).length,
+                hi: avatars.filter(function (a) { return a.group === 'hi' || a.group === 'hi-dialect'; }).length };
+    $$('[data-voice-summary]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-voice-summary').replace(/\{(\w+)\}/g, function (m, k) { return k in summary ? summary[k] : m; });
+    });
+  }
+
   var PLAY_ICONS = '<svg class="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   function makeCard(a, copy) {
     var hidden = copy ? ' aria-hidden="true" tabindex="-1"' : ' tabindex="0"';
-    return '<div class="avatar-card" role="button" data-id="' + a.id + '" aria-label="Play ' + a.name + '\'s voice sample (' + a.role + ', ' + a.lang + ')"' + hidden + '>' +
+    return '<div class="avatar-card" role="button" data-id="' + a.id + '" aria-label="Play ' + esc(a.name) + '\'s voice sample (' + esc(a.role) + ', ' + esc(a.label) + ')"' + hidden + '>' +
       '<div class="avatar-face" style="background:' + a.color + '">' + a.emoji +
         '<div class="voice-ring"></div><div class="voice-ring"></div><span class="av-play">' + PLAY_ICONS + '</span></div>' +
-      '<div class="avatar-name">' + a.name + '</div>' +
-      '<div class="avatar-role">' + a.role + '</div>' +
-      '<div class="avatar-tag"><span class="atag atag-' + a.tag + '">' + a.tagLabel + '</span><span class="alang">' + a.lang + '</span></div>' +
+      '<div class="avatar-name">' + esc(a.name) + '</div>' +
+      '<div class="avatar-role">' + esc(a.role) + '</div>' +
+      '<div class="avatar-tag"><span class="atag atag-' + a.tag + '">' + esc(a.tagLabel) + '</span><span class="alang"' + (a.code ? ' lang="' + a.code + '"' : '') + '>' + esc(a.lang) + '</span></div>' +
       '<div class="waveform-mini">' + Array(7).join('<div class="wm-bar"></div>') + '</div>' +
       '<div class="av-progress"><i></i></div></div>';
   }
   var track = $('#carouselTrack');
   if (track) {
-    track.innerHTML = avatars.map(function (a) { return makeCard(a, false); }).join('') + avatars.map(function (a) { return makeCard(a, true); }).join('');
+    var wrap = track.parentNode, group = 'all', caption = null, words = [], raf = 0;
     var avAudio = new Audio(), avCurrent = null;
     avAudio.preload = 'none';
+    function byId(id) { return avatars.filter(function (x) { return x.id === id; })[0]; }
+    function render() {
+      var list = group === 'all' ? avatars : avatars.filter(function (a) { return a.group === group; });
+      var loop = group === 'all';
+      // the full set scrolls past in a loop (two copies); a filtered set sits still
+      track.innerHTML = list.map(function (a) { return makeCard(a, false); }).join('') + (loop ? list.map(function (a) { return makeCard(a, true); }).join('') : '');
+      track.classList.toggle('static', !loop);
+      wrap.classList.toggle('is-static', !loop);
+      track.style.animationDuration = loop ? Math.round(list.length * 2.7) + 's' : '';
+      // one row for up to six cards, otherwise two even rows
+      track.style.setProperty('--cols', list.length <= 6 ? list.length : Math.ceil(list.length / 2));
+      if (avCurrent) $$('.avatar-card[data-id="' + avCurrent + '"]', track).forEach(function (c) { c.classList.add('playing'); });
+    }
+    if (HAS_VOICES) {
+      var filters = document.createElement('div');
+      filters.className = 'voice-filters';
+      filters.setAttribute('role', 'group');
+      filters.setAttribute('aria-label', 'Show voices by language');
+      var groups = [{ id: 'all', label: 'All voices' }].concat((VM.groups || []).filter(function (g) { return avatars.some(function (a) { return a.group === g.id; }); }));
+      filters.innerHTML = groups.map(function (g) {
+        var n = g.id === 'all' ? avatars.length : avatars.filter(function (a) { return a.group === g.id; }).length;
+        return '<button type="button" class="vf" data-group="' + g.id + '" aria-pressed="' + (g.id === 'all') + '">' + esc(g.label) + ' <span>' + n + '</span></button>';
+      }).join('');
+      wrap.parentNode.insertBefore(filters, wrap);
+      filters.addEventListener('click', function (e) {
+        var b = e.target.closest('.vf'); if (!b || b.dataset.group === group) return;
+        group = b.dataset.group;
+        $$('.vf', filters).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        if (avCurrent && group !== 'all' && byId(avCurrent).group !== group) stopAvatar();
+        render();
+        A.track('demo', 'Voice library: showed ' + b.firstChild.textContent.trim());
+      });
+      caption = document.createElement('div');
+      caption.className = 'voice-caption';
+      caption.setAttribute('aria-live', 'polite');
+      wrap.parentNode.insertBefore(caption, wrap.nextSibling);
+    }
+    function captionIdle() {
+      if (!caption) return;
+      caption.classList.add('idle');
+      caption.innerHTML = '<p class="vc-hint">The words show up here as the voice speaks, with an English translation for every other language.</p>';
+      words = [];
+    }
+    function captionFor(a) {
+      if (!caption || !a.show) return;
+      caption.classList.remove('idle');
+      caption.innerHTML = '<div class="vc-who"><span class="vc-emoji">' + a.emoji + '</span><b>' + esc(a.name) + '</b><span>' + esc(a.label) + ' · ' + esc(a.role) + '</span></div>' +
+        '<p class="vc-line" lang="' + a.code + '">' + a.show.split(/(\s+)/).map(function (w) { return /\S/.test(w) ? '<span>' + esc(w) + '</span>' : w; }).join('') + '</p>' +
+        (a.tr ? '<p class="vc-tr"><span>In English</span>' + esc(a.tr) + '</p>' : '');
+      // highlight the words in step with the clip, by how far through the text each word sits
+      var spans = $$('.vc-line span', caption), total = 0;
+      words = spans.map(function (s) { total += s.textContent.length + 1; return { el: s, at: total }; });
+      words.forEach(function (w) { w.at /= total; });
+    }
+    function follow() {
+      raf = 0;
+      if (!avCurrent || !words.length) return;
+      var d = avAudio.duration;
+      if (d) {
+        var p = Math.max(0, Math.min(1, (avAudio.currentTime - 0.15) / Math.max(0.5, d - 0.5)));
+        words.forEach(function (w, i) { w.el.classList.toggle('said', (i ? words[i - 1].at : 0) <= p + 0.01); });
+      }
+      raf = requestAnimationFrame(follow);
+    }
     var stopAvatar = registerStopper(function () {
       avAudio.pause();
       $$('.avatar-card.playing').forEach(function (c) { c.classList.remove('playing'); $('.av-progress i', c).style.width = '0'; });
       track.classList.remove('paused');
       avCurrent = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      captionIdle();
     });
     function playAvatar(id) {
       if (avCurrent === id) { stopAvatar(); return; }
       claimAudio(stopAvatar); stopAvatar();
+      var a = byId(id);
       avCurrent = id;
-      avAudio.src = AUDIO + 'avatar-' + id + '.mp3';
+      avAudio.src = AUDIO + a.src + '.mp3';
       $$('.avatar-card[data-id="' + id + '"]').forEach(function (c) { c.classList.add('playing'); });
       track.classList.add('paused');
+      captionFor(a);
       // a newer tap cancels this play() (AbortError); only a real failure stops the card
-      avAudio.play().catch(function (e) { if (avCurrent === id && !isAbort(e)) stopAvatar(); });
-      var a = avatars.filter(function (x) { return x.id === id; })[0];
+      avAudio.play().then(function () { if (avCurrent === id && !raf) follow(); }).catch(function (e) { if (avCurrent === id && !isAbort(e)) stopAvatar(); });
       tried('voices');
-      A.track('demo', 'Played voice sample: ' + a.name + ' (' + a.lang + ')');
+      A.track('demo', 'Played voice sample: ' + a.name + ' (' + a.label + ')');
     }
     avAudio.addEventListener('timeupdate', function () {
       if (!avCurrent || !avAudio.duration) return;
       var pct = (avAudio.currentTime / avAudio.duration * 100) + '%';
       $$('.avatar-card[data-id="' + avCurrent + '"] .av-progress i').forEach(function (i) { i.style.width = pct; });
     });
-    avAudio.addEventListener('ended', stopAvatar);
+    avAudio.addEventListener('ended', function () {
+      words.forEach(function (w) { w.el.classList.add('said'); });
+      var done = avCurrent;
+      // leave the finished line on screen a moment before going back to the hint
+      $$('.avatar-card.playing').forEach(function (c) { c.classList.remove('playing'); $('.av-progress i', c).style.width = '0'; });
+      track.classList.remove('paused');
+      avCurrent = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      setTimeout(function () { if (!avCurrent && caption && !caption.classList.contains('idle') && done) captionIdle(); }, 6000);
+    });
     track.addEventListener('click', function (e) { var c = e.target.closest('.avatar-card'); if (c) playAvatar(c.dataset.id); });
     track.addEventListener('keydown', function (e) {
       var c = e.target.closest('.avatar-card');
@@ -92,10 +197,12 @@
     // keyboard users: pause the scrolling strip while a card has focus
     track.addEventListener('focusin', function () { track.classList.add('paused'); });
     track.addEventListener('focusout', function () { if (!avCurrent) track.classList.remove('paused'); });
+    render();
+    captionIdle();
   }
 
   /* ═════════ 2. Sample call with synced transcript ═════════ */
-  var CALL = [
+  var CALLS = VM.calls && (VM.calls.en || VM.calls.hi) ? VM.calls : { en: [
     { ai: true,  src: 'call-01', text: 'Thanks for calling Prestige Properties. I\'m Aira, how can I help you today?' },
     { ai: false, src: 'call-02', text: 'Hi, I wanted to know about the 2BHK flats in Sector 62.' },
     { ai: true,  src: 'call-03', text: 'Great choice! We have 4 units available starting at ₹68 lakhs. Are you looking to buy or invest?' },
@@ -105,7 +212,10 @@
     { ai: true,  src: 'call-07', text: 'Perfect. You\'re booked for Saturday at 11 AM. May I have your name for the visit?' },
     { ai: false, src: 'call-08', text: 'It\'s Rohan Mehta.' },
     { ai: true,  src: 'call-09', text: 'Thank you, Rohan. I\'ve sent the location and a confirmation to your WhatsApp. See you on Saturday!' }
-  ];
+  ] };
+  // Hindi first for visitors whose browser prefers Hindi; Indian English for everyone else
+  var callLang = CALLS.hi && (!CALLS.en || /^hi\b/i.test(navigator.language || '')) ? 'hi' : 'en';
+  var CALL = CALLS[callLang];
   var card = $('.voice-demo-card');
   var callApi = null;
   if (card) callApi = (function () {
@@ -147,7 +257,8 @@
       $$('.transcript-line.current', tr).forEach(function (x) { x.classList.remove('current'); });
       var row = document.createElement('div');
       row.className = 'transcript-line current';
-      row.innerHTML = '<span class="t-who' + (l.ai ? ' ai' : '') + '">' + (l.ai ? 'AIRA' : 'CALLER') + '</span><span class="t-text">' + esc(l.text) + '</span>';
+      row.innerHTML = '<span class="t-who' + (l.ai ? ' ai' : '') + '">' + (l.ai ? 'AIRA' : 'CALLER') + '</span><span class="t-text"><span lang="' + callLang + '">' + esc(l.text) + '</span>' +
+        (l.tr ? '<small class="t-tr">' + esc(l.tr) + '</small>' : '') + '</span>';
       tr.appendChild(row); tr.scrollTop = tr.scrollHeight;
     }
     function playLine(i, my) {
@@ -185,7 +296,7 @@
       btn.hold.setAttribute('aria-pressed', 'false'); btn.mute.setAttribute('aria-pressed', 'false'); audio.muted = false;
       setControls(true);
       clearInterval(timer); timer = setInterval(tick, 250); tick();
-      A.track('demo', 'Played the sample call');
+      A.track('demo', 'Played the sample call (' + (callLang === 'hi' ? 'Hindi' : 'Indian English') + ')');
       tried('call');
       playLine(0, token);
     }
@@ -240,7 +351,26 @@
     });
     btn.transfer.addEventListener('click', function () { finish('transfer'); });
     btn.end.addEventListener('click', function () { finish('end'); });
-    tr.innerHTML = '<div class="t-empty">The transcript appears here as the call plays.</div>';
+    function empty() { tr.innerHTML = '<div class="t-empty">The transcript appears here as the call plays' + (callLang === 'hi' ? ', with an English translation' : '') + '.</div>'; }
+    // the same call in Indian English or Hindi, when both are recorded
+    if (CALLS.en && CALLS.hi) {
+      var sw = document.createElement('div');
+      sw.className = 'call-lang';
+      sw.setAttribute('role', 'group');
+      sw.setAttribute('aria-label', 'Language of the sample call');
+      sw.innerHTML = '<button type="button" data-lang="en">Indian English</button><button type="button" data-lang="hi" lang="hi">हिंदी</button>';
+      $('.call-name', card).insertAdjacentElement('afterend', sw);
+      var mark = function () { $$('[data-lang]', sw).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === callLang)); }); };
+      mark();
+      sw.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === callLang) return;
+        var wasRunning = running;
+        finish('reset');
+        callLang = b.dataset.lang; CALL = CALLS[callLang]; mark();
+        if (wasRunning) start(); else empty();
+      });
+    }
+    empty();
     finish('reset');
     return { start: start };
   })();
@@ -644,6 +774,7 @@
 
   // For the dashboard: the voice list, and a way to silence every demo when switching views.
   A.voices = avatars;
+  A.voiceSummary = summary;
   A.stopDemos = function () { claimAudio(null); };
   A.claimAudio = function (stopper) { if (stopOthers.indexOf(stopper) < 0) registerStopper(stopper); claimAudio(stopper); };
 
