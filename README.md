@@ -141,7 +141,7 @@ python3 tools/build.py
 
 ### Voice clips
 
-The voices are made with [ElevenLabs](https://elevenlabs.io). `tools/voices.json` holds every speaker and line:
+`tools/voices.json` holds every speaker and line:
 
 - **Indian English:** Delhi, Mumbai and a calm banking voice.
 - **South Indian English:** Chennai, Bengaluru, Hyderabad and Kochi.
@@ -150,11 +150,33 @@ The voices are made with [ElevenLabs](https://elevenlabs.io). `tools/voices.json
 - **Regional languages:** Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati and Punjabi, each written in its own script.
 - **The sample call** in Indian English and in Hindi, and the Talk to Aira lines.
 
-The dialect lines are written in each dialect's own words ("के हाल सै", "हम पूजा बोल रहे हैं", "हओ भिया"). No voice engine has a dialect switch, so the accent comes from the voice you pick for each speaker.
+The dialect lines are written in each dialect's own words ("के हाल सै", "हम पूजा बोल रहे हैं", "हओ भिया").
 
 **Until the clips are generated, the site plays the original twelve voices and English call.** `assets/voices.js` lists only the clips that exist, so nothing ever points at a missing file.
 
-#### Generate the clips
+#### The free engine (default): AI4Bharat Indic-TTS
+
+[AI4Bharat Indic-TTS](https://github.com/AI4Bharat/Indic-TTS) is free under the MIT licence. It runs on your own computer with no account or key, and it was trained on native speakers of each language. It has one male and one female voice per language, so the tones come from speed and pitch (the `indic` settings of each speaker).
+
+Accents come from which language's model reads a line:
+- **Karthik, Sai and Anjali:** their English lines are written in Kannada, Telugu and Malayalam script, so they come out with Bengaluru, Hyderabad and Kerala accents.
+- **Arjun:** his English line is in Devanagari and read by the Hindi model.
+- **Gurpreet:** the Punjabi model reads his Hindi line, written in Gurmukhi.
+- **Sunil:** the Rajasthani model reads his Haryanvi line.
+- **Sameer:** the Marathi model reads his Mumbaiya line.
+
+```bash
+python3.11 -m venv .venv && .venv/bin/pip install TTS==0.22.0 "torch<2.6"
+# download en, hi, ta, te, kn, ml, bn, mr, gu, pa and raj .zip from
+# https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release and unzip them into one folder
+.venv/bin/python tools/make_voices.py generate --models /path/to/that/folder --prune
+```
+
+Each model is about 1.5 GB. A full run takes a few minutes on a laptop processor. ffmpeg (with rubberband, which most builds include) does the pitch, loudness and phone-line sound. To check each clip with speech recognition, `pip install faster-whisper` and add `--whisper small`.
+
+#### Or use ElevenLabs (paid)
+
+ElevenLabs sounds more natural and has library voices with real regional accents, but it needs a paid plan for a business site.
 
 You need:
 - **An ElevenLabs API key.** Use a paid plan (Starter or above): the free plan doesn't allow commercial use. Check ElevenLabs' current pricing.
@@ -174,7 +196,7 @@ Open `tools/voice-picks.html` in a browser and listen. For each speaker it shows
 Then make the clips:
 
 ```bash
-python3 tools/make_voices.py generate --prune
+python3 tools/make_voices.py generate --engine elevenlabs --prune
 ```
 
 What `generate` does:
@@ -188,7 +210,7 @@ Commit `assets/audio`, `assets/voices.js` and `tools/voices.lock.json`. To redo 
 
 **Or have Claude run it in a cloud session:** save the key in the session environment's settings as a network secret for host `api.elevenlabs.io`, header `xi-api-key`. The tool then works without `ELEVENLABS_API_KEY`.
 
-The older clips were made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (`tools/make_audio.py`, `tools/voice-lines.json`). They're only used until the ElevenLabs clips exist.
+The older clips were made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (`tools/make_audio.py`, `tools/voice-lines.json`). They play only until the new clips are generated.
 
 ## Going live on aixent.io
 

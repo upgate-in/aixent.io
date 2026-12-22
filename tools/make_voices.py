@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
-"""Generate the site's voice clips with ElevenLabs, from tools/voices.json.
+"""Generate the site's voice clips from tools/voices.json, with one of two engines.
 
-Needs an ElevenLabs API key (a paid plan for commercial use) and, ideally, ffmpeg. Standard library only.
+indic (the default): AI4Bharat's Indic-TTS, free (MIT licence), runs on your computer, no account or key.
+    Needs Python 3.9-3.11 with `pip install TTS==0.22.0 "torch<2.6"`, ffmpeg (with rubberband), and the language
+    models from https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release unzipped into one folder.
+
+    python tools/make_voices.py generate --models /path/to/models [--whisper small]
+
+elevenlabs: needs an ElevenLabs API key (a paid plan for commercial use). Standard library only.
 
     export ELEVENLABS_API_KEY=...            # not needed in a cloud session whose network adds the key
     python3 tools/make_voices.py pick        # choose a library voice for each speaker (free), writes tools/voice-picks.html
-    python3 tools/make_voices.py generate    # make every clip, check it with speech-to-text, update assets/voices.js
+    python3 tools/make_voices.py generate --engine elevenlabs
+
     python3 tools/make_voices.py manifest    # rebuild assets/voices.js from the clips already in assets/audio
 
 Options for generate: --only aira,call-hi-03 (speakers or line ids)  --keep-voices  --no-check  --prune
+--whisper MODEL (indic only) checks each clip with faster-whisper, if it's installed.
+
+The rest of this note is about ElevenLabs.
 
 How voices are chosen: a speaker with "voice" set in voices.json uses that voice. Otherwise `pick` searches the
 ElevenLabs voice library with the speaker's language, gender and "find" keywords (e.g. "haryanvi"), scores the
@@ -295,14 +305,16 @@ def tts(voice_id, v, text, settings, tags=True):
     raise last or ApiError(400, f"no model supports language '{v['lang']}'")
 
 
-def postprocess(raw, out, phone):
+def postprocess(raw, out, phone, pre="", suffix=".mp3"):
     if not shutil.which("ffmpeg"):
+        if suffix != ".mp3":
+            sys.exit("ffmpeg is needed to turn the clips into MP3s.")
         out.write_bytes(raw)
         return
-    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(raw)
     try:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", (PHONE_FILTER if phone else "") + BASE_FILTER,
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", pre + (PHONE_FILTER if phone else "") + BASE_FILTER,
                         "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "96k", str(out)], check=True)
     finally:
         os.unlink(tmp.name)
@@ -375,6 +387,89 @@ def generate(cfg, lock, only=None, keep=False, do_check=True):
     return problems
 
 
+# ── the free engine: AI4Bharat Indic-TTS ──────────────────────────────────────────────────────────────────
+INDIC_RELEASES = "https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release"
+
+
+class Indic:
+    def __init__(self, models_dir):
+        if not models_dir:
+            sys.exit(f"Say where the Indic-TTS models are: --models /path (or INDIC_TTS_MODELS). Download them from {INDIC_RELEASES}")
+        try:
+            from TTS.utils.synthesizer import Synthesizer
+        except ImportError:
+            sys.exit('The indic engine needs Coqui TTS: pip install TTS==0.22.0 "torch<2.6" (on Python 3.9 to 3.11).')
+        self.Synthesizer, self.dir, self.loaded = Synthesizer, pathlib.Path(models_dir), {}
+
+    def synth(self, model):
+        if model not in self.loaded:
+            m = self.dir / model
+            if not (m / "fastpitch" / "best_model.pth").exists():
+                sys.exit(f"The '{model}' model isn't in {self.dir}. Download {model}.zip from {INDIC_RELEASES} and unzip it there.")
+            self.loaded[model] = self.Synthesizer(
+                tts_checkpoint=str(m / "fastpitch/best_model.pth"), tts_config_path=str(m / "fastpitch/config.json"),
+                tts_speakers_file=str(m / "fastpitch/speakers.pth"), vocoder_checkpoint=str(m / "hifigan/best_model.pth"),
+                vocoder_config=str(m / "hifigan/config.json"), use_cuda=False)
+        return self.loaded[model]
+
+    def speak(self, x, text):
+        """WAV bytes of `text` in the voice that x (a speaker's "indic" settings) describes."""
+        import io, wave
+        s = self.synth(x["model"])
+        s.tts_model.length_scale = float(x.get("length", 1.0))
+        samples = s.tts(text, speaker_name=x["speaker"])
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(s.output_sample_rate)
+            w.writeframes(b"".join(int(max(-1.0, min(1.0, float(v))) * 32767).to_bytes(2, "little", signed=True) for v in samples))
+        return buf.getvalue()
+
+
+def whisper_check(model, path, text, lang):
+    segs, _ = model.transcribe(str(path), language=lang, beam_size=5)
+    heard = " ".join(seg.text for seg in segs)
+    return round(difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio(), 3), heard
+
+
+def generate_indic(cfg, lock, models_dir, only=None, whisper=None):
+    voices = {v["id"]: v for v in cfg["voices"]}
+    lines = {l["id"]: l for l in cfg["lines"]}
+    todo = [c for c in clips_for(cfg) if not only or c[0] in only or c[1] in only]
+    engine = Indic(models_dir)
+    checker = None
+    if whisper:
+        try:
+            from faster_whisper import WhisperModel
+            checker = WhisperModel(whisper, device="cpu", compute_type="int8")
+        except ImportError:
+            print("faster-whisper isn't installed, so the clips won't be checked (pip install faster-whisper).")
+    AUDIO.mkdir(parents=True, exist_ok=True)
+    problems, low = [], cfg["settings"].get("min_match_indic", 0.6)
+    for cid, sid, text, phone in todo:
+        v = voices[sid]
+        x = v.get("indic")
+        if not x:
+            problems.append(f"{sid}: no \"indic\" settings in voices.json")
+            continue
+        say = (x.get("say") if cid.startswith("voice-") else lines.get(cid, {}).get("say")) or text
+        pitch = float(x.get("pitch", 0))
+        pre = f"rubberband=pitch={2 ** (pitch / 12):.5f}," if pitch else ""
+        out = AUDIO / f"{cid}.mp3"
+        postprocess(engine.speak(x, say), out, phone, pre=pre, suffix=".wav")
+        match, heard = whisper_check(checker, out, text, v["lang"]) if checker else (None, "")
+        lock["clips"][cid] = {"speaker": sid, "engine": "indic", "model": f"{x['model']}/{x['speaker']}", "match": match,
+                              "heard": heard[:300] if match is not None and match < low else None}
+        flag = "" if match is None or match >= low else "  ← check by ear"
+        print(f"  {cid:<14} {sid:<9} {x['model'] + '/' + x['speaker']:<12} match {match if match is not None else '-'}{flag}")
+        if flag:
+            problems.append(f"{cid}: speech-to-text heard «{heard[:120]}»")
+        save_lock(lock)
+    write_manifest(cfg)
+    return problems
+
+
 # ── manifest for the site ─────────────────────────────────────────────────────────────────────────────────
 def write_manifest(cfg):
     has = lambda cid: (AUDIO / f"{cid}.mp3").exists()
@@ -409,6 +504,9 @@ def main():
     ap.add_argument("--keep-voices", action="store_true", help="generate: leave the library voices in your account")
     ap.add_argument("--no-check", action="store_true", help="generate: skip the speech-to-text check")
     ap.add_argument("--prune", action="store_true", help="generate: delete clips in assets/audio that nothing uses")
+    ap.add_argument("--engine", choices=["indic", "elevenlabs"], help="generate: which engine (default: settings.engine)")
+    ap.add_argument("--models", default=os.environ.get("INDIC_TTS_MODELS"), help="indic: folder with the unzipped models")
+    ap.add_argument("--whisper", help="indic: check each clip with this faster-whisper model, e.g. small")
     a = ap.parse_args()
     cfg, lock = load()
     only = {x for x in a.only.split(",") if x} or None
@@ -417,7 +515,10 @@ def main():
             pick(cfg, lock, only=only, refresh=a.refresh)
             print(f"Listen to the picks: open {PICKS.relative_to(ROOT)} in a browser.")
         elif a.command == "generate":
-            problems = generate(cfg, lock, only=only, keep=a.keep_voices, do_check=not a.no_check)
+            if (a.engine or cfg["settings"].get("engine", "indic")) == "indic":
+                problems = generate_indic(cfg, lock, a.models, only=only, whisper=None if a.no_check else a.whisper)
+            else:
+                problems = generate(cfg, lock, only=only, keep=a.keep_voices, do_check=not a.no_check)
             if a.prune and not only:
                 prune(cfg)
             if problems:

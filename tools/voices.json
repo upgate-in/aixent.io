@@ -1,6 +1,7 @@
 {
- "_about": "Every voice on the site, generated with ElevenLabs by tools/make_voices.py (see README). 'text' is what is spoken; 'show' is the on-screen text when it differs (digits, Latin-script Hinglish); 'tr' is the English translation shown under non-English lines. 'find' steers the automatic pick from the ElevenLabs voice library; set 'voice' to a voice ID (or 'public_owner_id/voice_id' for a library voice) to pin one. Voices with gallery:false are only used in the sample call and Talk to Aira.",
+ "_about": "Every voice on the site, generated with ElevenLabs by tools/make_voices.py (see README). 'text' is what is spoken; 'show' is the on-screen text when it differs (digits, Latin-script Hinglish); 'tr' is the English translation shown under non-English lines. 'find' steers the automatic pick from the ElevenLabs voice library; set 'voice' to a voice ID (or 'public_owner_id/voice_id' for a library voice) to pin one. Voices with gallery:false are only used in the sample call and Talk to Aira. The default engine, 'indic', is AI4Bharat's free Indic-TTS (MIT licence, runs on your computer, no account): 'indic' gives each speaker's model (language), speaker (male or female), length (above 1 is slower), pitch in semitones, and 'say', the spoken text when the model needs another script. Reading an English or Hindi line in another language's script gives that region's accent.",
  "settings": {
+  "engine": "indic",
   "model": "eleven_v3",
   "fallback_models": [
    "eleven_multilingual_v2"
@@ -54,7 +55,13 @@
     "accent": "indian"
    },
    "voice": "",
-   "text": "Hi, this is Aira from Prestige Properties! I pick up every enquiry within seconds, even at midnight, ask a few quick questions, and book your site visit straight into the calendar. So, shall we fix a time?"
+   "text": "Hi, this is Aira from Prestige Properties! I pick up every enquiry within seconds, even at midnight, ask a few quick questions, and book your site visit straight into the calendar. So, shall we fix a time?",
+   "indic": {
+    "model": "en",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "arjun",
@@ -77,7 +84,14 @@
     "accent": "indian"
    },
    "voice": "",
-   "text": "Hello, good evening! Arjun here, calling from NovaMart. You'd left a couple of items in your cart, so I thought I'd check. Any questions on size or delivery? I can help you right now."
+   "text": "Hello, good evening! Arjun here, calling from NovaMart. You'd left a couple of items in your cart, so I thought I'd check. Any questions on size or delivery? I can help you right now.",
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 0.97,
+    "pitch": 0,
+    "say": "हैलो, गुड ईवनिंग! अर्जुन हियर, कॉलिंग फ़्रॉम नोवामार्ट। यूड लेफ़्ट अ कपल ऑफ़ आइटम्स इन योर कार्ट, सो आइड चेक। एनी क्वेश्चन्स ऑन साइज़ ऑर डिलीवरी? आई कैन हेल्प यू राइट नाउ।"
+   }
   },
   {
    "id": "rishi",
@@ -101,7 +115,13 @@
    },
    "voice": "",
    "text": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your EMI of twelve thousand five hundred rupees is due on the fifth. Would you like me to send the payment link on WhatsApp?",
-   "show": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your EMI of ₹12,500 is due on the 5th. Would you like me to send the payment link on WhatsApp?"
+   "show": "Good morning, this is Rishi from FinEdge. Just a gentle reminder, your EMI of ₹12,500 is due on the 5th. Would you like me to send the payment link on WhatsApp?",
+   "indic": {
+    "model": "en",
+    "speaker": "male",
+    "length": 1.08,
+    "pitch": -1
+   }
   },
   {
    "id": "lakshmi",
@@ -124,7 +144,13 @@
     "accent": "indian"
    },
    "voice": "",
-   "text": "Hello, good morning! Lakshmi this side. Tell me, how can I help you? Your order is already dispatched, and it will reach you by tomorrow evening itself. No need to worry at all, I'll send you the tracking link right now."
+   "text": "Hello, good morning! Lakshmi this side. Tell me, how can I help you? Your order is already dispatched, and it will reach you by tomorrow evening itself. No need to worry at all, I'll send you the tracking link right now.",
+   "indic": {
+    "model": "en",
+    "speaker": "female",
+    "length": 1.03,
+    "pitch": -1.5
+   }
   },
   {
    "id": "karthik",
@@ -148,7 +174,14 @@
     "accent": "indian"
    },
    "voice": "",
-   "text": "Hi, Karthik here from the support team. Don't worry, we'll sort this out together. Just restart the app once and log in again. Is it working now? Super! Anything else, you can call me anytime."
+   "text": "Hi, Karthik here from the support team. Don't worry, we'll sort this out together. Just restart the app once and log in again. Is it working now? Super! Anything else, you can call me anytime.",
+   "indic": {
+    "model": "kn",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": 0,
+    "say": "ಹಾಯ್, ಕಾರ್ತಿಕ್ ಹಿಯರ್ ಫ್ರಮ್ ದ ಸಪೋರ್ಟ್ ಟೀಮ್. ಡೋಂಟ್ ವರಿ, ವೀಲ್ ಸಾರ್ಟ್ ದಿಸ್ ಔಟ್ ಟುಗೆದರ್. ಜಸ್ಟ್ ರೀಸ್ಟಾರ್ಟ್ ದ ಆಪ್ ಒನ್ಸ್ ಅಂಡ್ ಲಾಗ್ ಇನ್ ಅಗೇನ್. ಇಸ್ ಇಟ್ ವರ್ಕಿಂಗ್ ನೌ? ಸೂಪರ್! ಎನಿಥಿಂಗ್ ಎಲ್ಸ್, ಯೂ ಕ್ಯಾನ್ ಕಾಲ್ ಮೀ ಎನಿಟೈಮ್."
+   }
   },
   {
    "id": "sai",
@@ -172,7 +205,14 @@
    },
    "voice": "",
    "text": "Hello sir, Sai here from Prestige Properties! I saw your enquiry for the three B H K in Gachibowli. Shall I block a site visit for you this Saturday morning? Ten thirty will be fine?",
-   "show": "Hello sir, Sai here from Prestige Properties! I saw your enquiry for the 3BHK in Gachibowli. Shall I block a site visit for you this Saturday morning? 10:30 will be fine?"
+   "show": "Hello sir, Sai here from Prestige Properties! I saw your enquiry for the 3BHK in Gachibowli. Shall I block a site visit for you this Saturday morning? 10:30 will be fine?",
+   "indic": {
+    "model": "te",
+    "speaker": "male",
+    "length": 0.97,
+    "pitch": 1,
+    "say": "హలో సర్, సాయి హియర్ ఫ్రమ్ ప్రెస్టీజ్ ప్రాపర్టీస్! ఐ సా యువర్ ఎంక్వైరీ ఫర్ ది త్రీ బీ హెచ్ కే ఇన్ గచ్చిబౌలి. షల్ ఐ బ్లాక్ ఎ సైట్ విజిట్ ఫర్ యూ దిస్ సాటర్డే మార్నింగ్? టెన్ థర్టీ విల్ బీ ఫైన్?"
+   }
   },
   {
    "id": "anjali",
@@ -197,7 +237,14 @@
    },
    "voice": "",
    "text": "Hello, this is Anjali from City Care Clinic. Your appointment with Doctor Thomas is confirmed for Monday, ten thirty in the morning. Please come fifteen minutes early, okay? And do carry your old reports also.",
-   "show": "Hello, this is Anjali from City Care Clinic. Your appointment with Dr. Thomas is confirmed for Monday, 10:30 AM. Please come 15 minutes early, okay? And do carry your old reports also."
+   "show": "Hello, this is Anjali from City Care Clinic. Your appointment with Dr. Thomas is confirmed for Monday, 10:30 AM. Please come 15 minutes early, okay? And do carry your old reports also.",
+   "indic": {
+    "model": "ml",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0,
+    "say": "ഹലോ, ദിസ് ഈസ് അഞ്ജലി ഫ്രം സിറ്റി കെയർ ക്ലിനിക്. യുവർ അപ്പോയിന്റ്മെന്റ് വിത്ത് ഡോക്ടർ തോമസ് ഈസ് കൺഫേംഡ് ഫോർ മൺഡേ, ടെൻ തേർട്ടി ഇൻ ദ മോർണിംഗ്. പ്ലീസ് കം ഫിഫ്റ്റീൻ മിനിറ്റ്സ് ഏർലി, ഓക്കേ? ആൻഡ് ഡു ക്യാരി യുവർ ഓൾഡ് റിപ്പോർട്ട്സ് ഓൾസോ."
+   }
   },
   {
    "id": "priya",
@@ -220,7 +267,13 @@
    },
    "voice": "",
    "text": "नमस्ते! मैं प्रिया बोल रही हूँ। आपका ऑर्डर पैक हो गया है, और कल शाम तक आपके घर पहुँच जाएगा। कुछ भी पूछना हो, तो बेझिझक मैसेज कीजिए, मैं यहीं हूँ!",
-   "tr": "Hello! This is Priya. Your order is packed and will reach your home by tomorrow evening. Anything you want to ask, just message me, I'm right here!"
+   "tr": "Hello! This is Priya. Your order is packed and will reach your home by tomorrow evening. Anything you want to ask, just message me, I'm right here!",
+   "indic": {
+    "model": "hi",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0.5
+   }
   },
   {
    "id": "rahul",
@@ -243,7 +296,13 @@
    },
    "voice": "",
    "text": "हैलो! मैं राहुल। बस दो मिनट दीजिए, आपके बजट में सबसे बढ़िया ऑप्शन बताता हूँ। और अगर पसंद आए, तो आज ही साइट विज़िट फ़िक्स कर देते हैं, ठीक है?",
-   "tr": "Hello! I'm Rahul. Give me just two minutes and I'll show you the best options in your budget. And if you like one, we'll fix a site visit today itself, okay?"
+   "tr": "Hello! I'm Rahul. Give me just two minutes and I'll show you the best options in your budget. And if you like one, we'll fix a site visit today itself, okay?",
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 0.9,
+    "pitch": 1.5
+   }
   },
   {
    "id": "meera",
@@ -268,7 +327,13 @@
    "voice": "",
    "text": "नमस्कार, मैं मीरा, आपकी इंश्योरेंस कंपनी से। आपकी पॉलिसी का प्रीमियम पंद्रह तारीख़ को देय है। आप चाहें, तो मैं अभी आपके फ़ोन पर पेमेंट लिंक भेज सकती हूँ।",
    "show": "नमस्कार, मैं मीरा, आपकी इंश्योरेंस कंपनी से। आपकी पॉलिसी का प्रीमियम 15 तारीख़ को देय है। आप चाहें, तो मैं अभी आपके फ़ोन पर पेमेंट लिंक भेज सकती हूँ।",
-   "tr": "Good day, I'm Meera from your insurance company. Your policy premium is due on the 15th. If you like, I can send a payment link to your phone right now."
+   "tr": "Good day, I'm Meera from your insurance company. Your policy premium is due on the 15th. If you like, I can send a payment link to your phone right now.",
+   "indic": {
+    "model": "hi",
+    "speaker": "female",
+    "length": 1.1,
+    "pitch": -1.5
+   }
   },
   {
    "id": "dev",
@@ -292,7 +357,14 @@
    "voice": "",
    "text": "Hey! Dev here. आपका ऑर्डर out for delivery है, बस एक-दो घंटे में पहुँच जाएगा। कोई भी doubt हो, तो बिंदास पूछो, मैं हूँ ना!",
    "show": "Hey! Dev here. Aapka order out for delivery hai, bas ek-do ghante mein pahunch jayega. Koi bhi doubt ho, toh bindaas pucho, main hoon na!",
-   "tr": "Hey! Dev here. Your order is out for delivery, it'll reach you in an hour or two. Any doubts, just ask freely, I'm here!"
+   "tr": "Hey! Dev here. Your order is out for delivery, it'll reach you in an hour or two. Any doubts, just ask freely, I'm here!",
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 0.94,
+    "pitch": 0.8,
+    "say": "हे! देव हियर। आपका ऑर्डर आउट फ़ॉर डिलीवरी है, बस एक-दो घंटे में पहुँच जाएगा। कोई भी डाउट हो, तो बिंदास पूछो, मैं हूँ ना!"
+   }
   },
   {
    "id": "kiran",
@@ -315,7 +387,13 @@
    },
    "voice": "",
    "text": "जी, मैं किरन। आप बिल्कुल परेशान मत होइए, आपकी प्रॉब्लम हम अभी ठीक कर देते हैं। बस एक बार अपना रजिस्टर्ड मोबाइल नंबर बता दीजिए।",
-   "tr": "Yes, I'm Kiran. Please don't worry at all, we'll fix your problem right now. Just tell me your registered mobile number once."
+   "tr": "Yes, I'm Kiran. Please don't worry at all, we'll fix your problem right now. Just tell me your registered mobile number once.",
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 1.1,
+    "pitch": -2
+   }
   },
   {
    "id": "gurpreet",
@@ -339,7 +417,14 @@
    },
    "voice": "",
    "text": "सत श्री अकाल जी! मैं गुरप्रीत। ओ पाजी, कोई गल नहीं, आपकी गाड़ी की सर्विस कल सुबह दस बजे पक्की कर दी है। होर कुछ चाहिए हो, तो बेझिझक दस्सो जी!",
-   "tr": "Sat Sri Akal! I'm Gurpreet. No problem at all, brother, your car service is confirmed for tomorrow at 10 AM. If you need anything else, just tell me!"
+   "tr": "Sat Sri Akal! I'm Gurpreet. No problem at all, brother, your car service is confirmed for tomorrow at 10 AM. If you need anything else, just tell me!",
+   "indic": {
+    "model": "pa",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": -0.5,
+    "say": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਗੁਰਪ੍ਰੀਤ। ਓ ਪਾਜੀ, ਕੋਈ ਗੱਲ ਨਹੀਂ, ਆਪਕੀ ਗਾੜੀ ਕੀ ਸਰਵਿਸ ਕਲ ਸੁਬਹ ਦਸ ਬਜੇ ਪੱਕੀ ਕਰ ਦੀ ਹੈ। ਹੋਰ ਕੁਛ ਚਾਹੀਏ ਹੋ, ਤੋ ਬੇਝਿਜਕ ਦੱਸੋ ਜੀ!"
+   }
   },
   {
    "id": "sunil",
@@ -364,7 +449,13 @@
    },
    "voice": "",
    "text": "राम राम जी! मैं सुनील। के हाल सै? थारे ट्रैक्टर का लोन पास हो गया सै, बधाई हो! बाकी के कागज़ काल ताईं भेज दियो, फेर पैसा सीधा खाते में आ ज्यागा।",
-   "tr": "Ram Ram! I'm Sunil. How are you? Your tractor loan has been approved, congratulations! Send the remaining papers by tomorrow, and the money will come straight into your account."
+   "tr": "Ram Ram! I'm Sunil. How are you? Your tractor loan has been approved, congratulations! Send the remaining papers by tomorrow, and the money will come straight into your account.",
+   "indic": {
+    "model": "raj",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "pooja",
@@ -388,7 +479,13 @@
    },
    "voice": "",
    "text": "प्रणाम! हम पूजा बोल रहे हैं। आपका पार्सल कल्हे पहुँच जाएगा, एकदम पक्का। कउनो दिक्कत हो, तो हमको फ़ोन कर दीजिएगा, हम हैं न!",
-   "tr": "Pranam! This is Pooja speaking. Your parcel will reach you tomorrow, for sure. If there's any problem, just give me a call, I'm here!"
+   "tr": "Pranam! This is Pooja speaking. Your parcel will reach you tomorrow, for sure. If there's any problem, just give me a call, I'm here!",
+   "indic": {
+    "model": "hi",
+    "speaker": "female",
+    "length": 1.02,
+    "pitch": 1
+   }
   },
   {
    "id": "raghav",
@@ -413,7 +510,13 @@
    },
    "voice": "",
    "text": "हओ भिया, राम राम! अपन राघव बोल रहे हैं। आपकी बुकिंग एकदम पक्की हो गई है, कायको टेंशन लेने का? कल सुबह दस बजे अपनी टीम पहुँच जाएगी, गज़ब काम करेगी!",
-   "tr": "Yes brother, Ram Ram! Raghav here. Your booking is all confirmed, why take tension? Our team will reach you tomorrow at 10 AM and do a superb job!"
+   "tr": "Yes brother, Ram Ram! Raghav here. Your booking is all confirmed, why take tension? Our team will reach you tomorrow at 10 AM and do a superb job!",
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": -0.8
+   }
   },
   {
    "id": "sameer",
@@ -437,7 +540,13 @@
    },
    "voice": "",
    "text": "क्या बोलता है बॉस! अपुन समीर। आपका पार्सल कल पक्का पहुँचेगा, टेंशन नहीं लेने का। कुछ भी लफड़ा हुआ, तो सीधा अपुन को फ़ोन करने का, क्या!",
-   "tr": "What's up, boss! Sameer here. Your parcel will definitely arrive tomorrow, no tension. If there's any trouble at all, call me directly!"
+   "tr": "What's up, boss! Sameer here. Your parcel will definitely arrive tomorrow, no tension. If there's any trouble at all, call me directly!",
+   "indic": {
+    "model": "mr",
+    "speaker": "male",
+    "length": 0.92,
+    "pitch": 1
+   }
   },
   {
    "id": "zoya",
@@ -462,7 +571,13 @@
    },
    "voice": "",
    "text": "आदाब! मैं ज़ोया। आप बिल्कुल फ़िक्र न करें, आपकी टेबल आज शाम आठ बजे के लिए बुक हो चुकी है। तशरीफ़ लाइएगा, हमें आपका इंतज़ार रहेगा।",
-   "tr": "Adaab! I'm Zoya. Please don't worry at all, your table is booked for 8 o'clock this evening. Do come, we'll be waiting for you."
+   "tr": "Adaab! I'm Zoya. Please don't worry at all, your table is booked for 8 o'clock this evening. Do come, we'll be waiting for you.",
+   "indic": {
+    "model": "hi",
+    "speaker": "female",
+    "length": 1.12,
+    "pitch": -0.8
+   }
   },
   {
    "id": "kavya",
@@ -484,7 +599,13 @@
    },
    "voice": "",
    "text": "வணக்கம்! நான் காவ்யா. உங்க ஆர்டர் நாளைக்கு சாயங்காலம் வந்துடும். வேற ஏதாவது சந்தேகம் இருந்தா, தயங்காம கேளுங்க!",
-   "tr": "Vanakkam! I'm Kavya. Your order will arrive tomorrow evening. If you have any other doubts, feel free to ask!"
+   "tr": "Vanakkam! I'm Kavya. Your order will arrive tomorrow evening. If you have any other doubts, feel free to ask!",
+   "indic": {
+    "model": "ta",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "harsha",
@@ -507,7 +628,13 @@
    },
    "voice": "",
    "text": "నమస్కారం! నేను హర్ష. మీ సైట్ విజిట్ ఈ శనివారం ఉదయం పది గంటలకు బుక్ అయింది. లొకేషన్ మీ వాట్సాప్‌కి పంపించాను. ఏమైనా సందేహాలుంటే అడగండి!",
-   "tr": "Namaskaram! I'm Harsha. Your site visit is booked for this Saturday at 10 AM. I've sent the location to your WhatsApp. Ask me if you have any questions!"
+   "tr": "Namaskaram! I'm Harsha. Your site visit is booked for this Saturday at 10 AM. I've sent the location to your WhatsApp. Ask me if you have any questions!",
+   "indic": {
+    "model": "te",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "divya",
@@ -530,7 +657,13 @@
    },
    "voice": "",
    "text": "ನಮಸ್ಕಾರ! ನಾನು ದಿವ್ಯ. ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ. ಏನಾದ್ರೂ ಬದಲಾವಣೆ ಬೇಕಿದ್ರೆ ಹೇಳಿ, ನಾನು ಮಾಡ್ತೀನಿ.",
-   "tr": "Namaskara! I'm Divya. Your appointment is confirmed for tomorrow at 10 AM. If you need any change, just tell me and I'll do it."
+   "tr": "Namaskara! I'm Divya. Your appointment is confirmed for tomorrow at 10 AM. If you need any change, just tell me and I'll do it.",
+   "indic": {
+    "model": "kn",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "arun",
@@ -553,7 +686,13 @@
    },
    "voice": "",
    "text": "നമസ്കാരം! ഞാൻ അരുൺ. നിങ്ങളുടെ ലോൺ അപേക്ഷ ഞങ്ങൾക്ക് കിട്ടി. ആവശ്യമുള്ള ഡോക്യുമെന്റുകൾ വാട്ട്സാപ്പിൽ അയച്ചാൽ മതി, ബാക്കിയെല്ലാം ഞങ്ങൾ നോക്കിക്കോളാം.",
-   "tr": "Namaskaram! I'm Arun. We've received your loan application. Just send the required documents on WhatsApp, and we'll take care of everything else."
+   "tr": "Namaskaram! I'm Arun. We've received your loan application. Just send the required documents on WhatsApp, and we'll take care of everything else.",
+   "indic": {
+    "model": "ml",
+    "speaker": "male",
+    "length": 1.05,
+    "pitch": 0
+   }
   },
   {
    "id": "riya",
@@ -576,7 +715,13 @@
    },
    "voice": "",
    "text": "নমস্কার! আমি রিয়া। আপনার অর্ডারটা কাল বিকেলের মধ্যে পৌঁছে যাবে। আর কিছু জানার থাকলে নির্দ্বিধায় জিজ্ঞেস করুন!",
-   "tr": "Nomoshkar! I'm Riya. Your order will arrive by tomorrow afternoon. If there's anything else you'd like to know, feel free to ask!"
+   "tr": "Nomoshkar! I'm Riya. Your order will arrive by tomorrow afternoon. If there's anything else you'd like to know, feel free to ask!",
+   "indic": {
+    "model": "bn",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "omkar",
@@ -599,7 +744,13 @@
    },
    "voice": "",
    "text": "नमस्कार! मी ओंकार बोलतोय. तुमची साइट व्हिजिट या रविवारी सकाळी अकरा वाजता बुक झाली आहे. काही अडचण असेल तर नक्की कळवा!",
-   "tr": "Namaskar! This is Omkar. Your site visit is booked for this Sunday at 11 AM. If there's any problem, do let us know!"
+   "tr": "Namaskar! This is Omkar. Your site visit is booked for this Sunday at 11 AM. If there's any problem, do let us know!",
+   "indic": {
+    "model": "mr",
+    "speaker": "male",
+    "length": 1.0,
+    "pitch": -0.5
+   }
   },
   {
    "id": "hetal",
@@ -622,7 +773,13 @@
    },
    "voice": "",
    "text": "કેમ છો! હું હેતલ. તમારો ઓર્ડર આવતીકાલે સાંજ સુધીમાં પહોંચી જશે. બીજું કંઈ જોઈતું હોય તો ચોક્કસ કહેજો!",
-   "tr": "Kem chho! I'm Hetal. Your order will arrive by tomorrow evening. If you need anything else, do tell me!"
+   "tr": "Kem chho! I'm Hetal. Your order will arrive by tomorrow evening. If you need anything else, do tell me!",
+   "indic": {
+    "model": "gu",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "harleen",
@@ -645,7 +802,13 @@
    },
    "voice": "",
    "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਹਰਲੀਨ। ਤੁਹਾਡੀ ਅਪਾਇੰਟਮੈਂਟ ਕੱਲ੍ਹ ਸਵੇਰੇ ਦਸ ਵਜੇ ਪੱਕੀ ਹੋ ਗਈ ਹੈ। ਹੋਰ ਕੁਝ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ ਦੱਸੋ ਜੀ!",
-   "tr": "Sat Sri Akal! I'm Harleen. Your appointment is confirmed for tomorrow at 10 AM. Let me know if you need anything else!"
+   "tr": "Sat Sri Akal! I'm Harleen. Your appointment is confirmed for tomorrow at 10 AM. Let me know if you need anything else!",
+   "indic": {
+    "model": "pa",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "aira-hi",
@@ -668,7 +831,13 @@
    },
    "voice": "",
    "text": "नमस्ते, मैं आइरा।",
-   "gallery": false
+   "gallery": false,
+   "indic": {
+    "model": "hi",
+    "speaker": "female",
+    "length": 1.0,
+    "pitch": 0
+   }
   },
   {
    "id": "rohan",
@@ -691,7 +860,13 @@
    },
    "voice": "",
    "text": "Hi.",
-   "gallery": false
+   "gallery": false,
+   "indic": {
+    "model": "en",
+    "speaker": "male",
+    "length": 0.98,
+    "pitch": 0.8
+   }
   },
   {
    "id": "rohan-hi",
@@ -714,7 +889,13 @@
    },
    "voice": "",
    "text": "हाँ जी।",
-   "gallery": false
+   "gallery": false,
+   "indic": {
+    "model": "hi",
+    "speaker": "male",
+    "length": 0.98,
+    "pitch": 0.3
+   }
   }
  ],
  "lines": [
